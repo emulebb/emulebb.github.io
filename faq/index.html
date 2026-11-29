@@ -47,7 +47,7 @@
                         "name": "What is eMuleBB Rust?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "A headless IPv4 eD2K/Kad client with a packaged browser console and authenticated REST API. It manages search, transfers and monitored shared folders."
+                                "text": "The universal eMule daemon for long-running eD2K and Kad downloads and seeding from large libraries. Manage searches, transfers and monitored shared folders in the browser console or through the authenticated REST API."
                         }
                 },
                 {
@@ -55,7 +55,7 @@
                         "name": "Which package should I download?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Choose the matching Windows, Linux or macOS package. Linux also has static-musl archives and container images. Android bundles are experimental developer artifacts, not an APK or a supported Android app."
+                                "text": "Choose the newest dated Nightly for Windows, Linux, macOS, Android or Linux containers. For Android 12 and later, use the signed APK for ARM64 and x86_64. Start its foreground service manually. Separate native Android shell archives have compile and ELF checks. See the platform guide for the APK\u0027s emulator coverage and the evidence for each build."
                         }
                 },
                 {
@@ -63,7 +63,7 @@
                         "name": "How do I open the browser console?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Direct daemon launches keep the profile beside the executable. Installed and container launchers use the writable profile documented in their package notes. Open http://127.0.0.1:20017/ and use rest.api_key from emulebb-rust-settings.toml. Ready packages provide the shared starter change_me_123change_me_123change_me_123; replace it before remote exposure. Existing profiles retain their own key. Keep the complete packaged WebUI layout."
+                                "text": "On Android, start the daemon in the app, then use Copy API key and Open WebUI. For a direct launch, open http://127.0.0.1:20017/ on the daemon host and use rest.api_key from emulebb-rust-settings.toml. Keep the packaged WebUI files together and follow the guide for the writable profile path and key setup."
                         }
                 },
                 {
@@ -138,23 +138,23 @@
 <section class="section faq-hero">
 <p class="eyebrow">FAQ</p>
 <h1>Using eMuleBB Rust</h1>
-<p class="lead">Start with the client, its packages and its operating model. The guides explain each workflow in full.</p>
+<p class="lead">Choose a build, open the browser console, and start downloading and sharing.</p>
 </section>
 <section class="section faq-section" id="questions">
 <div class="faq-list">
 <article>
 <h2>What is eMuleBB Rust?</h2>
-<p>A headless IPv4 eD2K/Kad client with a packaged browser console and authenticated REST API. It manages search, transfers and monitored shared folders.</p>
+<p>The universal eMule daemon for long-running eD2K and Kad downloads and seeding from large libraries. Manage searches, transfers and monitored shared folders in the browser console or through the authenticated REST API.</p>
 <a href="https://emulebb.github.io/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Read more: First-launch guide</a>
 </article>
 <article>
 <h2>Which package should I download?</h2>
-<p>Choose the matching Windows, Linux or macOS package. Linux also has static-musl archives and container images. Android bundles are experimental developer artifacts, not an APK or a supported Android app.</p>
+<p>Choose the newest dated Nightly for Windows, Linux, macOS, Android or Linux containers. For Android 12 and later, use the signed APK for ARM64 and x86_64. Start its foreground service manually. Separate native Android shell archives have compile and ELF checks. See the platform guide for the APK&#39;s emulator coverage and the evidence for each build.</p>
 <a href="https://emulebb.github.io/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">Read more: Platforms and downloads</a>
 </article>
 <article>
 <h2>How do I open the browser console?</h2>
-<p>Direct daemon launches keep the profile beside the executable. Installed and container launchers use the writable profile documented in their package notes. Open http://127.0.0.1:20017/ and use rest.api_key from emulebb-rust-settings.toml. Ready packages provide the shared starter change_me_123change_me_123change_me_123; replace it before remote exposure. Existing profiles retain their own key. Keep the complete packaged WebUI layout.</p>
+<p>On Android, start the daemon in the app, then use Copy API key and Open WebUI. For a direct launch, open http://127.0.0.1:20017/ on the daemon host and use rest.api_key from emulebb-rust-settings.toml. Keep the packaged WebUI files together and follow the guide for the writable profile path and key setup.</p>
 <a href="https://emulebb.github.io/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">Read more: Package and startup notes</a>
 </article>
 <article>

@@ -880,11 +880,29 @@ def prepare_english_faq(routes: dict[str, Any]) -> None:
         "meta_description": "Choose a package, open the browser console, configure sharing and understand beta updates.",
         "og_description": "Practical answers for using and developing with the eMuleBB Rust client.",
         "h1": "Using eMuleBB Rust",
-        "lead": "Start with the client, its packages and its operating model. The guides explain each workflow in full.",
+        "lead": "Choose a build, open the browser console, and start downloading and sharing.",
         "items": [
-            faq_item("What is eMuleBB Rust?", "A headless IPv4 eD2K/Kad client with a packaged browser console and authenticated REST API. It manages search, transfers and monitored shared folders.", "First-launch guide", user["url"]),
-            faq_item("Which package should I download?", "Choose the matching Windows, Linux or macOS package. Linux also has static-musl archives and container images. Android bundles are experimental developer artifacts, not an APK or a supported Android app.", "Platforms and downloads", user["downloads_url"]),
-            faq_item("How do I open the browser console?", "Direct daemon launches keep the profile beside the executable. Installed and container launchers use the writable profile documented in their package notes. Open http://127.0.0.1:20017/ and use rest.api_key from emulebb-rust-settings.toml. Ready packages provide the shared starter change_me_123change_me_123change_me_123; replace it before remote exposure. Existing profiles retain their own key. Keep the complete packaged WebUI layout.", "Package and startup notes", user["downloads_url"]),
+            faq_item(
+                "What is eMuleBB Rust?",
+                "The universal eMule daemon for long-running eD2K and Kad downloads and seeding from large libraries. "
+                "Manage searches, transfers and monitored shared folders in the browser console or through the authenticated REST API.",
+                "First-launch guide", user["url"],
+            ),
+            faq_item(
+                "Which package should I download?",
+                "Choose the newest dated Nightly for Windows, Linux, macOS, Android or Linux containers. "
+                "For Android 12 and later, use the signed APK for ARM64 and x86_64. Start its foreground service manually. "
+                "Separate native Android shell archives have compile and ELF checks. "
+                "See the platform guide for the APK's emulator coverage and the evidence for each build.",
+                "Platforms and downloads", user["downloads_url"],
+            ),
+            faq_item(
+                "How do I open the browser console?",
+                "On Android, start the daemon in the app, then use Copy API key and Open WebUI. "
+                "For a direct launch, open http://127.0.0.1:20017/ on the daemon host and use rest.api_key from emulebb-rust-settings.toml. "
+                "Keep the packaged WebUI files together and follow the guide for the writable profile path and key setup.",
+                "Package and startup notes", user["downloads_url"],
+            ),
             faq_item("How do networking and interface settings work?", "Review server/Kad status, the chosen P2P interface and TCP/UDP reachability. REST control and P2P routing are separate; a loopback console does not imply offline networking or guarantee VPN safety.", "Network setup", user["url"]),
             faq_item("How do I share files?", "Add deliberately chosen folder roots, review ignore patterns, and let recursive scanning and hashing finish. Sharing is managed as monitored folder trees. Add roots gradually rather than exposing an entire home directory.", "Sharing workflow", user["url"]),
             faq_item("Can I automate the client?", "Yes. Authenticated /api/v1 requests use the X-API-Key header and the documented REST contract. The beta API can change; protect credentials and use the API consumer guide for requests and error handling.", "REST API guide", develop["api_url"]),
@@ -922,21 +940,14 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
         if page.key == "en":
             content.update(
                 {
-                    "title": "eMuleBB Rust | eD2K/Kad client for search, transfers, and sharing",
+                    "title": "eMuleBB Rust | The universal eMule daemon",
                     "meta_description": (
-                        "eMuleBB Rust is a cross-platform eD2K/Kad client for search, "
-                        "downloads, uploads, sharing, seeding, and API-driven operation."
+                        "Search eD2K and Kad, manage downloads in your browser, and keep large libraries "
+                        "shared with eMuleBB Rust for Windows, Linux, macOS, Android and containers."
                     ),
-                    "og_title": "eMuleBB Rust | Cross-platform eD2K/Kad client",
-                    "og_description": (
-                        "Search, transfer, share, and seed on eD2K/Kad through a headless "
-                        "Rust client with an embedded browser console and REST API."
-                    ),
-                    "structured_description": (
-                        f"{product['display_name']} is a cross-platform eD2K/Kad client for "
-                        "search, downloads, uploads, sharing, seeding, and API-driven operation. "
-                        f"{product['testing_summary']}"
-                    ),
+                    "og_title": "eMuleBB Rust | The universal eMule daemon",
+                    "og_description": contract["organization"]["summary"],
+                    "structured_description": contract["organization"]["summary"],
                     "nav": [
                         {"href": routes["use"]["url"], "label": "Use"},
                         {"href": routes["develop"]["url"], "label": "Develop"},
@@ -947,35 +958,33 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                     ],
                     "hero": {
                         "eyebrow": product["lifecycle_label"],
-                        "h1": "eD2K and Kad, controlled from your browser.",
+                        "h1": "The universal eMule daemon",
                         "lead": (
-                            "eMuleBB Rust is a headless eD2K/Kad client for search, downloads, uploads, "
-                            "sharing and seeding. Use the packaged browser console or authenticated REST API."
+                            "Search eD2K and Kad, manage downloads in your browser, and keep large libraries shared "
+                            "and seeding over time. Run the eD2K/Kad client on a desktop, a home server, a small ARM system "
+                            "or Android."
                         ),
                         "install": routes["use"]["label"],
                         "primary_href": routes["use"]["url"],
                         "source": routes["develop"]["label"],
                         "secondary_href": routes["develop"]["url"],
                         "equal_routes": True,
-                        "panel_kicker": "Current posture",
-                        "panel_h2": "Active beta. Identifiable builds.",
-                        "panel_p": (
-                            "Choose a dated nightly for current testing. "
-                            f"{product['development_eta']} Beta API and profile schemas can change."
-                        ),
+                        "panel_kicker": "Downloads",
+                        "panel_h2": "Packages for your system",
+                        "panel_p": rust_channel["description"],
                         "signals": [
-                            "Browser operation and API automation",
-                            "CI-gated Windows, Linux, and macOS packages",
+                            "Signed Android 12+ APK",
+                            "Windows, Linux and macOS packages",
                             "SHA-256 checksums and provenance",
                         ],
                     },
                     "proof": {
-                        **s("What eMuleBB Rust does", "The focused eD2K/Kad client surface"),
+                        **s("What eMuleBB Rust does", "Search, transfer and keep sharing"),
                         "cards": [
                             c(
                                 "Browser control",
-                                "Run the client. Use your browser.",
-                                "Search, watch transfers and manage monitored shared folders from the embedded browser operations console.",
+                                "Search and manage transfers",
+                                "Use the embedded browser operations console to search eD2K and Kad, add downloads and monitor uploads.",
                             ),
                             c(
                                 "Automation",
@@ -983,9 +992,9 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                                 "Use authenticated requests, explicit responses and documented errors to connect your own scripts and tools.",
                             ),
                             c(
-                                "Network and diagnostics",
-                                "Inspect the settings and evidence",
-                                "Review interface choices, connection status and diagnostics. See the platform guide for exact package requirements and validation scope.",
+                                "Sharing and seeding",
+                                "Keep your library available",
+                                "Choose shared folder trees, monitor scanning and hashing, and keep completed files available to peers over time.",
                             ),
                         ],
                     },
@@ -995,7 +1004,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                             {
                                 "href": routes["use"]["downloads_url"],
                                 "title": "Choose a platform and package",
-                                "text": "Native packages, Linux variants, containers and supporting verification files.",
+                                "text": "Windows, Linux and macOS packages, the signed Android APK, native Android shell archives and Linux containers.",
                             },
                             {
                                 "href": routes["use"]["url"],
