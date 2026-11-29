@@ -959,11 +959,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                     "hero": {
                         "eyebrow": product["lifecycle_label"],
                         "h1": "The universal eMule daemon",
-                        "lead": (
-                            "Search eD2K and Kad, manage downloads in your browser, and keep large libraries shared "
-                            "and seeding over time. Run the eD2K/Kad client on a desktop, a home server, a small ARM system "
-                            "or Android."
-                        ),
+                        "lead": contract["organization"]["summary"],
                         "install": routes["use"]["label"],
                         "primary_href": routes["use"]["url"],
                         "source": routes["develop"]["label"],
@@ -1024,7 +1020,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         ],
                     },
                     "repos": {
-                        **s("Repositories", "The focused public project surface"),
+                        **s("Source and engineering", "Repositories"),
                         "links": [
                             {
                                 "href": repositories[key]["url"],
@@ -1037,7 +1033,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                 }
             )
             content["maintenance"] = {"href": mfc_channel["download_url"],
-                                      "label": "MFC Windows maintenance downloads"}
+                                      "label": mfc_channel["label"]}
             continue
 
         summary = content["intro"]

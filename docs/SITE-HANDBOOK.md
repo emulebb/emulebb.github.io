@@ -3,60 +3,22 @@
 This handbook is the maintainer contract for the public eMule broadband edition
 site at `https://emulebb.github.io/`.
 
-The site is the curated public front door for the eMuleBB organization. It
-presents CI-gated `emulebb-rust` nightly builds as the active beta testing
-channel and eMuleBB MFC `0.7.x` as the maintained Windows lane. Beta 3 is
-the next development target, without an ETA. Rust
-development is best-effort and spare-time, and contributors are welcome. The
-site is not the canonical engineering ledger, release ledger, or feature
-backlog. Those live in the public `emulebb-tooling` docs and the owning release
-repositories.
+The site introduces eMuleBB Rust, the universal eMule daemon, and directs
+readers to nightly builds, product guides, and the source. See the
+[shared public-presence contract](https://github.com/emulebb/emulebb-tooling/blob/main/docs/reference/PUBLIC-PRESENCE-CONTRACT.md)
+for the product message and repository roles.
 
 ## Authority And Content Model
 
-- `emulebb-tooling` active/reference docs are authoritative for product, feature,
-  release, REST, and validation facts.
-- `..\emulebb-tooling\manifests\public-presence.v1.json` is the
-  machine-readable authority for current lanes, repository roles,
-  compatibility references, public surfaces, and stable-installer ownership.
-- If the website conflicts with `emulebb-tooling`, update the website or the
-  linked source doc before publishing.
-- The homepage summarizes and directs readers. Long-form setup, tuning, release,
-  and API details belong in the rendered documentation site at
-  `https://emulebb.github.io/emulebb-tooling/`, backed by Markdown in
-  `emulebb-tooling`.
-- Organization lifecycle status must be derived from
-  `docs/active/PRODUCT-DIRECTION.md` in `emulebb-tooling`; Rust scope and active
-  work remain in `docs/products/emulebb-rust/`.
-- MFC release status must be derived from the retained `0.7.3` release proof,
-  notes, and stable changelog under `docs/history/releases/0.7.3/`.
-- The current public release is stable `0.7.3` (published 2026-07-05). Older
-  `0.7.3-rc.*` releases are historical prerelease evidence, not the current
-  install target.
-- The active product-development download channel is the CI-gated
-  `emulebb-rust` nightly prereleases from `main`. Formal beta tags remain
-  immutable release evidence, not the public front-door download target.
-- The public Rust status is Active beta. Tell users to choose the newest dated
-  nightly prerelease from GitHub Releases. Beta 3 is the next development
-  target, without a date. Keep historical live eD2K/Kad evidence separate from
-  exact-source native package smoke and current-head qualification.
-- Rust development is best-effort and spare-time. Public copy should welcome
-  contributors and link to the repository's `CONTRIBUTING.md`.
-- The historical MFC `0.7.3` suite installer and aMuTorrent package remain
-  published artifacts, but “Suite” is not an active umbrella roadmap.
-- Feature details should prefer durable reference docs such as:
-  - `docs/reference/GUIDE-EMULEBB.md`
-  - `docs/reference/DEVELOPMENT-GUIDE.md`
-  - `docs/reference/GUIDE-SETUP.md`
-  - `docs/reference/GUIDE-NETWORK.md`
-  - `docs/reference/GUIDE-DOWNLOADS-SEARCH.md`
-  - `docs/reference/GUIDE-SHARING.md`
-  - `docs/reference/GUIDE-CONTROLLERS-REST.md`
-  - `docs/reference/RELEASED-BEHAVIOR-SUMMARY.md`
-  - `docs/reference/GUIDE-PREFERENCES.md`
-  - `docs/reference/GUIDE-IP-FILTERS.md`
-  - `docs/rest/REST-API-CONTRACT.md`
-  - `docs/rest/REST-API-OPENAPI.yaml`
+- Use Tooling's Product Direction for lifecycle decisions and its
+  public-presence manifest for current links, roles, and approved assets.
+- The homepage summarizes eD2K/Kad, browser control, API automation, and
+  long-running sharing. Link to the product guides for setup, release facts,
+  and platform qualification.
+- Link to the MFC 0.7.3 release archive as a secondary reference. The existing
+  installer endpoint belongs to this site.
+- Keep translated homepages and FAQs evergreen. See the localization rules
+  below.
 
 ## Voice And Brand
 
@@ -84,7 +46,7 @@ repositories.
 The English homepage is canonical. Keep this focused order:
 
 1. Hero that defines eMuleBB Rust, with equal Use and Develop routes and MFC
-   available through a secondary maintenance link
+   available through a secondary release archive link
 2. Concise eMuleBB Rust capability summary
 3. Essential downloads and documentation
 4. Focused repositories
