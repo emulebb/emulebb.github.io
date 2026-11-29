@@ -94,6 +94,13 @@ class RendererStagingTests(unittest.TestCase):
         self.assertEqual(len(outputs), 63)
         self.assertEqual({key: value for key, value in renderer.FAQ_CONTENT.items() if key != "en"}, frozen)
         self.assertEqual({name: (root / name).read_bytes() for name in inputs}, inputs)
-        self.assertIn("Use eMuleBB Rust", outputs[Path("index.html")])
-        self.assertIn("Develop with eMuleBB Rust", outputs[Path("index.html")])
-        self.assertNotIn("historical downloads", outputs[Path("index.html")].lower())
+        home = outputs[Path("index.html")]
+        faq = outputs[Path("faq/index.html")]
+        self.assertIn("Use eMuleBB Rust", home)
+        self.assertIn("Develop with eMuleBB Rust", home)
+        self.assertIn("The universal eMule daemon", home)
+        self.assertIn("Signed Android 12+ APK", home)
+        self.assertNotIn("historical downloads", home.lower())
+        self.assertIn("signed APK for ARM64 and x86_64", faq)
+        self.assertIn("native Android shell archives have compile and ELF checks", faq)
+        self.assertNotIn("experimental", faq.lower())
