@@ -1017,6 +1017,11 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                                 "title": "Contribute to eMuleBB Rust",
                                 "text": "Repository roles, supported workspace commands, tests and review.",
                             },
+                            {
+                                "href": f'{product["docs_url"].rstrip("/")}/#roadmap',
+                                "title": "Roadmap",
+                                "text": "See the current Client focus and what comes next.",
+                            },
                         ],
                     },
                     "repos": {
