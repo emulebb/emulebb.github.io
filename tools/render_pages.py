@@ -245,7 +245,7 @@ FAQ_LINKS = {
 }
 
 FAQ_TESTING_ANSWERS = {
-    "en": "Choose the newest dated eMuleBB Rust nightly from GitHub Releases for current testing. Beta 3 is expected after a few more weeks of implementation and stabilization.",
+    "en": "Choose the newest dated eMuleBB Rust nightly from GitHub Releases for current testing.",
     "it": "Per i download di eMuleBB Rust, consulta la pagina GitHub Releases.",
     "es": "Para descargar eMuleBB Rust, consulta la página GitHub Releases.",
     "pt_br": "Para baixar o eMuleBB Rust, consulte a página GitHub Releases.",
@@ -871,7 +871,7 @@ def apply_faq_product_copy() -> None:
         faq["meta_description"] = FAQ_TESTING_ANSWERS[key]
 
 
-def prepare_english_faq(routes: dict[str, Any]) -> None:
+def prepare_english_faq(routes: dict[str, Any], summary: str) -> None:
     """Refresh canonical adoption answers while preserving every translated value."""
     user, develop = routes["use"], routes["develop"]
     FAQ_CONTENT["en"].update({
@@ -880,12 +880,11 @@ def prepare_english_faq(routes: dict[str, Any]) -> None:
         "meta_description": "Choose a package, open the browser console, configure sharing and understand beta updates.",
         "og_description": "Practical answers for using and developing with the eMuleBB Rust client.",
         "h1": "Using eMuleBB Rust",
-        "lead": "Choose a build, open the browser console, and start downloading and sharing.",
+        "lead": "Choose a build and set up unattended eD2K and Kad sharing through the browser console.",
         "items": [
             faq_item(
                 "What is eMuleBB Rust?",
-                "The universal eMule daemon for long-running eD2K and Kad downloads and seeding from large libraries. "
-                "Manage searches, transfers and monitored shared folders in the browser console or through the authenticated REST API.",
+                f"The universal eMule daemon. {summary}",
                 "First-launch guide", user["url"],
             ),
             faq_item(
@@ -905,7 +904,7 @@ def prepare_english_faq(routes: dict[str, Any]) -> None:
             ),
             faq_item("How do networking and interface settings work?", "Review server/Kad status, the chosen P2P interface and TCP/UDP reachability. REST control and P2P routing are separate; a loopback console does not imply offline networking or guarantee VPN safety.", "Network setup", user["url"]),
             faq_item("How do I share files?", "Add deliberately chosen folder roots, review ignore patterns, and let recursive scanning and hashing finish. Sharing is managed as monitored folder trees. Add roots gradually rather than exposing an entire home directory.", "Sharing workflow", user["url"]),
-            faq_item("Can I automate the client?", "Yes. Authenticated /api/v1 requests use the X-API-Key header and the documented REST contract. The beta API can change; protect credentials and use the API consumer guide for requests and error handling.", "REST API guide", develop["api_url"]),
+            faq_item("Can I automate the client?", "Yes. Authenticated /api/v1 requests use the X-API-Key header and the documented REST contract. Use the API consumer guide for requests and error handling. The persistent eD2K/Kad indexer and Arr adapters are later roadmap phases.", "REST API guide", develop["api_url"]),
             faq_item("What should I preserve before an update?", "Stop cleanly and preserve the old binary, profile and payloads. An incompatible database schema requires a fresh profile; do not edit schema markers or delete the database to force reuse. Unfinished-transfer continuity across incompatible profiles is not promised.", "Update and profile precautions", user["url"]),
             faq_item("What does build validation establish?", "Package smoke, checksums and provenance identify the tested source and scope. Native package checks are separate from historical public-network evidence, long-soak and large-library qualification. Review the platform guide for the published proof and its limits.", "Platform evidence", user["downloads_url"]),
             faq_item("How can I contribute or get help?", "Use the repository that owns the affected code when reporting a reproducible problem. Contributors can start with the supported workspace, focused tests, API tools or documentation. Review private diagnostic bundles before sharing any evidence.", "Contributor and support guide", develop["url"]),
@@ -928,7 +927,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
         "develop": {"label": "Develop with eMuleBB Rust", "url": rust_channel["contributing_url"],
                     "api_url": product["docs_url"] + "api/"},
     }
-    prepare_english_faq(routes)
+    prepare_english_faq(routes, contract["organization"]["summary"])
 
     for page in PAGES:
         content = CONTENT[page.key]
@@ -942,8 +941,8 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                 {
                     "title": "eMuleBB Rust | The universal eMule daemon",
                     "meta_description": (
-                        "Search eD2K and Kad, manage downloads in your browser, and keep large libraries "
-                        "shared with eMuleBB Rust for Windows, Linux, macOS, Android and containers."
+                        "A resource-efficient eD2K and Kad daemon for unattended sharing and large libraries, "
+                        "with an embedded WebUI and authenticated REST API."
                     ),
                     "og_title": "eMuleBB Rust | The universal eMule daemon",
                     "og_description": contract["organization"]["summary"],
@@ -1016,6 +1015,11 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                                 "href": routes["develop"]["url"],
                                 "title": "Contribute to eMuleBB Rust",
                                 "text": "Repository roles, supported workspace commands, tests and review.",
+                            },
+                            {
+                                "href": f'{product["docs_url"].rstrip("/")}/#roadmap',
+                                "title": "Roadmap",
+                                "text": "Follow Client qualification and the planned Indexer and Arr phases.",
                             },
                         ],
                     },
