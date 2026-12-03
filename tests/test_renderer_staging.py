@@ -99,6 +99,7 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn("Use eMuleBB Rust", home)
         self.assertIn("Develop with eMuleBB Rust", home)
         self.assertIn("The universal eMule daemon", home)
+        self.assertIn('href="https://emulebb.github.io/emulebb-tooling/products/emulebb-rust/#roadmap"', home)
         self.assertIn("Signed Android 12+ APK", home)
         self.assertNotIn("historical downloads", home.lower())
         self.assertIn("signed APK for ARM64 and x86_64", faq)
