@@ -91,7 +91,8 @@ class RendererStagingTests(unittest.TestCase):
         outputs = renderer.render_outputs(root, "2026-11-10", contract)
         self.assertEqual(len(renderer.PAGES), 44)
         self.assertEqual(len(renderer.FAQ_PAGES), 16)
-        self.assertEqual(len(outputs), 63)
+        self.assertEqual(len(outputs), 64)
+        self.assertIn("Sitemap: https://emulebb.org/sitemap.xml", outputs[Path("robots.txt")])
         self.assertEqual({key: value for key, value in renderer.FAQ_CONTENT.items() if key != "en"}, frozen)
         self.assertEqual({name: (root / name).read_bytes() for name in inputs}, inputs)
         home = outputs[Path("index.html")]
@@ -99,7 +100,7 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn("Use eMuleBB Rust", home)
         self.assertIn("Develop with eMuleBB Rust", home)
         self.assertIn("The universal eMule daemon", home)
-        self.assertIn('href="https://emulebb.github.io/emulebb-tooling/products/emulebb-rust/#roadmap"', home)
+        self.assertIn('href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/#roadmap"', home)
         self.assertIn("Signed Android 12+ APK", home)
         self.assertNotIn("historical downloads", home.lower())
         self.assertIn("signed APK for ARM64 and x86_64", faq)

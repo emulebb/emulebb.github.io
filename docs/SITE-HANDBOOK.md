@@ -1,7 +1,7 @@
 # eMuleBB Pages Site Handbook
 
 This handbook is the maintainer contract for the public eMule broadband edition
-site at `https://emulebb.github.io/`.
+site at `https://emulebb.org/`.
 
 The site introduces eMuleBB Rust, the universal eMule daemon, and directs
 readers to nightly builds, product guides, and the source. See the
@@ -73,7 +73,7 @@ Rules:
 - The Docs section should link to durable source documents rather than copying
   long explanations into the homepage.
 - Public navigation and Docs-section links should target rendered pages under
-  `https://emulebb.github.io/emulebb-tooling/`; link to GitHub blob Markdown only
+  `https://emulebb.org/emulebb-tooling/`; link to GitHub blob Markdown only
   when a rendered page does not exist.
 - Keep explanatory history, implementation method, automation detail, and lore
   in the rendered documentation site rather than duplicating them on the
@@ -274,7 +274,7 @@ $files = Get-ChildItem -Recurse -Filter index.html |
   ForEach-Object { $_.FullName }
 foreach ($file in $files) {
   $html = Get-Content -Raw $file
-  $urls = [regex]::Matches($html, 'https://emulebb.github.io/emulebb-tooling/([^\"#?]+)') |
+  $urls = [regex]::Matches($html, 'https://emulebb.org/emulebb-tooling/([^\"#?]+)') |
     ForEach-Object { $_.Groups[1].Value } |
     Sort-Object -Unique
   foreach ($urlPath in $urls) {
@@ -320,7 +320,7 @@ Robots and sitemap check:
 ```powershell
 $xml = [xml](Get-Content -Raw sitemap.xml)
 if (-not $xml.urlset.url.loc) { throw 'Sitemap has no URLs' }
-if ((Get-Content -Raw robots.txt) -notmatch 'Sitemap: https://emulebb.github.io/sitemap.xml') {
+if ((Get-Content -Raw robots.txt) -notmatch 'Sitemap: https://emulebb.org/sitemap.xml') {
   throw 'Missing sitemap directive'
 }
 ```

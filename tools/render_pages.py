@@ -20,8 +20,8 @@ from typing import Any
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 
-SITE_BASE_URL = "https://emulebb.github.io"
-DOCS_SITE_URL = "https://emulebb.github.io/emulebb-tooling"
+SITE_BASE_URL = "https://emulebb.org"
+DOCS_SITE_URL = f"{SITE_BASE_URL}/emulebb-tooling"
 PICO_CDN = "https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css"
 GA_MEASUREMENT_ID = "G-8G02C2WFEB"
 RUST_RELEASES_URL = "https://github.com/emulebb/emulebb-rust/releases"
@@ -33,7 +33,6 @@ STATIC_SITE_PATHS = (
     Path("assets"),
     Path("install.ps1"),
     Path("install.ps1.sha256"),
-    Path("robots.txt"),
     Path("styles.css"),
     Path("suite-manifest.json"),
 )
@@ -1164,14 +1163,14 @@ def environment(root: Path) -> Environment:
 def render_rust_redirect() -> str:
     """Render the no-index compatibility redirect for the retired Rust URL."""
 
-    return """<!doctype html>
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="noindex,follow" name="robots"/>
 <meta content="0; url=../" http-equiv="refresh"/>
-<link href="https://emulebb.github.io/" rel="canonical"/>
+<link href="{SITE_BASE_URL}/" rel="canonical"/>
 <title>eMuleBB Rust moved</title>
 </head>
 <body>
@@ -1262,6 +1261,7 @@ def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[P
         asset_prefix=relative_prefix(LANGUAGE_PAGE),
     )
     outputs[Path("sitemap.xml")] = render_sitemap(lastmod)
+    outputs[Path("robots.txt")] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_BASE_URL}/sitemap.xml\n"
     return outputs
 
 

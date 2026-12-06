@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://emulebb.github.io/sitemap.xml
+Sitemap: https://emulebb.org/sitemap.xml
