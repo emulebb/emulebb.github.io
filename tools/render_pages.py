@@ -1333,7 +1333,11 @@ def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[P
         brand=branding,
     )
     outputs[Path("sitemap.xml")] = render_sitemap(lastmod)
-    outputs[Path("robots.txt")] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_BASE_URL}/sitemap.xml\n"
+    outputs[Path("robots.txt")] = (
+        "User-agent: *\nAllow: /\n\n"
+        f"Sitemap: {SITE_BASE_URL}/sitemap.xml\n"
+        f"Sitemap: {DOCS_SITE_URL}/sitemap.xml\n"
+    )
     return outputs
 
 

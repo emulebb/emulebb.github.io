@@ -153,7 +153,7 @@ Every indexable page must have:
 
 Search/publishing rules:
 
-- `robots.txt` must point to `sitemap.xml`.
+- The root `robots.txt` lists the website and Tooling documentation sitemaps.
 - `sitemap.xml` must include only complete, indexable pages.
 - Locale stubs and non-indexable compatibility chooser pages stay out of
   `sitemap.xml`.

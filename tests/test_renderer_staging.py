@@ -97,6 +97,7 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn("Find the signed APK and checksums on GitHub Releases", android)
         self.assertNotIn("/releases/download/", android)
         self.assertIn("Sitemap: https://emulebb.org/sitemap.xml", outputs[Path("robots.txt")])
+        self.assertIn("Sitemap: https://emulebb.org/emulebb-tooling/sitemap.xml", outputs[Path("robots.txt")])
         self.assertEqual({key: value for key, value in renderer.FAQ_CONTENT.items() if key != "en"}, frozen)
         self.assertEqual({name: (root / name).read_bytes() for name in inputs}, inputs)
         home = outputs[Path("index.html")]
