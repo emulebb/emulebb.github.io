@@ -1,0 +1,23 @@
+{
+  "title": "eMule for Android — eMuleBB Rust APK for Phones and Android TV",
+  "description": "Download the signed eMuleBB Rust APK for Android phones and Android TV. This open-source eD2K and Kad client lets you search, download and share files from your browser.",
+  "package_summary": "One signed APK for Android 9 or later (API 28+), with ARM64 (arm64-v8a), 32-bit ARM (armeabi-v7a), and x86_64. Use the Android release asset on phones and compatible Android TV devices.",
+  "release_url": "https://github.com/emulebb/emulebb-rust/releases",
+  "install": [
+    "Open Releases and choose a build that lists Android support. In Assets, download the file ending in -android-universal.apk and compare its SHA-256 with the matching line in SHA256SUMS.",
+    "Open the APK on your phone or sideload it on your TV. If Android prompts you, allow the chosen installer to install this APK.",
+    "Open eMuleBB, select Start, then open the WebUI at the address the app shows. Use the API key shown by the app. Start eMuleBB again after reboot."
+  ],
+  "device_checks": [
+    {
+      "device": "NVIDIA SHIELD TV Pro (2019).",
+      "result": "The signed ARM64 app stayed up for more than 26 hours on Android TV 11. The LAN WebUI responded at the final standby check with the display off. USB and sustained transfers were outside that check."
+    },
+    {
+      "device": "Fire TV Stick 4K Max (2nd generation).",
+      "result": "An earlier 32-bit ARM debug APK on Fire OS 8 passed remote control, authenticated LAN WebUI, and a verified download to app storage. The 2024 Fire TV Stick HD still awaits a retail test.",
+      "url": "https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#retail-smoke-on-2026-12-04"
+    }
+  ],
+  "community_x86_release": "https://github.com/irwir/eMule/releases/"
+}

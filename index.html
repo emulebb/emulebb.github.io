@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="A resource-efficient eD2K and Kad daemon for unattended sharing and large libraries, with an embedded WebUI and authenticated REST API." name="description"/>
+<meta content="Run open-source eMule on Windows, Android TV, Linux, Mac, Raspberry Pi or a NAS. Download eMuleBB Rust and manage eD2K and Kad transfers from a browser." name="description"/>
 <meta content="index,follow" name="robots"/>
 <meta content="eMuleBB" name="author"/>
-<meta content="eMuleBB Rust | The universal eMule daemon" property="og:title"/>
+<meta content="eMuleBB Rust | Download eMule for your platform" property="og:title"/>
 <meta content="A headless eD2K/Kad client built for resource-efficient sharing, large libraries, and unattended operation. Manage it through its embedded WebUI or authenticated REST API." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/" property="og:url"/>
@@ -71,7 +71,7 @@
 <link href="https://emulebb.org/zh-tw/" hreflang="zh-TW" rel="alternate"/>
 <link href="https://emulebb.org/" hreflang="x-default" rel="alternate"/>
 <link href="assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMuleBB Rust | The universal eMule daemon</title>
+<title>eMule Downloads for Windows, Android, Linux &amp; Mac | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
@@ -131,7 +131,8 @@
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
 <a href="#proof">Capabilities</a>
-<a href="#docs">Docs</a>
+<a href="#docs">Downloads</a>
+<a href="https://emulebb.org/android/">Android</a>
 <a href="#repos">Repositories</a>
 <a href="https://emulebb.org/faq/">FAQ</a>
 </nav>
@@ -140,8 +141,8 @@
 <section class="hero">
 <div class="hero-copy">
 <p class="eyebrow">Active beta</p>
-<h1>The universal eMule daemon</h1>
-<p class="lead">A headless eD2K/Kad client built for resource-efficient sharing, large libraries, and unattended operation. Manage it through its embedded WebUI or authenticated REST API.</p>
+<h1>Run eMule on the device you already leave on</h1>
+<p class="lead">eMuleBB Rust is an open-source eD2K/Kad client for always-on sharing. Run the daemon on a PC, Raspberry Pi, NAS or Android TV. Search, download and manage your library from the browser you already use.</p>
 <div aria-label="Project links" class="actions actions--equal">
 <a class="button primary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use eMuleBB Rust</a>
 <a class="button primary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop with eMuleBB Rust</a>
@@ -152,7 +153,7 @@
 <h2>Packages for your system</h2>
 <p>Choose the newest dated Nightly for Windows, Linux, macOS, Android, or Linux containers.</p>
 <ul class="signal-list">
-<li>Signed Android 12+ APK</li>
+<li>Signed APK for Android 9 and later</li>
 <li>Windows, Linux and macOS packages</li>
 <li>SHA-256 checksums and provenance</li>
 </ul>
@@ -183,13 +184,46 @@
 </section>
 <section class="section docs" id="docs">
 <div class="section-heading">
-<p class="eyebrow">Choose your route</p>
-<h2>Use the client or build with it</h2>
+<p class="eyebrow">Downloads and setup</p>
+<h2>Find eMuleBB for your platform</h2>
+<p>Choose your operating system and CPU, then check the Releases page for the matching package and SHA-256 checksums.</p>
 </div>
 <div class="doc-list">
+<a href="https://github.com/emulebb/emulebb-rust/releases">
+<strong>Download eMuleBB Rust</strong>
+<span>Open GitHub Releases for the current packages and checksums.</span>
+</a>
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">
-<strong>Choose a platform and package</strong>
-<span>Windows, Linux and macOS packages, the signed Android APK, native Android shell archives and Linux containers.</span>
+<strong>Compare all packages and CPU architectures</strong>
+<span>Match package filenames to your device and see the install, update and runtime evidence for each platform.</span>
+</a>
+<a href="https://emulebb.org/android/">
+<strong>Get eMule for Android and Android TV</strong>
+<span>One signed APK for Android 9 or newer on ARM64, ARMv7 and x86_64. See SHIELD and Fire TV test coverage and native Android shell archives.</span>
+</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#windows-x64-and-arm64">
+<strong>eMule for Windows x64 and ARM64</strong>
+<span>Download a portable ZIP for Intel or AMD x64 PCs or for Windows on ARM64.</span>
+</a>
+<a href="https://emulebb.org/android/#windows-10-32-bit">
+<strong>Using Windows 10 32-bit?</strong>
+<span>Find the separate upstream eMule Community x86 installer.</span>
+</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#macos-intel-and-apple-silicon">
+<strong>eMule for Mac (Intel and Apple Silicon)</strong>
+<span>Choose an Intel, Apple Silicon or Universal 2 DMG when listed in Releases.</span>
+</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">
+<strong>eMule for Linux and Raspberry Pi</strong>
+<span>Find x64 and ARM64 DEBs for Debian and Ubuntu, Fedora RPMs, Alpine APKs, AppImages and static musl archives. Releases also list the Arch Linux x64 Pacman package.</span>
+</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">
+<strong>Docker, Podman and NAS</strong>
+<span>Run the Ubuntu or Alpine container on Linux x64 or ARM64. Choose the NAS Compose bundle when your release provides it.</span>
+</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#openwrt">
+<strong>eMule for OpenWrt</strong>
+<span>Find OpenWrt APK packages for x86_64 and aarch64. Check your router firmware and writable storage before installing.</span>
 </a>
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">
 <strong>Launch and use the client</strong>
@@ -240,7 +274,7 @@
 <a href="languages/">Languages</a>
 <a href="https://github.com/emulebb">GitHub</a>
 <a href="https://discord.gg/uWQa9g37">Discord</a>
-<a class="maintenance-link" href="https://github.com/emulebb/emulebb/releases/tag/emulebb-v0.7.3">MFC 0.7.3 release archive</a>
+<a class="maintenance-link" href="https://github.com/emulebb/emulebb/releases">eMuleBB MFC releases</a>
 </div>
 </footer>
 <script>

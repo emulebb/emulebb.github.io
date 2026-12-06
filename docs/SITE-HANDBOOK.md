@@ -333,6 +333,7 @@ mobile rendering before pushing.
 Current public files:
 
 - `index.html`: canonical English page
+- `android/index.html`: English Android download, supported ABIs and device evidence
 - `rust/index.html`: no-index compatibility redirect to the homepage
 - locale `index.html` files under the stock eMule language directories listed
   in the Localization Policy

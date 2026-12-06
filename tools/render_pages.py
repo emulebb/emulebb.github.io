@@ -26,6 +26,8 @@ PICO_CDN = "https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.
 GA_MEASUREMENT_ID = "G-8G02C2WFEB"
 RUST_RELEASES_URL = "https://github.com/emulebb/emulebb-rust/releases"
 RUST_REPOSITORY_URL = "https://github.com/emulebb/emulebb-rust"
+MFC_RELEASES_URL = "https://github.com/emulebb/emulebb/releases"
+COMMUNITY_RELEASES_URL = "https://github.com/irwir/eMule/releases/"
 DEFAULT_PUBLIC_PRESENCE_CONTRACT = (
     Path(__file__).resolve().parents[2] / "emulebb-tooling" / "manifests" / "public-presence.v1.json"
 )
@@ -134,6 +136,7 @@ PAGES = (
     PageSpec("zh_tw", "zh-TW", "zh-TW", "zh-tw", "0.8", "繁體中文"),
 )
 LANGUAGE_PAGE = PageSpec("languages", "en", "en", "languages", "0.7", "Languages")
+ANDROID_PAGE = PageSpec("android", "en", "en", "android", "0.9", "Android")
 RUST_REDIRECT_PATH = Path("rust") / "index.html"
 FAQ_LOCALE_KEYS = ("en", "it", "es", "pt_br", "pt_pt", "fr", "de", "pl", "nl", "ru", "tr", "uk", "ko", "ar_ae", "zh_cn", "ja")
 FAQ_PAGE_BY_KEY = {
@@ -889,10 +892,10 @@ def prepare_english_faq(routes: dict[str, Any], summary: str) -> None:
             faq_item(
                 "Which package should I download?",
                 "Choose the newest dated Nightly for Windows, Linux, macOS, Android or Linux containers. "
-                "For Android 12 and later, use the signed APK for ARM64 and x86_64. Start its foreground service manually. "
+                "For Android 9 and later, use the signed APK for ARM64, ARMv7 or x86_64. Start its foreground service manually. "
                 "Separate native Android shell archives have compile and ELF checks. "
                 "See the platform guide for the APK's emulator coverage and the evidence for each build.",
-                "Platforms and downloads", user["downloads_url"],
+                "See all packages, or install on Android", f"{SITE_BASE_URL}/#docs",
             ),
             faq_item(
                 "How do I open the browser console?",
@@ -919,7 +922,6 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
     product = rust_product(contract)
     channels = {channel["key"]: channel for channel in contract["release_channels"]}
     rust_channel = channels["rust-nightly"]
-    mfc_channel = channels["mfc-stable"]
     repositories = {repository["key"]: repository for repository in contract["repositories"]}
     routes = contract.get("reader_routes") or {
         "use": {"label": "Use eMuleBB Rust", "url": product["docs_url"], "downloads_url": product["nightly_url"]},
@@ -938,26 +940,31 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
         if page.key == "en":
             content.update(
                 {
-                    "title": "eMuleBB Rust | The universal eMule daemon",
+                    "title": "eMule Downloads for Windows, Android, Linux & Mac | eMuleBB Rust",
                     "meta_description": (
-                        "A resource-efficient eD2K and Kad daemon for unattended sharing and large libraries, "
-                        "with an embedded WebUI and authenticated REST API."
+                        "Run open-source eMule on Windows, Android TV, Linux, Mac, Raspberry Pi or a NAS. "
+                        "Download eMuleBB Rust and manage eD2K and Kad transfers from a browser."
                     ),
-                    "og_title": "eMuleBB Rust | The universal eMule daemon",
+                    "og_title": "eMuleBB Rust | Download eMule for your platform",
                     "og_description": contract["organization"]["summary"],
                     "structured_description": contract["organization"]["summary"],
                     "nav": [
                         {"href": routes["use"]["url"], "label": "Use"},
                         {"href": routes["develop"]["url"], "label": "Develop"},
                         {"id": "proof", "label": "Capabilities"},
-                        {"id": "docs", "label": "Docs"},
+                        {"id": "docs", "label": "Downloads"},
+                        {"href": ANDROID_PAGE.url, "label": "Android"},
                         {"id": "repos", "label": "Repositories"},
                         {"href": faq_href, "label": "FAQ"},
                     ],
                     "hero": {
                         "eyebrow": product["lifecycle_label"],
-                        "h1": "The universal eMule daemon",
-                        "lead": contract["organization"]["summary"],
+                        "h1": "Run eMule on the device you already leave on",
+                        "lead": (
+                            "eMuleBB Rust is an open-source eD2K/Kad client for always-on sharing. "
+                            "Run the daemon on a PC, Raspberry Pi, NAS or Android TV. "
+                            "Search, download and manage your library from the browser you already use."
+                        ),
                         "install": routes["use"]["label"],
                         "primary_href": routes["use"]["url"],
                         "source": routes["develop"]["label"],
@@ -967,7 +974,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         "panel_h2": "Packages for your system",
                         "panel_p": rust_channel["description"],
                         "signals": [
-                            "Signed Android 12+ APK",
+                            "Signed APK for Android 9 and later",
                             "Windows, Linux and macOS packages",
                             "SHA-256 checksums and provenance",
                         ],
@@ -993,12 +1000,53 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         ],
                     },
                     "docs": {
-                        **s("Choose your route", "Use the client or build with it"),
+                        **s("Downloads and setup", "Find eMuleBB for your platform",
+                            "Choose your operating system and CPU, then check the Releases page for the matching package and SHA-256 checksums."),
                         "links": [
                             {
+                                "href": product["nightly_url"],
+                                "title": "Download eMuleBB Rust",
+                                "text": "Open GitHub Releases for the current packages and checksums.",
+                            },
+                            {
                                 "href": routes["use"]["downloads_url"],
-                                "title": "Choose a platform and package",
-                                "text": "Windows, Linux and macOS packages, the signed Android APK, native Android shell archives and Linux containers.",
+                                "title": "Compare all packages and CPU architectures",
+                                "text": "Match package filenames to your device and see the install, update and runtime evidence for each platform.",
+                            },
+                            {
+                                "href": ANDROID_PAGE.url,
+                                "title": "Get eMule for Android and Android TV",
+                                "text": "One signed APK for Android 9 or newer on ARM64, ARMv7 and x86_64. See SHIELD and Fire TV test coverage and native Android shell archives.",
+                            },
+                            {
+                                "href": f'{routes["use"]["downloads_url"]}#windows-x64-and-arm64',
+                                "title": "eMule for Windows x64 and ARM64",
+                                "text": "Download a portable ZIP for Intel or AMD x64 PCs or for Windows on ARM64.",
+                            },
+                            {
+                                "href": f'{ANDROID_PAGE.url}#windows-10-32-bit',
+                                "title": "Using Windows 10 32-bit?",
+                                "text": "Find the separate upstream eMule Community x86 installer.",
+                            },
+                            {
+                                "href": f'{routes["use"]["downloads_url"]}#macos-intel-and-apple-silicon',
+                                "title": "eMule for Mac (Intel and Apple Silicon)",
+                                "text": "Choose an Intel, Apple Silicon or Universal 2 DMG when listed in Releases.",
+                            },
+                            {
+                                "href": f'{routes["use"]["downloads_url"]}#linux',
+                                "title": "eMule for Linux and Raspberry Pi",
+                                "text": "Find x64 and ARM64 DEBs for Debian and Ubuntu, Fedora RPMs, Alpine APKs, AppImages and static musl archives. Releases also list the Arch Linux x64 Pacman package.",
+                            },
+                            {
+                                "href": f'{routes["use"]["downloads_url"]}#containers',
+                                "title": "Docker, Podman and NAS",
+                                "text": "Run the Ubuntu or Alpine container on Linux x64 or ARM64. Choose the NAS Compose bundle when your release provides it.",
+                            },
+                            {
+                                "href": f'{routes["use"]["downloads_url"]}#openwrt',
+                                "title": "eMule for OpenWrt",
+                                "text": "Find OpenWrt APK packages for x86_64 and aarch64. Check your router firmware and writable storage before installing.",
                             },
                             {
                                 "href": routes["use"]["url"],
@@ -1035,8 +1083,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                     },
                 }
             )
-            content["maintenance"] = {"href": mfc_channel["download_url"],
-                                      "label": mfc_channel["label"]}
+            content["maintenance"] = {"href": MFC_RELEASES_URL, "label": "eMuleBB MFC releases"}
             continue
 
         summary = content["intro"]
@@ -1185,7 +1232,7 @@ def render_sitemap(lastmod: str) -> str:
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    for page in (*PAGES, LANGUAGE_PAGE, *FAQ_PAGES):
+    for page in (*PAGES, LANGUAGE_PAGE, *FAQ_PAGES, ANDROID_PAGE):
         lines.extend(
             [
                 "  <url>",
@@ -1259,6 +1306,17 @@ def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[P
         groups=language_groups(),
         brand=branding,
         asset_prefix=relative_prefix(LANGUAGE_PAGE),
+    )
+    android = json.loads((root / "content" / "android.json").read_text(encoding="utf-8"))
+    outputs[ANDROID_PAGE.output_path] = env.get_template("android.html.j2").render(
+        site_base_url=SITE_BASE_URL,
+        pico_cdn=PICO_CDN,
+        page=ANDROID_PAGE,
+        content=to_namespace(android),
+        platform_docs=f"{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#keep-a-shield-or-other-tv-device-running",
+        rust_releases=RUST_RELEASES_URL,
+        mfc_release=MFC_RELEASES_URL,
+        brand=branding,
     )
     outputs[Path("sitemap.xml")] = render_sitemap(lastmod)
     outputs[Path("robots.txt")] = f"User-agent: *\nAllow: /\n\nSitemap: {SITE_BASE_URL}/sitemap.xml\n"
