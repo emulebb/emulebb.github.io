@@ -799,9 +799,9 @@ def make_evergreen_locale_content(record: dict[str, Any]) -> dict[str, Any]:
     summary = record["summary"]
     return {
         "title": record["title"],
-        "meta_description": summary,
+        "meta_description": record.get("description", summary),
         "og_title": record["title"],
-        "og_description": summary,
+        "og_description": record.get("description", summary),
         "structured_description": summary,
         "nav_label": record["nav_label"],
         "project_links_label": record["product_summary_label"],
@@ -809,6 +809,7 @@ def make_evergreen_locale_content(record: dict[str, Any]) -> dict[str, Any]:
         "footer_links_label": record["footer_links_label"],
         "nav": [{"label": label} for label in record["nav"]],
         "intro": summary,
+        "platform_links": record.get("platform_links"),
         "why": {
             **s(record["nav"][0], "eMuleBB", summary),
             "cards": [c("eD2K · Kad", "eMuleBB", summary)],
@@ -1088,8 +1089,6 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
 
         summary = content["intro"]
         nav_labels = [item["label"] for item in content["nav"]]
-        content["meta_description"] = summary
-        content["og_description"] = summary
         content["structured_description"] = summary
         content["nav"] = [
             {"href": product["nightly_url"], "label": nav_labels[2], "class": "nav-download"},
@@ -1119,6 +1118,21 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                 {"href": product["docs_url"], "title": "eMuleBB Rust docs", "text": summary},
             ],
         }
+        if platform_links := content.get("platform_links"):
+            content["docs"] = {
+                **s(*DOC_SECTION_COPY[page.key]),
+                "links": [
+                    {"href": ANDROID_PAGE.url, "title": platform_links["android_label"]},
+                    {"href": routes["use"]["downloads_url"], "title": platform_links["downloads_label"]},
+                    {"href": product["docs_url"], "title": platform_links["docs_label"]},
+                ],
+                "compatibility": {
+                    "title": platform_links["windows_title"],
+                    "note": platform_links["windows_note"],
+                    "label": platform_links["community_label"],
+                    "href": COMMUNITY_RELEASES_URL,
+                },
+            }
         content["repos"] = {
             **s(nav_labels[-1], "eMuleBB"),
             "links": [

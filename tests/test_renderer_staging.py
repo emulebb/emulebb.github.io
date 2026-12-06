@@ -110,3 +110,11 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn("signed APK for ARM64, ARMv7 or x86_64", faq)
         self.assertIn("native Android shell archives have compile and ELF checks", faq)
         self.assertNotIn("experimental", faq.lower())
+        for directory, language in (("de", "de"), ("zh-cn", "zh-CN"), ("ru", "ru"), ("es", "es"), ("pt-br", "pt-BR")):
+            with self.subTest(directory=directory):
+                localized = outputs[Path(directory) / "index.html"]
+                self.assertIn(f'<html lang="{language}"', localized)
+                self.assertIn(f'<link href="https://emulebb.org/{directory}/" rel="canonical"/>', localized)
+                self.assertIn('href="https://emulebb.org/android/"', localized)
+                self.assertIn('href="https://github.com/irwir/eMule/releases/"', localized)
+                self.assertNotIn("/releases/tag/", localized)

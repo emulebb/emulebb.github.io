@@ -149,10 +149,16 @@
 {%- for link in content.docs.links %}
 <a href="{{ link.href }}">
 <strong>{{ link.title }}</strong>
+{%- if link.text %}
 <span>{{ link.text | safe }}</span>
+{%- endif %}
 </a>
 {%- endfor %}
 </div>
+{%- if content.docs.compatibility %}
+<h3>{{ content.docs.compatibility.title }}</h3>
+<p>{{ content.docs.compatibility.note }} <a href="{{ content.docs.compatibility.href }}">{{ content.docs.compatibility.label }}</a></p>
+{%- endif %}
 </section>
 <section class="section repos" id="repos">
 {{ section_heading(content.repos) }}

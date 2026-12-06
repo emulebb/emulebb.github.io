@@ -25,8 +25,8 @@
     "language_link": "اللغات"
   },
   "de": {
-    "title": "eMuleBB Startseite | eMule broadband edition",
-    "summary": "eMuleBB ist zugleich Produktarbeit und Ingenieurspraxis: einen komplexen nativen Windows-Client mit echtem Netzwerkverhalten bewahren und ihn dann mit modernen Builds, Tests, Dokumentation, Automatisierung und Release-Nachweisen umgeben.",
+    "title": "eMule für Android und Windows | eMuleBB Rust",
+    "summary": "eMuleBB Rust ist ein quelloffener eD2K- und Kad-Client mit einer Browser-Oberfläche zum Suchen, Herunterladen und Teilen. Nutze ihn unter Windows, auf Android-Handys und auf Android TV.",
     "nav_label": "Hauptnavigation",
     "product_summary_label": "eMuleBB Kurzfassung",
     "footer_links_label": "Footer-Links",
@@ -47,11 +47,20 @@
       "label": "Menü",
       "open_label": "Hauptnavigation öffnen"
     },
-    "language_link": "Sprachen"
+    "language_link": "Sprachen",
+    "description": "eMule für Android und Android TV als APK, Windows-Downloads und Anleitungen für den quelloffenen eD2K- und Kad-Client eMuleBB Rust.",
+    "platform_links": {
+      "android_label": "eMule für Android und Android TV",
+      "downloads_label": "Downloads für Windows und andere Plattformen",
+      "docs_label": "eMuleBB Rust: Dokumentation",
+      "windows_title": "eMule für Windows 10 (32 Bit)",
+      "windows_note": "Die aktuellen Windows-Downloads von eMuleBB Rust und eMuleBB MFC sind für x64 und ARM64 verfügbar. Für Windows 10 in der 32-Bit-Version wähle den x86-Installer des eigenständigen eMule Community-Clients.",
+      "community_label": "eMule Community (x86)"
+    }
   },
   "es": {
-    "title": "eMuleBB inicio | eMule broadband edition",
-    "summary": "eMuleBB es a la vez un esfuerzo de producto y una práctica de ingeniería: conservar un cliente nativo de Windows complejo con comportamiento de red real y rodearlo de builds, pruebas, documentación, automatización y evidencia de release modernos.",
+    "title": "eMule para Android y Windows | eMuleBB Rust",
+    "summary": "eMuleBB Rust es un cliente de código abierto para eD2K y Kad. Puedes buscar, descargar y compartir archivos desde el navegador con el cliente en un móvil Android, un dispositivo Android TV o un equipo con Windows.",
     "nav_label": "Navegación principal",
     "product_summary_label": "Resumen de eMuleBB",
     "footer_links_label": "Enlaces del pie",
@@ -72,7 +81,16 @@
       "label": "Menú",
       "open_label": "Abrir navegación principal"
     },
-    "language_link": "Idiomas"
+    "language_link": "Idiomas",
+    "description": "Descarga el APK de eMule para Android y Android TV, elige una versión para Windows y consulta la documentación del cliente eD2K y Kad.",
+    "platform_links": {
+      "android_label": "eMule para Android y Android TV",
+      "downloads_label": "Descargas para Windows y otras plataformas",
+      "docs_label": "Documentación de eMuleBB Rust",
+      "windows_title": "eMule para Windows 10 de 32 bits",
+      "windows_note": "Las descargas actuales de eMuleBB Rust y eMuleBB MFC para Windows son para x64 y ARM64. Si usas Windows 10 de 32 bits, elige el instalador x86 del cliente independiente eMule Community.",
+      "community_label": "eMule Community (x86)"
+    }
   },
   "fr": {
     "title": "Accueil eMuleBB | eMule broadband edition",
@@ -225,8 +243,8 @@
     "language_link": "Języki"
   },
   "pt_br": {
-    "title": "Início eMuleBB | eMule broadband edition",
-    "summary": "O eMuleBB é ao mesmo tempo um esforço de produto e uma prática de engenharia: preservar um cliente Windows nativo complexo com comportamento de rede real e então cercá-lo de builds, testes, documentação, automação e provas de release modernos.",
+    "title": "eMule para Android TV e Windows | eMuleBB Rust",
+    "summary": "O eMuleBB Rust é um cliente de código aberto para eD2K e Kad. Rode o cliente em um celular Android, no Android TV ou no Windows e use o navegador para pesquisar, baixar e compartilhar arquivos.",
     "nav_label": "Navegação principal",
     "product_summary_label": "Resumo do eMuleBB",
     "footer_links_label": "Links do rodapé",
@@ -247,7 +265,16 @@
       "label": "Menu",
       "open_label": "Abrir navegação principal"
     },
-    "language_link": "Idiomas"
+    "language_link": "Idiomas",
+    "description": "Baixe o APK do eMule para Android TV e celulares Android, encontre downloads para Windows e consulte a documentação do cliente eD2K e Kad.",
+    "platform_links": {
+      "android_label": "eMule para Android TV e celulares Android",
+      "downloads_label": "Downloads para Windows e outras plataformas",
+      "docs_label": "Documentação do eMuleBB Rust",
+      "windows_title": "eMule para Windows 10 de 32 bits",
+      "windows_note": "Os downloads atuais do eMuleBB Rust e do eMuleBB MFC para Windows são para x64 e ARM64. Para o Windows 10 de 32 bits, escolha o instalador x86 do eMule Community, que é um cliente separado.",
+      "community_label": "eMule Community (x86)"
+    }
   },
   "pt_pt": {
     "title": "Início eMuleBB | eMule broadband edition",
@@ -275,8 +302,8 @@
     "language_link": "Idiomas"
   },
   "ru": {
-    "title": "Главная eMuleBB | eMule broadband edition",
-    "summary": "eMuleBB — это одновременно продуктовая работа и инженерная практика: сохранить сложный нативный клиент Windows с реальным сетевым поведением, а затем окружить его современными сборками, тестами, документацией, автоматизацией и доказательствами релиза.",
+    "title": "eMule для Android и Windows | eMuleBB Rust",
+    "summary": "eMuleBB Rust — клиент eD2K и Kad с открытым исходным кодом. Он работает на телефонах с Android, устройствах Android TV и компьютерах с Windows. Поиск, загрузка и раздача файлов доступны через браузер.",
     "nav_label": "Основная навигация",
     "product_summary_label": "Кратко об eMuleBB",
     "footer_links_label": "Ссылки в подвале",
@@ -297,7 +324,16 @@
       "label": "Меню",
       "open_label": "Открыть основную навигацию"
     },
-    "language_link": "Языки"
+    "language_link": "Языки",
+    "description": "Скачайте eMule для Android и Android TV в формате APK или выберите сборку для Windows. Документация открытого клиента eD2K и Kad.",
+    "platform_links": {
+      "android_label": "eMule для Android и Android TV",
+      "downloads_label": "Загрузки для Windows и других платформ",
+      "docs_label": "Документация eMuleBB Rust",
+      "windows_title": "eMule для 32-разрядной Windows 10",
+      "windows_note": "Текущие сборки eMuleBB Rust и eMuleBB MFC для Windows доступны для x64 и ARM64. Для 32-разрядной Windows 10 выберите установщик x86 отдельного клиента eMule Community.",
+      "community_label": "eMule Community (x86)"
+    }
   },
   "tr": {
     "title": "eMuleBB ana sayfa | eMule broadband edition",
@@ -350,8 +386,8 @@
     "language_link": "Мови"
   },
   "zh_cn": {
-    "title": "eMuleBB 主页 | eMule broadband edition",
-    "summary": "eMuleBB 既是一项产品努力，也是一种工程实践：保留一个具有真实网络行为的复杂原生 Windows 客户端，然后用现代化的构建、测试、文档、自动化和发布证据将其包围。",
+    "title": "安卓版电骡（eMule）与 Windows 下载 | eMuleBB Rust",
+    "summary": "eMuleBB Rust 是开源的 eD2K 和 Kad 客户端。你可以在 Android 手机、Android TV 或 Windows 上运行它，通过浏览器搜索、下载和共享文件。",
     "nav_label": "主导航",
     "product_summary_label": "eMuleBB 概要",
     "footer_links_label": "页脚链接",
@@ -372,6 +408,15 @@
       "label": "菜单",
       "open_label": "打开主导航"
     },
-    "language_link": "语言"
+    "language_link": "语言",
+    "description": "下载适用于 Android 手机和 Android TV 的电骡（eMule）APK，查看 Windows 版本和开源 eD2K/Kad 客户端的使用文档。",
+    "platform_links": {
+      "android_label": "安卓版电骡（eMule）与 Android TV APK",
+      "downloads_label": "Windows 和其他平台下载",
+      "docs_label": "eMuleBB Rust 使用文档",
+      "windows_title": "Windows 10 32 位版可以使用电骡吗？",
+      "windows_note": "eMuleBB Rust 和 eMuleBB MFC 目前提供 Windows x64 和 ARM64 下载。使用 32 位 Windows 10 时，请选择独立的上游 eMule Community 客户端的 x86 安装包。",
+      "community_label": "eMule Community（x86）"
+    }
   }
 }
