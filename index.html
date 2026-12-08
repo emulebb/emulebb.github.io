@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Run open-source eMule on Windows, Android TV, Linux, Mac, Raspberry Pi or a NAS. Download eMuleBB Rust and manage eD2K and Kad transfers from a browser." name="description"/>
+<meta content="Download eMuleBB Rust for Windows, Android, Linux and Mac. Run eD2K and Kad on Android TV, Raspberry Pi or a NAS and manage transfers from your browser." name="description"/>
 <meta content="index,follow" name="robots"/>
 <meta content="eMuleBB" name="author"/>
 <meta content="eMuleBB Rust | Download eMule for your platform" property="og:title"/>
@@ -142,7 +142,7 @@
 <div class="hero-copy">
 <p class="eyebrow">Active beta</p>
 <h1>Run eMule on the device you already leave on</h1>
-<p class="lead">eMuleBB Rust is an open-source eD2K/Kad client for always-on sharing. Run the daemon on a PC, Raspberry Pi, NAS or Android TV. Search, download and manage your library from the browser you already use.</p>
+<p class="lead">eMuleBB Rust is an open-source eD2K/Kad client for always-on downloading and sharing. Run the daemon on a PC, Raspberry Pi, NAS or Android TV. Search the networks, manage transfers and keep your shared library available from a browser on your network.</p>
 <div aria-label="Project links" class="actions actions--equal">
 <a class="button primary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use eMuleBB Rust</a>
 <a class="button primary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop with eMuleBB Rust</a>
@@ -185,45 +185,53 @@
 <section class="section docs" id="docs">
 <div class="section-heading">
 <p class="eyebrow">Downloads and setup</p>
-<h2>Find eMuleBB for your platform</h2>
-<p>Choose your operating system and CPU, then check the Releases page for the matching package and SHA-256 checksums.</p>
+<h2>Download eMuleBB Rust for your platform</h2>
+<p>Choose your operating system and CPU. GitHub Releases lists the packages, SHA-256 checksums and qualification evidence for each Nightly beta.</p>
 </div>
+<p><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Browse eMuleBB Rust releases</a></p>
+<table class="platform-downloads">
+<thead>
+<tr><th scope="col">Platform</th><th scope="col">Packages and device compatibility</th></tr>
+</thead>
+<tbody>
+<tr>
+<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#windows">Windows x64 and ARM64</a></th>
+<td>Portable ZIP for 64-bit Intel or AMD PCs and Windows on ARM. A Scoop manifest is also available.</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#windows">Windows 10 32-bit (x86)</a></th>
+<td>The Rust x86 ZIP passed a local Windows 10 smoke test. Check the Nightly for a qualified x86 asset. <a href="https://github.com/irwir/eMule/releases/">Separate eMule Community x86 client</a>.</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/android/">Android phones and Android TV</a></th>
+<td>One signed APK for Android 9 and later on ARM64, 32-bit ARM (ARMv7) and x86_64. See the signed NVIDIA SHIELD TV Pro test. Android shell archives are available for ARM64 and x86_64.</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/android/">Amazon Fire TV and Fire OS</a></th>
+<td>Check model and OS compatibility before sideloading. A Fire TV Stick 4K Max (2nd generation) passed a separate 32-bit ARM debug smoke test on Fire OS 8.</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#macos-intel-and-apple-silicon">macOS Intel and Apple Silicon</a></th>
+<td>Choose the Intel x64, Apple Silicon ARM64 or Universal 2 DMG.</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Linux and Raspberry Pi</a></th>
+<td>Debian and Ubuntu DEB, Fedora RPM, Alpine APK, AppImage and static musl archives for x86_64 or ARM64. Arch Linux has an x86_64 Pacman package. Use an ARM64 build on a 64-bit Raspberry Pi OS or Debian installation.</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">Docker, Podman and NAS</a></th>
+<td>Run the Debian or Alpine OCI image on Linux amd64 or arm64. Options include the Debian Docker Compose bundle and a generic NAS Compose bundle for an existing shared library.</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#openwrt">OpenWrt routers</a></th>
+<td>OpenWrt APK packages for selected x86_64 and aarch64 firmware targets. Check the exact target and available writable storage.</td>
+</tr>
+</tbody>
+</table>
 <div class="doc-list">
-<a href="https://github.com/emulebb/emulebb-rust/releases">
-<strong>Download eMuleBB Rust</strong>
-<span>Open GitHub Releases for the current packages and checksums.</span>
-</a>
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">
-<strong>Compare all packages and CPU architectures</strong>
-<span>Match package filenames to your device and see the install, update and runtime evidence for each platform.</span>
-</a>
-<a href="https://emulebb.org/android/">
-<strong>Get eMule for Android and Android TV</strong>
-<span>One signed APK for Android 9 or newer on ARM64, ARMv7 and x86_64. See SHIELD and Fire TV test coverage and native Android shell archives.</span>
-</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#windows-x64-and-arm64">
-<strong>eMule for Windows x64 and ARM64</strong>
-<span>Download a portable ZIP for Intel or AMD x64 PCs or for Windows on ARM64.</span>
-</a>
-<a href="https://emulebb.org/android/#windows-10-32-bit">
-<strong>Using Windows 10 32-bit?</strong>
-<span>Find the separate upstream eMule Community x86 installer.</span>
-</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#macos-intel-and-apple-silicon">
-<strong>eMule for Mac (Intel and Apple Silicon)</strong>
-<span>Choose an Intel, Apple Silicon or Universal 2 DMG when listed in Releases.</span>
-</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">
-<strong>eMule for Linux and Raspberry Pi</strong>
-<span>Find x64 and ARM64 DEBs for Debian and Ubuntu, Fedora RPMs, Alpine APKs, AppImages and static musl archives. Releases also list the Arch Linux x64 Pacman package.</span>
-</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">
-<strong>Docker, Podman and NAS</strong>
-<span>Run the Ubuntu or Alpine container on Linux x64 or ARM64. Choose the NAS Compose bundle when your release provides it.</span>
-</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#openwrt">
-<strong>eMule for OpenWrt</strong>
-<span>Find OpenWrt APK packages for x86_64 and aarch64. Check your router firmware and writable storage before installing.</span>
+<strong>Platform and installation guide</strong>
+<span>Match package filenames to your device and see the setup, update and runtime evidence for each platform.</span>
 </a>
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">
 <strong>Launch and use the client</strong>

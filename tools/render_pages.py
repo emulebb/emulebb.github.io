@@ -943,8 +943,8 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                 {
                     "title": "eMule Downloads for Windows, Android, Linux & Mac | eMuleBB Rust",
                     "meta_description": (
-                        "Run open-source eMule on Windows, Android TV, Linux, Mac, Raspberry Pi or a NAS. "
-                        "Download eMuleBB Rust and manage eD2K and Kad transfers from a browser."
+                        "Download eMuleBB Rust for Windows, Android, Linux and Mac. Run eD2K and Kad on "
+                        "Android TV, Raspberry Pi or a NAS and manage transfers from your browser."
                     ),
                     "og_title": "eMuleBB Rust | Download eMule for your platform",
                     "og_description": contract["organization"]["summary"],
@@ -962,9 +962,9 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         "eyebrow": product["lifecycle_label"],
                         "h1": "Run eMule on the device you already leave on",
                         "lead": (
-                            "eMuleBB Rust is an open-source eD2K/Kad client for always-on sharing. "
-                            "Run the daemon on a PC, Raspberry Pi, NAS or Android TV. "
-                            "Search, download and manage your library from the browser you already use."
+                            "eMuleBB Rust is an open-source eD2K/Kad client for always-on downloading and sharing. "
+                            "Run the daemon on a PC, Raspberry Pi, NAS or Android TV. Search the networks, manage transfers "
+                            "and keep your shared library available from a browser on your network."
                         ),
                         "install": routes["use"]["label"],
                         "primary_href": routes["use"]["url"],
@@ -1001,53 +1001,63 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         ],
                     },
                     "docs": {
-                        **s("Downloads and setup", "Find eMuleBB for your platform",
-                            "Choose your operating system and CPU, then check the Releases page for the matching package and SHA-256 checksums."),
-                        "links": [
+                        **s("Downloads and setup", "Download eMuleBB Rust for your platform",
+                            "Choose your operating system and CPU. GitHub Releases lists the packages, SHA-256 checksums "
+                            "and qualification evidence for each Nightly beta."),
+                        "download": {"href": product["nightly_url"], "label": "Browse eMuleBB Rust releases"},
+                        "platforms": [
                             {
-                                "href": product["nightly_url"],
-                                "title": "Download eMuleBB Rust",
-                                "text": "Open GitHub Releases for the current packages and checksums.",
+                                "href": f'{routes["use"]["downloads_url"]}#windows',
+                                "title": "Windows x64 and ARM64",
+                                "text": "Portable ZIP for 64-bit Intel or AMD PCs and Windows on ARM. A Scoop manifest is also available.",
                             },
                             {
-                                "href": routes["use"]["downloads_url"],
-                                "title": "Compare all packages and CPU architectures",
-                                "text": "Match package filenames to your device and see the install, update and runtime evidence for each platform.",
+                                "href": f'{routes["use"]["downloads_url"]}#windows',
+                                "title": "Windows 10 32-bit (x86)",
+                                "text": "The Rust x86 ZIP passed a local Windows 10 smoke test. Check the Nightly for a qualified x86 asset.",
+                                "extra_href": "https://github.com/irwir/eMule/releases/",
+                                "extra_label": "Separate eMule Community x86 client",
                             },
                             {
                                 "href": ANDROID_PAGE.url,
-                                "title": "Get eMule for Android and Android TV",
-                                "text": "One signed APK for Android 9 or newer on ARM64, ARMv7 and x86_64. See SHIELD and Fire TV test coverage and native Android shell archives.",
+                                "title": "Android phones and Android TV",
+                                "text": "One signed APK for Android 9 and later on ARM64, 32-bit ARM (ARMv7) and x86_64. "
+                                        "See the signed NVIDIA SHIELD TV Pro test. Android shell archives are available for ARM64 and x86_64.",
                             },
                             {
-                                "href": f'{routes["use"]["downloads_url"]}#windows-x64-and-arm64',
-                                "title": "eMule for Windows x64 and ARM64",
-                                "text": "Download a portable ZIP for Intel or AMD x64 PCs or for Windows on ARM64.",
-                            },
-                            {
-                                "href": f'{ANDROID_PAGE.url}#windows-10-32-bit',
-                                "title": "Using Windows 10 32-bit?",
-                                "text": "Find the separate upstream eMule Community x86 installer.",
+                                "href": ANDROID_PAGE.url,
+                                "title": "Amazon Fire TV and Fire OS",
+                                "text": "Check model and OS compatibility before sideloading. A Fire TV Stick 4K Max "
+                                        "(2nd generation) passed a separate 32-bit ARM debug smoke test on Fire OS 8.",
                             },
                             {
                                 "href": f'{routes["use"]["downloads_url"]}#macos-intel-and-apple-silicon',
-                                "title": "eMule for Mac (Intel and Apple Silicon)",
-                                "text": "Choose an Intel, Apple Silicon or Universal 2 DMG when listed in Releases.",
+                                "title": "macOS Intel and Apple Silicon",
+                                "text": "Choose the Intel x64, Apple Silicon ARM64 or Universal 2 DMG.",
                             },
                             {
                                 "href": f'{routes["use"]["downloads_url"]}#linux',
-                                "title": "eMule for Linux and Raspberry Pi",
-                                "text": "Find x64 and ARM64 DEBs for Debian and Ubuntu, Fedora RPMs, Alpine APKs, AppImages and static musl archives. Releases also list the Arch Linux x64 Pacman package.",
+                                "title": "Linux and Raspberry Pi",
+                                "text": "Debian and Ubuntu DEB, Fedora RPM, Alpine APK, AppImage and static musl archives for x86_64 or ARM64. "
+                                        "Arch Linux has an x86_64 Pacman package. Use an ARM64 build on a 64-bit Raspberry Pi OS or Debian installation.",
                             },
                             {
                                 "href": f'{routes["use"]["downloads_url"]}#containers',
                                 "title": "Docker, Podman and NAS",
-                                "text": "Run the Ubuntu or Alpine container on Linux x64 or ARM64. Choose the NAS Compose bundle when your release provides it.",
+                                "text": "Run the Debian or Alpine OCI image on Linux amd64 or arm64. Options include the Debian Docker Compose bundle "
+                                        "and a generic NAS Compose bundle for an existing shared library.",
                             },
                             {
                                 "href": f'{routes["use"]["downloads_url"]}#openwrt',
-                                "title": "eMule for OpenWrt",
-                                "text": "Find OpenWrt APK packages for x86_64 and aarch64. Check your router firmware and writable storage before installing.",
+                                "title": "OpenWrt routers",
+                                "text": "OpenWrt APK packages for selected x86_64 and aarch64 firmware targets. Check the exact target and available writable storage.",
+                            },
+                        ],
+                        "links": [
+                            {
+                                "href": routes["use"]["downloads_url"],
+                                "title": "Platform and installation guide",
+                                "text": "Match package filenames to your device and see the setup, update and runtime evidence for each platform.",
                             },
                             {
                                 "href": routes["use"]["url"],
