@@ -145,6 +145,22 @@
 </section>
 <section class="section docs" id="docs">
 {{ section_heading(content.docs) }}
+{%- if content.docs.platforms %}
+<p><a class="button primary" href="{{ content.docs.download.href }}">{{ content.docs.download.label }}</a></p>
+<table class="platform-downloads">
+<thead>
+<tr><th scope="col">Platform</th><th scope="col">Packages and device compatibility</th></tr>
+</thead>
+<tbody>
+{%- for platform in content.docs.platforms %}
+<tr>
+<th scope="row"><a href="{{ platform.href }}">{{ platform.title }}</a></th>
+<td>{{ platform.text }}{% if platform.extra_href %} <a href="{{ platform.extra_href }}">{{ platform.extra_label }}</a>.{% endif %}</td>
+</tr>
+{%- endfor %}
+</tbody>
+</table>
+{%- endif %}
 <div class="doc-list">
 {%- for link in content.docs.links %}
 <a href="{{ link.href }}">

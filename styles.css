@@ -690,6 +690,24 @@ h3 {
   font-size: 1.05rem;
 }
 
+.platform-downloads {
+  width: 100%;
+  margin-bottom: 24px;
+  border-collapse: collapse;
+}
+
+.platform-downloads th,
+.platform-downloads td {
+  padding: 0.65rem 0.5rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+
+.platform-downloads th:first-child {
+  width: 31%;
+}
+
 .automation {
   display: grid;
   gap: 24px;
