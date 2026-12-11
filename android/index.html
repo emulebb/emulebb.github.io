@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Download the signed eMuleBB Rust APK for Android phones and Android TV. This open-source eD2K and Kad client lets you search, download and share files from your browser." name="description"/>
+<meta content="Install the signed eMuleBB APK on a phone or tablet. Run the eD2K and Kad daemon on Android and manage downloads from a browser." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="eMule for Android — eMuleBB Rust APK for Phones and Android TV" property="og:title"/>
-<meta content="Download the signed eMuleBB Rust APK for Android phones and Android TV. This open-source eD2K and Kad client lets you search, download and share files from your browser." property="og:description"/>
+<meta content="eMule for Android" property="og:title"/>
+<meta content="Install the signed eMuleBB APK on a phone or tablet. Run the eD2K and Kad daemon on Android and manage downloads from a browser." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/android/" property="og:url"/>
 
@@ -26,49 +26,95 @@
 <link href="https://emulebb.org/android/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule for Android — eMuleBB Rust APK for Phones and Android TV</title>
+<title>eMule for Android | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Download the signed eMuleBB Rust APK for Android phones and Android TV. This open-source eD2K and Kad client lets you search, download and share files from your browser.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust for Android", "operatingSystem": "Android 9 or later", "url": "https://emulebb.org/android/"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Install the signed eMuleBB APK on a phone or tablet. Run the eD2K and Kad daemon on Android and manage downloads from a browser.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/android/"}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8G02C2WFEB');
 </script>
 </head>
-<body>
+<body class="page-shell">
 <a class="skip-link" href="#top">Skip to content</a>
+
 <header class="site-header">
-<a aria-label="eMuleBB home" class="brand brand-text" href="../"><img class="brand-logo" src="../assets/brand/emulebb-logo-256.png" width="256" height="256" alt=""/><span>eMuleBB</span></a>
-<div class="actions">
-<a href="../#docs">All platforms</a>
-<a href="../languages/">Languages</a>
-</div>
+<a aria-label="eMule broadband edition home" class="brand brand-text" href="https://emulebb.org/"><img class="brand-logo" src="../assets/brand/emulebb-logo-256.png" width="256" height="256" alt=""/><span dir="ltr">eMuleBB</span></a>
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="Open primary navigation" class="menu-toggle" type="button">
+<span class="menu-toggle-label">Menu</span>
+</button>
+<nav aria-label="Primary navigation" id="primary-nav">
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/#proof">Capabilities</a>
+<a href="https://emulebb.org/#docs">Downloads</a>
+<a href="https://emulebb.org/android/">Android</a>
+<a href="https://emulebb.org/#repos">Repositories</a>
+<a href="https://emulebb.org/faq/">FAQ</a>
+</nav>
 </header>
-<main class="language-page" id="top">
+<main id="top" class="platform-page">
 <section class="section language-hero">
-<h1>eMule for Android — eMuleBB Rust APK for Phones and Android TV</h1>
-<div class="actions">
-<a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Find the signed APK and checksums on GitHub Releases</a>
-</div>
-<p>One signed APK for Android 9 or later (API 28+), with ARM64 (arm64-v8a), 32-bit ARM (armeabi-v7a), and x86_64. Use the Android release asset on phones and compatible Android TV devices.</p>
+<p class="eyebrow">The universal eMule daemon</p>
+<h1>eMule for Android</h1>
+<p class="lead">Signed APK for Android 9 or later on ARM64, 32-bit ARM and x86_64. The daemon does the downloading on the Android device.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+</section>
+<section class="section platform-content">
+<h2>Choose the package</h2>
+<p>Look for <strong>-android-universal.apk</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
+<h2>Get started</h2>
 <ol>
-<li>Open Releases and choose a build that lists Android support. In Assets, download the file ending in -android-universal.apk and compare its SHA-256 with the matching line in SHA256SUMS.</li>
-<li>Open the APK on your phone or sideload it on your TV. If Android prompts you, allow the chosen installer to install this APK.</li>
-<li>Open eMuleBB, select Start, then open the WebUI at the address the app shows. Use the API key shown by the app. Start eMuleBB again after reboot.</li>
+<li>Open the APK and allow your chosen installer to install it if Android asks.</li>
+<li>Launch eMuleBB, tap Start, then open the WebUI and enter the API key shown by the app.</li>
 </ol>
-<p>Download the signed eMuleBB Rust APK for Android phones and Android TV. This open-source eD2K and Kad client lets you search, download and share files from your browser.</p>
-</section>
-<section class="section">
-<h2>Android TV and Fire TV evidence</h2>
+<p>Use app storage if you want the simplest setup. Review the storage guide before sharing existing folders. Start eMuleBB again after reboot.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#android-application">Read the full platform setup guide</a></p>
 
-<p><strong>NVIDIA SHIELD TV Pro (2019).</strong> The signed ARM64 app stayed up for more than 26 hours on Android TV 11. The LAN WebUI responded at the final standby check with the display off. USB and sustained transfers were outside that check. </p>
+<h2 id="windows-10-32-bit">Windows 10 on a 32-bit PC</h2>
+<p>Use the <a href="https://emulebb.org/windows-32-bit/">Windows x86 ZIP guide</a> to pick the native package.</p>
 
-<p><strong>Fire TV Stick 4K Max (2nd generation).</strong> An earlier 32-bit ARM debug APK on Fire OS 8 passed remote control, authenticated LAN WebUI, and a verified download to app storage. The 2024 Fire TV Stick HD still awaits a retail test. <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#retail-smoke-on-2026-12-04">Test evidence</a></p>
 
-<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#keep-a-shield-or-other-tv-device-running">Android storage and background operation guide</a></p>
-</section>
-<section class="section">
-<h2 id="windows-10-32-bit">eMule for Windows 10 32-bit</h2>
-<p>The current <a href="https://github.com/emulebb/emulebb-rust/releases">eMuleBB Rust</a> and <a href="https://github.com/emulebb/emulebb/releases">eMuleBB MFC</a> Windows downloads are available for x64 and ARM64. For 32-bit Windows 10, use the <a href="https://github.com/irwir/eMule/releases/">upstream eMule Community release</a> and choose its x86 installer. It is a separate client.</p>
+<h2>Related platforms</h2>
+<ul><li><a href="https://emulebb.org/android-tv/">eMule for Android TV</a></li><li><a href="https://emulebb.org/nvidia-shield/">eMule for NVIDIA SHIELD TV</a></li><li><a href="https://emulebb.org/fire-tv/">eMule for Amazon Fire TV Stick</a></li></ul>
+
 </section>
 </main>
+<footer>
+<span>eMule broadband edition</span>
+<div class="footer-links" aria-label="Footer links">
+<a href="https://emulebb.org/languages/">Languages</a>
+<a href="https://github.com/emulebb/emulebb-rust">GitHub</a>
+<a href="https://github.com/emulebb/emulebb-rust/releases">Releases</a>
+</div>
+</footer>
+<script>
+      (function () {
+        var button = document.querySelector(".menu-toggle");
+        var nav = document.getElementById("primary-nav");
+        if (!button || !nav) {
+          return;
+        }
+        function setOpen(open) {
+          nav.classList.toggle("is-open", open);
+          button.setAttribute("aria-expanded", String(open));
+          button.setAttribute("aria-label", open ? "Close primary navigation" : "Open primary navigation");
+        }
+        setOpen(false);
+        button.addEventListener("click", function () {
+          setOpen(button.getAttribute("aria-expanded") !== "true");
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target && event.target.closest("a")) {
+            setOpen(false);
+          }
+        });
+      })();
+    </script>
 </body>
 </html>

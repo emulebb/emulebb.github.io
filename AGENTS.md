@@ -27,7 +27,7 @@ edition. Everything below is this repo's local deltas only.
 - Only shipped, landed, passed, or release-proven features belong in the public
   homepage feature/catalog copy.
 - Keep English canonical. Only the homepage and FAQ have localized variants.
-  Their copy is frozen, minimal, and evergreen: do not add versions, beta
+  Use complete evergreen product copy on the localized homepages: do not add versions, beta
   targets, ETAs, or time-sensitive release status. The English homepage owns
   current Rust product positioning. `/rust/` is only a no-index compatibility
   redirect. Locale pages keep the English section structure, reciprocal

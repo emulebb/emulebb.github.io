@@ -1,6 +1,6 @@
 {%- macro section_heading(section) -%}
 <div class="section-heading">
-<p class="eyebrow">{{ section.eyebrow }}</p>
+{% if section.eyebrow %}<p class="eyebrow">{{ section.eyebrow }}</p>{% endif %}
 <h2>{{ section.h2 }}</h2>
 {%- if section.p %}
 <p>{{ section.p | safe }}</p>
@@ -86,7 +86,7 @@
             "@type": "SoftwareApplication",
             "@id": "{{ site_base_url }}/#emulebb-rust",
             "name": "eMuleBB Rust",
-            "applicationCategory": "Peer-to-peer file sharing client",
+            "applicationCategory": "Peer-to-peer file sharing",
             "operatingSystem": "Windows, Linux, macOS, Android",
             "url": "{{ site_base_url }}/",
             "codeRepository": "https://github.com/emulebb/emulebb-rust",
@@ -102,21 +102,7 @@
 </head>
 <body>
 <a class="skip-link" href="#top">Skip to content</a>
-<header class="site-header">
-<a aria-label="eMule broadband edition home" class="brand brand-text" href="#top">{% if brand %}<img class="brand-logo" src="{{ asset_prefix }}{{ brand.logo_path }}" width="256" height="256" alt=""/>{% endif %}<span dir="ltr">eMuleBB</span></a>
-<button aria-controls="primary-nav" aria-expanded="false" aria-label="{{ content.menu.open_label }}" class="menu-toggle" type="button">
-<span class="menu-toggle-label">{{ content.menu.label }}</span>
-</button>
-<nav aria-label="{{ content.nav_label }}" id="primary-nav">
-{%- for item in content.nav %}
-{%- if item.href %}
-<a{% if item.class is defined and item.class %} class="{{ item.class }}"{% endif %} href="{{ item.href }}">{{ item.label }}</a>
-{%- else %}
-<a href="#{{ item.id }}">{{ item.label }}</a>
-{%- endif %}
-{%- endfor %}
-</nav>
-</header>
+{% include "site-header.html.j2" %}
 <main id="top">
 <section class="hero">
 <div class="hero-copy">
@@ -132,16 +118,16 @@
 <p class="panel-kicker">{{ content.hero.panel_kicker }}</p>
 <h2>{{ content.hero.panel_h2 }}</h2>
 <p>{{ content.hero.panel_p }}</p>
-<ul class="signal-list">
+{% if content.hero.signals %}<ul class="signal-list">
 {%- for signal in content.hero.signals %}
 <li>{{ signal }}</li>
 {%- endfor %}
-</ul>
+</ul>{% endif %}
 </aside>
 </section>
 <section class="section proof" id="proof">
 {{ section_heading(content.proof) }}
-{{ card_grid(content.proof.h2, content.proof.cards) }}
+{% if content.proof.cards %}{{ card_grid(content.proof.h2, content.proof.cards) }}{% endif %}
 </section>
 <section class="section docs" id="docs">
 {{ section_heading(content.docs) }}
@@ -197,28 +183,6 @@
 {% if content.maintenance %}<a class="maintenance-link" href="{{ content.maintenance.href }}">{{ content.maintenance.label }}</a>{% endif %}
 </div>
 </footer>
-<script>
-      (function () {
-        var button = document.querySelector(".menu-toggle");
-        var nav = document.getElementById("primary-nav");
-        if (!button || !nav) {
-          return;
-        }
-        function setOpen(open) {
-          nav.classList.toggle("is-open", open);
-          button.setAttribute("aria-expanded", String(open));
-          button.setAttribute("aria-label", open ? {{ content.menu.close_label | tojson }} : {{ content.menu.open_label | tojson }});
-        }
-        setOpen(false);
-        button.addEventListener("click", function () {
-          setOpen(button.getAttribute("aria-expanded") !== "true");
-        });
-        nav.addEventListener("click", function (event) {
-          if (event.target && event.target.closest("a")) {
-            setOpen(false);
-          }
-        });
-      })();
-    </script>
+{% include "site-menu.html.j2" %}
 </body>
 </html>

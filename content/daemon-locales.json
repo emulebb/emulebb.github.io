@@ -1,0 +1,346 @@
+{
+  "ar_ae": {
+    "heading": "خدمة eMule الشاملة",
+    "summary": "يعمل eMuleBB Rust في الخلفية كعميل لشبكتي eD2K وKad.",
+    "usage": "ابحث عن الملفات ونزّلها وشارك مجلداتك من المتصفح، أو استخدم واجهة REST API الموثّقة بمفتاح.",
+    "platform_title": "الأجهزة المدعومة",
+    "platforms": "تتوفر حزم لأجهزة Android وWindows وLinux وmacOS، ولخوادم NAS وLinux on IBM Z.",
+    "setup": "اختر حزمة جهازك من GitHub Releases، وشغّل الخدمة، ثم افتح واجهة الويب من جهاز على الشبكة المحلية."
+  },
+  "eu": {
+    "heading": "eMule zerbitzu unibertsala",
+    "summary": "eMuleBB Rust atzeko planoan dabil eD2K eta Kad sareetako bezero gisa.",
+    "usage": "Bilatu eta deskargatu fitxategiak eta partekatu karpetak nabigatzailetik edo autentifikatutako REST APIaren bidez.",
+    "platform_title": "Non exekutatu",
+    "platforms": "Android, Windows, Linux eta macOS, baita NAS eta IBM Z sistemak ere.",
+    "setup": "Aukeratu paketea GitHub Releases atalean, abiarazi zerbitzua eta ireki WebUI sare lokaleko nabigatzaile batean."
+  },
+  "bg": {
+    "heading": "Универсалният демон за eMule",
+    "summary": "eMuleBB Rust работи във фонов режим като клиент за мрежите eD2K и Kad.",
+    "usage": "Търсете, изтегляйте и споделяйте файлове през браузъра или чрез REST API с удостоверяване.",
+    "platform_title": "Поддържани устройства",
+    "platforms": "Има пакети за Android, Windows, Linux и macOS, както и варианти за NAS и IBM Z.",
+    "setup": "Изберете пакет от GitHub Releases, стартирайте демона и отворете WebUI от устройство в локалната мрежа."
+  },
+  "ca": {
+    "heading": "El dimoni universal d’eMule",
+    "summary": "eMuleBB Rust s’executa en segon pla com a client de les xarxes eD2K i Kad.",
+    "usage": "Cerqueu, baixeu i compartiu fitxers des del navegador o amb l’API REST autenticada.",
+    "platform_title": "On es pot executar",
+    "platforms": "Android, Windows, Linux i macOS, amb opcions per a NAS i Linux en IBM Z.",
+    "setup": "Trieu el paquet del vostre dispositiu a GitHub Releases, engegueu el dimoni i obriu el WebUI des de la xarxa local."
+  },
+  "cs": {
+    "heading": "Univerzální démon eMule",
+    "summary": "eMuleBB Rust běží na pozadí jako klient sítí eD2K a Kad.",
+    "usage": "Vyhledávejte, stahujte a sdílejte soubory z prohlížeče nebo přes ověřené rozhraní REST API.",
+    "platform_title": "Kde běží",
+    "platforms": "Android, Windows, Linux a macOS, včetně možností pro NAS a Linux na IBM Z.",
+    "setup": "Vyberte balíček na GitHub Releases, spusťte démona a otevřete WebUI v prohlížeči v místní síti."
+  },
+  "da": {
+    "heading": "Den universelle eMule-daemon",
+    "summary": "eMuleBB Rust kører i baggrunden som klient på eD2K- og Kad-netværkene.",
+    "usage": "Søg efter, hent og del filer via browseren eller det godkendte REST API.",
+    "platform_title": "Hvor kan den køre?",
+    "platforms": "Android, Windows, Linux og macOS med muligheder for NAS og Linux på IBM Z.",
+    "setup": "Vælg pakken på GitHub Releases, start daemonen, og åbn WebUI fra en browser på lokalnettet."
+  },
+  "el": {
+    "heading": "Η καθολική υπηρεσία eMule",
+    "summary": "Το eMuleBB Rust εκτελείται στο παρασκήνιο ως πελάτης των δικτύων eD2K και Kad.",
+    "usage": "Αναζητήστε, κατεβάστε και μοιραστείτε αρχεία από τον περιηγητή ή μέσω του REST API με έλεγχο ταυτότητας.",
+    "platform_title": "Συσκευές και συστήματα",
+    "platforms": "Android, Windows, Linux και macOS, καθώς και NAS και Linux σε IBM Z.",
+    "setup": "Επιλέξτε πακέτο από το GitHub Releases, εκκινήστε την υπηρεσία και ανοίξτε το WebUI από το τοπικό δίκτυο."
+  },
+  "es": {
+    "heading": "El daemon universal de eMule",
+    "summary": "eMuleBB Rust se ejecuta en segundo plano como cliente de las redes eD2K y Kad.",
+    "usage": "Busca, descarga y comparte archivos desde el navegador o mediante una API REST autenticada.",
+    "platform_title": "Dónde se puede ejecutar",
+    "platforms": "Hay paquetes para Android, Windows, Linux y macOS, además de opciones para NAS y Linux en IBM Z.",
+    "setup": "Elige tu paquete en GitHub Releases, inicia el daemon y abre la interfaz web desde un dispositivo de la red local."
+  },
+  "ast": {
+    "heading": "El serviciu universal d’eMule",
+    "summary": "eMuleBB Rust funciona en segundu planu como veceru de les redes eD2K y Kad.",
+    "usage": "Busca, descarga y comparte ficheros dende’l restolador o cola API REST autenticada.",
+    "platform_title": "Onde funciona",
+    "platforms": "Android, Windows, Linux y macOS, con opciones pa NAS y Linux n’IBM Z.",
+    "setup": "Escueye’l paquete en GitHub Releases, arranca’l serviciu y abre la interfaz web dende la rede local."
+  },
+  "et": {
+    "heading": "Universaalne eMule’i deemon",
+    "summary": "eMuleBB Rust töötab taustal eD2K ja Kad võrkude kliendina.",
+    "usage": "Otsi, laadi alla ja jaga faile brauseris või autenditud REST API kaudu.",
+    "platform_title": "Kus see töötab",
+    "platforms": "Android, Windows, Linux ja macOS, samuti NAS ning Linux IBM Z-l.",
+    "setup": "Vali pakett GitHub Releases lehelt, käivita deemon ja ava WebUI kohtvõrgu brauseris."
+  },
+  "fa": {
+    "heading": "سرویس همگانی eMule",
+    "summary": "eMuleBB Rust در پس‌زمینه به‌عنوان کارخواه شبکه‌های eD2K و Kad اجرا می‌شود.",
+    "usage": "فایل‌ها را در مرورگر جست‌وجو، دریافت و هم‌رسانی کنید یا از API احراز هویت‌شدهٔ REST استفاده کنید.",
+    "platform_title": "دستگاه‌های پشتیبانی‌شده",
+    "platforms": "برای Android، Windows، Linux و macOS و همچنین NAS و Linux روی IBM Z بسته وجود دارد.",
+    "setup": "بستهٔ دستگاهتان را از GitHub Releases بگیرید، سرویس را راه بیندازید و رابط وب را از شبکهٔ محلی باز کنید."
+  },
+  "fi": {
+    "heading": "Yleiskäyttöinen eMule-taustapalvelu",
+    "summary": "eMuleBB Rust toimii taustalla eD2K- ja Kad-verkkojen asiakasohjelmana.",
+    "usage": "Hae, lataa ja jaa tiedostoja selaimella tai tunnistautumista käyttävällä REST-rajapinnalla.",
+    "platform_title": "Missä se toimii",
+    "platforms": "Android, Windows, Linux ja macOS sekä NAS ja Linux IBM Z:llä.",
+    "setup": "Valitse paketti GitHub Releases -sivulta, käynnistä palvelu ja avaa verkkokäyttöliittymä lähiverkossa."
+  },
+  "br": {
+    "heading": "Servij hollek eMule",
+    "summary": "eMuleBB Rust a labour en drekleur evel kliant evit rouedadoù eD2K ha Kad.",
+    "usage": "Klaskit, pellgargit ha rannit restroù gant ar merdeer pe gant an API REST gant gwiriadur.",
+    "platform_title": "Pelec’h e labour",
+    "platforms": "Android, Windows, Linux ha macOS, ha diskoulmoù evit NAS ha Linux war IBM Z.",
+    "setup": "Dibabit ar pakad war GitHub Releases, lañsit ar servij hag digorit ar WebUI diwar ar rouedad lec’hel."
+  },
+  "pt_br": {
+    "heading": "O daemon universal do eMule",
+    "summary": "O eMuleBB Rust roda em segundo plano como cliente das redes eD2K e Kad.",
+    "usage": "Busque, baixe e compartilhe arquivos pelo navegador ou pela API REST autenticada.",
+    "platform_title": "Onde roda",
+    "platforms": "Há pacotes para Android, Windows, Linux e macOS, além de opções para NAS e Linux no IBM Z.",
+    "setup": "Escolha o pacote no GitHub Releases, inicie o daemon e abra a interface web de um dispositivo na rede local."
+  },
+  "pt_pt": {
+    "heading": "O daemon universal do eMule",
+    "summary": "O eMuleBB Rust corre em segundo plano como cliente das redes eD2K e Kad.",
+    "usage": "Pesquise, descarregue e partilhe ficheiros no navegador ou através da API REST autenticada.",
+    "platform_title": "Onde pode correr",
+    "platforms": "Há pacotes para Android, Windows, Linux e macOS, com opções para NAS e Linux no IBM Z.",
+    "setup": "Escolha o pacote no GitHub Releases, inicie o daemon e abra a interface web a partir da rede local."
+  },
+  "gl": {
+    "heading": "O daemon universal de eMule",
+    "summary": "eMuleBB Rust execútase en segundo plano como cliente das redes eD2K e Kad.",
+    "usage": "Busca, descarga e comparte ficheiros desde o navegador ou mediante a API REST autenticada.",
+    "platform_title": "Onde funciona",
+    "platforms": "Hai paquetes para Android, Windows, Linux e macOS, con opcións para NAS e Linux en IBM Z.",
+    "setup": "Escolle un paquete en GitHub Releases, inicia o daemon e abre a interface web desde a rede local."
+  },
+  "he": {
+    "heading": "שירות eMule האוניברסלי",
+    "summary": "eMuleBB Rust פועל ברקע כלקוח של רשתות eD2K ו־Kad.",
+    "usage": "אפשר לחפש קבצים, להוריד ולשתף אותם דרך הדפדפן או דרך REST API מאומת.",
+    "platform_title": "מערכות נתמכות",
+    "platforms": "קיימות חבילות ל־Android, Windows, Linux ו־macOS, וכן אפשרויות ל־NAS ולינוקס על IBM Z.",
+    "setup": "בחרו חבילה ב־GitHub Releases, הפעילו את השירות ופתחו את ממשק האינטרנט ממכשיר ברשת המקומית."
+  },
+  "hu": {
+    "heading": "Az univerzális eMule démon",
+    "summary": "Az eMuleBB Rust a háttérben fut az eD2K és a Kad hálózatok klienseként.",
+    "usage": "Keressen, töltsön le és osszon meg fájlokat böngészőből vagy hitelesített REST API-n keresztül.",
+    "platform_title": "Hol futtatható?",
+    "platforms": "Android, Windows, Linux és macOS, valamint NAS és IBM Z Linux.",
+    "setup": "Válasszon csomagot a GitHub Releases oldalon, indítsa el a démont, majd nyissa meg a webes felületet a helyi hálózatról."
+  },
+  "it": {
+    "heading": "Il demone eMule universale",
+    "summary": "eMuleBB Rust gira in background come client delle reti eD2K e Kad.",
+    "usage": "Cerca, scarica e condividi file dal browser o tramite un’API REST autenticata.",
+    "platform_title": "Dove può girare",
+    "platforms": "Android, Windows, Linux e macOS, con opzioni per NAS e Linux su IBM Z.",
+    "setup": "Scegli il pacchetto su GitHub Releases, avvia il demone e apri l’interfaccia web da un dispositivo sulla rete locale."
+  },
+  "ja": {
+    "heading": "あらゆる環境で動く eMule デーモン",
+    "summary": "eMuleBB Rust は eD2K と Kad のクライアントとしてバックグラウンドで動作します。",
+    "usage": "ブラウザーや認証付き REST API からファイルを検索、ダウンロード、共有できます。",
+    "platform_title": "対応環境",
+    "platforms": "Android、Windows、Linux、macOS のほか、NAS や IBM Z 上の Linux でも使えます。",
+    "setup": "GitHub Releases でパッケージを選んでデーモンを起動し、同じネットワーク上のブラウザーで WebUI を開きます。"
+  },
+  "ko": {
+    "heading": "여러 환경에서 실행되는 eMule 데몬",
+    "summary": "eMuleBB Rust는 eD2K와 Kad 클라이언트로 백그라운드에서 실행됩니다.",
+    "usage": "브라우저나 인증된 REST API로 파일을 검색하고 내려받고 공유할 수 있습니다.",
+    "platform_title": "실행 환경",
+    "platforms": "Android, Windows, Linux, macOS와 함께 NAS 및 IBM Z의 Linux에서도 실행할 수 있습니다.",
+    "setup": "GitHub Releases에서 패키지를 고르고 데몬을 시작한 다음 같은 네트워크의 브라우저에서 WebUI를 엽니다."
+  },
+  "lt": {
+    "heading": "Universalus „eMule“ demonas",
+    "summary": "„eMuleBB Rust“ veikia fone kaip eD2K ir Kad tinklų klientas.",
+    "usage": "Ieškokite, atsisiųskite ir bendrinkite failus naršyklėje arba per autentifikuotą REST API.",
+    "platform_title": "Kur veikia",
+    "platforms": "„Android“, „Windows“, „Linux“ ir „macOS“, taip pat NAS ir „Linux“ sistemoje IBM Z.",
+    "setup": "Pasirinkite paketą „GitHub Releases“, paleiskite demoną ir atidarykite WebUI iš vietinio tinklo įrenginio."
+  },
+  "lv": {
+    "heading": "Universāls eMule dēmons",
+    "summary": "eMuleBB Rust darbojas fonā kā eD2K un Kad tīklu klients.",
+    "usage": "Meklējiet, lejupielādējiet un kopīgojiet failus pārlūkā vai ar autentificētu REST API.",
+    "platform_title": "Kur tas darbojas",
+    "platforms": "Android, Windows, Linux un macOS, kā arī NAS un Linux uz IBM Z.",
+    "setup": "Izvēlieties pakotni GitHub Releases, palaidiet dēmonu un atveriet WebUI pārlūkā no vietējā tīkla."
+  },
+  "mt": {
+    "heading": "Id-daemon universali ta’ eMule",
+    "summary": "eMuleBB Rust jaħdem fl-isfond bħala klijent tan-netwerks eD2K u Kad.",
+    "usage": "Fittex, niżżel u aqsam fajls mill-brawżer jew permezz ta’ REST API awtentikata.",
+    "platform_title": "Fejn jaħdem",
+    "platforms": "Android, Windows, Linux u macOS, b’għażliet għal NAS u Linux fuq IBM Z.",
+    "setup": "Agħżel pakkett minn GitHub Releases, ibda d-daemon u iftaħ il-WebUI minn apparat fuq in-netwerk lokali."
+  },
+  "nb": {
+    "heading": "Den universelle eMule-daemonen",
+    "summary": "eMuleBB Rust kjører i bakgrunnen som klient på eD2K- og Kad-nettverkene.",
+    "usage": "Søk etter, last ned og del filer via nettleseren eller det autentiserte REST-API-et.",
+    "platform_title": "Hvor kjører den?",
+    "platforms": "Android, Windows, Linux og macOS, med alternativer for NAS og Linux på IBM Z.",
+    "setup": "Velg pakke på GitHub Releases, start daemonen og åpne WebUI fra en enhet på lokalnettet."
+  },
+  "ru": {
+    "heading": "Универсальный демон eMule",
+    "summary": "eMuleBB Rust работает в фоне как клиент сетей eD2K и Kad.",
+    "usage": "Ищите, скачивайте и раздавайте файлы через браузер или по REST API с аутентификацией.",
+    "platform_title": "Где работает",
+    "platforms": "Есть пакеты для Android, Windows, Linux и macOS, а также варианты для NAS и Linux на IBM Z.",
+    "setup": "Выберите пакет в GitHub Releases, запустите демон и откройте веб-интерфейс с устройства в локальной сети."
+  },
+  "de": {
+    "heading": "Der universelle eMule-Daemon",
+    "summary": "eMuleBB Rust läuft als Hintergrunddienst und ist ein Client für die Netze eD2K und Kad.",
+    "usage": "Dateien lassen sich im Browser suchen, herunterladen und freigeben. Für Skripte gibt es eine authentifizierte REST-API.",
+    "platform_title": "Wo der Daemon läuft",
+    "platforms": "Pakete gibt es für Android, Windows, Linux und macOS. Dazu kommen NAS-Container und Linux auf IBM Z.",
+    "setup": "Wählen Sie das passende Paket auf GitHub Releases, starten Sie den Daemon und öffnen Sie die Weboberfläche von einem Gerät im selben Netzwerk."
+  },
+  "fr": {
+    "heading": "Le démon eMule universel",
+    "summary": "eMuleBB Rust tourne en arrière-plan comme client des réseaux eD2K et Kad.",
+    "usage": "Recherchez, téléchargez et partagez des fichiers depuis le navigateur ou via l’API REST avec authentification.",
+    "platform_title": "Où l’exécuter",
+    "platforms": "Des paquets sont disponibles pour Android, Windows, Linux et macOS, avec des options pour NAS et Linux sur IBM Z.",
+    "setup": "Choisissez un paquet sur GitHub Releases, lancez le démon et ouvrez l’interface web depuis le réseau local."
+  },
+  "pl": {
+    "heading": "Uniwersalny demon eMule",
+    "summary": "eMuleBB Rust działa w tle jako klient sieci eD2K i Kad.",
+    "usage": "Wyszukuj, pobieraj i udostępniaj pliki przez przeglądarkę lub uwierzytelniane API REST.",
+    "platform_title": "Gdzie działa",
+    "platforms": "Android, Windows, Linux i macOS, a także serwery NAS oraz Linux na IBM Z.",
+    "setup": "Wybierz pakiet w GitHub Releases, uruchom demona i otwórz interfejs WWW z urządzenia w sieci lokalnej."
+  },
+  "nl": {
+    "heading": "De universele eMule-daemon",
+    "summary": "eMuleBB Rust draait op de achtergrond als client voor de eD2K- en Kad-netwerken.",
+    "usage": "Zoek, download en deel bestanden via je browser of de REST-API met authenticatie.",
+    "platform_title": "Waar draait het?",
+    "platforms": "Android, Windows, Linux en macOS, met opties voor NAS en Linux op IBM Z.",
+    "setup": "Kies het pakket op GitHub Releases, start de daemon en open de webinterface vanaf je lokale netwerk."
+  },
+  "nn": {
+    "heading": "Den universelle eMule-daemonen",
+    "summary": "eMuleBB Rust køyrer i bakgrunnen som klient på eD2K- og Kad-netta.",
+    "usage": "Søk etter, last ned og del filer frå nettlesaren eller via det autentiserte REST-API-et.",
+    "platform_title": "Kvar køyrer han?",
+    "platforms": "Android, Windows, Linux og macOS, med alternativ for NAS og Linux på IBM Z.",
+    "setup": "Vel pakke på GitHub Releases, start daemonen og opne WebUI frå eininga på lokalnettet."
+  },
+  "ro": {
+    "heading": "Daemonul universal eMule",
+    "summary": "eMuleBB Rust rulează în fundal ca un client pentru rețelele eD2K și Kad.",
+    "usage": "Caută, descarcă și partajează fișiere din browser sau prin API-ul REST cu autentificare.",
+    "platform_title": "Unde poate rula",
+    "platforms": "Android, Windows, Linux și macOS, cu opțiuni pentru NAS și Linux pe IBM Z.",
+    "setup": "Alege pachetul din GitHub Releases, pornește daemonul și deschide WebUI de pe un dispozitiv din rețeaua locală."
+  },
+  "sl": {
+    "heading": "Univerzalni demon eMule",
+    "summary": "eMuleBB Rust deluje v ozadju kot odjemalec omrežij eD2K in Kad.",
+    "usage": "Iščite, prenašajte in delite datoteke v brskalniku ali prek overjenega vmesnika REST API.",
+    "platform_title": "Kje deluje",
+    "platforms": "Android, Windows, Linux in macOS ter možnosti za NAS in Linux na IBM Z.",
+    "setup": "Izberite paket na GitHub Releases, zaženite demona in odprite spletni vmesnik iz lokalnega omrežja."
+  },
+  "sq": {
+    "heading": "Shërbimi universal eMule",
+    "summary": "eMuleBB Rust punon në sfond si klient i rrjeteve eD2K dhe Kad.",
+    "usage": "Kërkoni, shkarkoni dhe ndani skedarë nga shfletuesi ose përmes API-së REST me autentikim.",
+    "platform_title": "Ku punon",
+    "platforms": "Android, Windows, Linux dhe macOS, me mundësi edhe për NAS dhe Linux në IBM Z.",
+    "setup": "Zgjidhni paketën në GitHub Releases, nisni shërbimin dhe hapni ndërfaqen web nga rrjeti lokal."
+  },
+  "sv": {
+    "heading": "Den universella eMule-daemonen",
+    "summary": "eMuleBB Rust körs i bakgrunden som klient för nätverken eD2K och Kad.",
+    "usage": "Sök efter, hämta och dela filer via webbläsaren eller ett autentiserat REST-API.",
+    "platform_title": "Var den kan köras",
+    "platforms": "Android, Windows, Linux och macOS, med alternativ för NAS och Linux på IBM Z.",
+    "setup": "Välj paket på GitHub Releases, starta daemonen och öppna webbgränssnittet från en enhet i det lokala nätverket."
+  },
+  "tr": {
+    "heading": "Evrensel eMule arka plan hizmeti",
+    "summary": "eMuleBB Rust, eD2K ve Kad ağlarının istemcisi olarak arka planda çalışır.",
+    "usage": "Tarayıcıdan ya da kimlik doğrulamalı REST API üzerinden dosya arayın, indirin ve paylaşın.",
+    "platform_title": "Nerede çalışır?",
+    "platforms": "Android, Windows, Linux ve macOS için paketler, ayrıca NAS ve IBM Z üzerinde Linux için seçenekler vardır.",
+    "setup": "GitHub Releases üzerinden paketi seçin, hizmeti başlatın ve yerel ağdaki bir cihazdan WebUI’yi açın."
+  },
+  "uk": {
+    "heading": "Універсальний демон eMule",
+    "summary": "eMuleBB Rust працює у фоновому режимі як клієнт мереж eD2K і Kad.",
+    "usage": "Шукайте, завантажуйте й роздавайте файли через браузер або REST API з автентифікацією.",
+    "platform_title": "Де працює",
+    "platforms": "Є пакунки для Android, Windows, Linux і macOS, а також варіанти для NAS та Linux на IBM Z.",
+    "setup": "Виберіть пакунок на GitHub Releases, запустіть демон і відкрийте вебінтерфейс із пристрою в локальній мережі."
+  },
+  "ug_cn": {
+    "heading": "ئۇنىۋېرسال eMule ئارقا سۇپا مۇلازىمىتى",
+    "summary": "eMuleBB Rust ئارقا سۇپىدا eD2K ۋە Kad تورىنىڭ خېرىدارى سۈپىتىدە ئىشلەيدۇ.",
+    "usage": "توركۆرگۈ ياكى دەلىللەنگەن REST API ئارقىلىق ھۆججەت ئىزدەڭ، چۈشۈرۈڭ ۋە ھەمبەھىرلەڭ.",
+    "platform_title": "ئىشلەيدىغان ئۈسكۈنىلەر",
+    "platforms": "Android، Windows، Linux ۋە macOS قا بوغچا بار؛ NAS ۋە IBM Z دىكى Linux قا تاللاشلار بار.",
+    "setup": "GitHub Releases دىن بوغچىنى تاللاڭ، مۇلازىمەتنى قوزغىتىڭ، ئاندىن يەرلىك توردىن WebUI نى ئېچىڭ."
+  },
+  "ca_valencia": {
+    "heading": "El dimoni universal d’eMule",
+    "summary": "eMuleBB Rust funciona en segon pla com a client de les xarxes eD2K i Kad.",
+    "usage": "Busca, baixa i compartix fitxers des del navegador o amb l’API REST autenticada.",
+    "platform_title": "On funciona",
+    "platforms": "Android, Windows, Linux i macOS, amb opcions per a NAS i Linux en IBM Z.",
+    "setup": "Tria el paquet a GitHub Releases, inicia el dimoni i obri la interfície web des de la xarxa local."
+  },
+  "ca_valencia_racv": {
+    "heading": "El dimoni universal d’eMule",
+    "summary": "eMuleBB Rust funciona en segon pla com a client de les rets eD2K i Kad.",
+    "usage": "Busca, descarrega i compartix archius des del navegador o en l’API REST autenticada.",
+    "platform_title": "A ón funciona",
+    "platforms": "Android, Windows, Linux i macOS, en opcions per a NAS i Linux en IBM Z.",
+    "setup": "Tria el paquet en GitHub Releases, inicia el dimoni i obri l’interfície web des de la ret local."
+  },
+  "vi": {
+    "heading": "Dịch vụ eMule chạy nền đa nền tảng",
+    "summary": "eMuleBB Rust chạy nền như một ứng dụng khách của mạng eD2K và Kad.",
+    "usage": "Tìm, tải xuống và chia sẻ tệp qua trình duyệt hoặc REST API có xác thực.",
+    "platform_title": "Chạy ở đâu",
+    "platforms": "Có gói cho Android, Windows, Linux và macOS, cùng các lựa chọn cho NAS và Linux trên IBM Z.",
+    "setup": "Chọn gói ở GitHub Releases, khởi động dịch vụ rồi mở WebUI bằng trình duyệt trên mạng nội bộ."
+  },
+  "zh_cn": {
+    "heading": "通用 eMule 后台服务",
+    "summary": "eMuleBB Rust 在后台运行，作为 eD2K 和 Kad 网络的客户端。",
+    "usage": "通过浏览器搜索、下载和共享文件，也可使用需要认证的 REST API 进行自动化操作。",
+    "platform_title": "可以在哪里运行",
+    "platforms": "支持 Android、Windows、Linux 和 macOS，并提供适合 NAS 和 IBM Z 上 Linux 的版本。",
+    "setup": "从 GitHub Releases 选择适合设备的安装包，启动服务，再用同一局域网中的浏览器打开 WebUI。"
+  },
+  "zh_tw": {
+    "heading": "通用 eMule 背景服務",
+    "summary": "eMuleBB Rust 在背景執行，作為 eD2K 與 Kad 網路的用戶端。",
+    "usage": "可用瀏覽器搜尋、下載和分享檔案，也可透過需要驗證的 REST API 自動操作。",
+    "platform_title": "可在哪裡執行",
+    "platforms": "支援 Android、Windows、Linux 和 macOS，也有適合 NAS 和 IBM Z 上 Linux 的版本。",
+    "setup": "從 GitHub Releases 選擇適合裝置的套件，啟動服務，再用同一區域網路中的瀏覽器開啟 WebUI。"
+  }
+}

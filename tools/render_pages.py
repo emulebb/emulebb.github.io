@@ -915,6 +915,17 @@ def prepare_english_faq(routes: dict[str, Any], summary: str) -> None:
     })
 
 
+def platform_catalog(root: Path) -> dict[str, Any]:
+    """Load the English platform guides in navigation and sitemap order."""
+    return json.loads((root / "content" / "platforms.json").read_text(encoding="utf-8"))
+
+
+def platform_pages(catalog: dict[str, Any]) -> tuple[PageSpec, ...]:
+    """Map platform slugs to their public routes."""
+    return tuple(PageSpec(slug, "en", "en", slug, "0.9", item["heading"])
+                 for slug, item in catalog.items())
+
+
 def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
     """Build the four-block homepage content for every supported locale."""
 
@@ -930,6 +941,10 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                     "api_url": product["docs_url"] + "api/"},
     }
     prepare_english_faq(routes, contract["organization"]["summary"])
+    platforms = platform_catalog(root)
+    localized = json.loads((root / "content" / "daemon-locales.json").read_text(encoding="utf-8"))
+    if set(localized) != {page.key for page in PAGES if page.key != "en"}:
+        raise ValueError("Daemon copy must cover every existing non-English homepage")
 
     for page in PAGES:
         content = CONTENT[page.key]
@@ -941,12 +956,12 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
         if page.key == "en":
             content.update(
                 {
-                    "title": "eMule Downloads for Windows, Android, Linux & Mac | eMuleBB Rust",
+                    "title": "eMuleBB Rust — The universal eMule daemon for Android, Windows and Linux",
                     "meta_description": (
                         "Download eMuleBB Rust for Windows, Android, Linux and Mac. Run eD2K and Kad on "
                         "Android TV, Raspberry Pi or a NAS and manage transfers from your browser."
                     ),
-                    "og_title": "eMuleBB Rust | Download eMule for your platform",
+                    "og_title": "eMuleBB Rust | The universal eMule daemon",
                     "og_description": contract["organization"]["summary"],
                     "structured_description": contract["organization"]["summary"],
                     "nav": [
@@ -960,17 +975,16 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                     ],
                     "hero": {
                         "eyebrow": product["lifecycle_label"],
-                        "h1": "Run eMule on the device you already leave on",
+                        "h1": "The universal eMule daemon",
                         "lead": (
-                            "eMuleBB Rust is an open-source eD2K/Kad client for always-on downloading and sharing. "
-                            "Run the daemon on a PC, Raspberry Pi, NAS or Android TV. Search the networks, manage transfers "
-                            "and keep your shared library available from a browser on your network."
+                            "eMuleBB Rust is an open-source, headless daemon that acts as an eD2K and Kad client. "
+                            "Run it on an older Android phone, a Raspberry Pi, a NAS, or Linux on IBM Z. "
+                            "Use a browser on another device to find files, manage downloads, and keep sharing."
                         ),
-                        "install": routes["use"]["label"],
-                        "primary_href": routes["use"]["url"],
-                        "source": routes["develop"]["label"],
-                        "secondary_href": routes["develop"]["url"],
-                        "equal_routes": True,
+                        "install": "Download on GitHub",
+                        "primary_href": product["nightly_url"],
+                        "source": "Get started",
+                        "secondary_href": routes["use"]["url"],
                         "panel_kicker": "Downloads",
                         "panel_h2": "Packages for your system",
                         "panel_p": rust_channel["description"],
@@ -981,7 +995,10 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         ],
                     },
                     "proof": {
-                        **s("What eMuleBB Rust does", "Search, transfer and keep sharing"),
+                        **s("What eMuleBB Rust does", "Search, download and keep sharing",
+                            "Headless means the daemon runs without a desktop window. Downloads and shared folders stay "
+                            "on the device running it. Open the embedded WebUI from that device or another browser on "
+                            "the same network, or automate the same work with the authenticated REST API."),
                         "cards": [
                             c(
                                 "Browser control",
@@ -996,62 +1013,38 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                             c(
                                 "Sharing and seeding",
                                 "Keep your library available",
-                                "Choose shared folder trees, monitor scanning and hashing, and keep completed files available to peers over time.",
+                                "Keep completed files available to peers. The daemon bounds concurrent file work and lets the WebUI page through large lists while files hash and transfers continue.",
+                            ),
+                            c(
+                                "Large libraries",
+                                "Stress-tested with 50,000 and 100,000 shared files",
+                                "Linux tests exercised hashing, verified transfers, Kad activity, and restart recovery. "
+                                "The 50,000-file run used one CPU and 512 MiB with no swap. The 100,000-file run used 1 GiB.",
+                            ),
+                            c(
+                                "Release engineering",
+                                "Check exactly what you install",
+                                '<a href="https://github.com/emulebb/emulebb-rust/actions">GitHub Actions</a> runs CI, builds '
+                                "and tests packages before publication. Releases provide SHA-256 "
+                                "checksums and software bills of materials (SBOMs) for the artifacts that publish them.",
+                            ),
+                            c(
+                                "Maintenance",
+                                "Keep dependencies visible",
+                                '<a href="https://github.com/emulebb/emulebb-rust/blob/main/.github/dependabot.yml">Dependabot</a> '
+                                "opens dependency update pull requests. GitHub CI and CodeQL help review "
+                                "changes. The same daemon and WebUI ship across platforms.",
                             ),
                         ],
                     },
                     "docs": {
                         **s("Downloads and setup", "Download eMuleBB Rust for your platform",
-                            "Choose your operating system and CPU. GitHub Releases lists the packages, SHA-256 checksums "
-                            "and qualification evidence for each Nightly beta."),
+                            "Choose the device that will run the daemon, then pick the package for its operating system "
+                            "and CPU. GitHub Releases lists the available packages and SHA-256 checksums."),
                         "download": {"href": product["nightly_url"], "label": "Browse eMuleBB Rust releases"},
                         "platforms": [
-                            {
-                                "href": f'{routes["use"]["downloads_url"]}#windows',
-                                "title": "Windows x64 and ARM64",
-                                "text": "Portable ZIP for 64-bit Intel or AMD PCs and Windows on ARM. A Scoop manifest is also available.",
-                            },
-                            {
-                                "href": f'{routes["use"]["downloads_url"]}#windows',
-                                "title": "Windows 10 32-bit (x86)",
-                                "text": "The Rust x86 ZIP passed a local Windows 10 smoke test. Check the Nightly for a qualified x86 asset.",
-                                "extra_href": "https://github.com/irwir/eMule/releases/",
-                                "extra_label": "Separate eMule Community x86 client",
-                            },
-                            {
-                                "href": ANDROID_PAGE.url,
-                                "title": "Android phones and Android TV",
-                                "text": "One signed APK for Android 9 and later on ARM64, 32-bit ARM (ARMv7) and x86_64. "
-                                        "See the signed NVIDIA SHIELD TV Pro test. Android shell archives are available for ARM64 and x86_64.",
-                            },
-                            {
-                                "href": ANDROID_PAGE.url,
-                                "title": "Amazon Fire TV and Fire OS",
-                                "text": "Check model and OS compatibility before sideloading. A Fire TV Stick 4K Max "
-                                        "(2nd generation) passed a separate 32-bit ARM debug smoke test on Fire OS 8.",
-                            },
-                            {
-                                "href": f'{routes["use"]["downloads_url"]}#macos-intel-and-apple-silicon',
-                                "title": "macOS Intel and Apple Silicon",
-                                "text": "Choose the Intel x64, Apple Silicon ARM64 or Universal 2 DMG.",
-                            },
-                            {
-                                "href": f'{routes["use"]["downloads_url"]}#linux',
-                                "title": "Linux and Raspberry Pi",
-                                "text": "Debian and Ubuntu DEB, Fedora RPM, Alpine APK, AppImage and static musl archives for x86_64 or ARM64. "
-                                        "Arch Linux has an x86_64 Pacman package. Use an ARM64 build on a 64-bit Raspberry Pi OS or Debian installation.",
-                            },
-                            {
-                                "href": f'{routes["use"]["downloads_url"]}#containers',
-                                "title": "Docker, Podman and NAS",
-                                "text": "Run the Debian or Alpine OCI image on Linux amd64 or arm64. Options include the Debian Docker Compose bundle "
-                                        "and a generic NAS Compose bundle for an existing shared library.",
-                            },
-                            {
-                                "href": f'{routes["use"]["downloads_url"]}#openwrt',
-                                "title": "OpenWrt routers",
-                                "text": "OpenWrt APK packages for selected x86_64 and aarch64 firmware targets. Check the exact target and available writable storage.",
-                            },
+                            {"href": page.url, "title": item["heading"], "text": item["asset"]}
+                            for page, item in zip(platform_pages(platforms), platforms.values(), strict=True)
                         ],
                         "links": [
                             {
@@ -1061,7 +1054,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                             },
                             {
                                 "href": routes["use"]["url"],
-                                "title": "Launch and use the client",
+                                "title": "Launch and use the daemon",
                                 "text": "First launch, API-key login, networking, sharing and update precautions.",
                             },
                             {
@@ -1097,52 +1090,45 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
             content["maintenance"] = {"href": MFC_RELEASES_URL, "label": "eMuleBB MFC releases"}
             continue
 
-        summary = content["intro"]
+        copy = localized[page.key]
+        summary = copy["summary"]
         nav_labels = [item["label"] for item in content["nav"]]
-        content["structured_description"] = summary
+        title = f'{copy["heading"]} | eMuleBB Rust'
+        content.update(title=title, meta_description=summary, og_title=title,
+                       og_description=summary, structured_description=summary)
         content["nav"] = [
-            {"href": product["nightly_url"], "label": nav_labels[2], "class": "nav-download"},
-            {"id": "proof", "label": nav_labels[0]},
+            {"href": product["nightly_url"], "label": "GitHub Releases", "class": "nav-download"},
+            {"id": "proof", "label": nav_labels[1]},
             {"id": "docs", "label": nav_labels[3]},
             {"id": "repos", "label": nav_labels[-1]},
             {"href": faq_href, "label": "FAQ"},
         ]
         content["hero"] = {
-            "eyebrow": "eMuleBB",
-            "h1": "eMuleBB Rust",
+            "eyebrow": "eMuleBB Rust",
+            "h1": copy["heading"],
             "lead": summary,
             "install": "GitHub Releases",
             "primary_href": product["nightly_url"],
-            "source": "eMuleBB Rust docs",
+            "source": nav_labels[3],
             "secondary_href": product["docs_url"],
-            "panel_kicker": content["product_summary_label"],
-            "panel_h2": "eD2K · Kad",
-            "panel_p": summary,
-            "signals": ["eD2K", "Kad", "GitHub"],
+            "panel_kicker": "eMuleBB Rust",
+            "panel_h2": copy["platform_title"],
+            "panel_p": copy["platforms"],
+            "signals": [],
         }
-        content["proof"] = content["why"]
+        content["proof"] = {
+            **s("", nav_labels[1], copy["usage"]),
+            "cards": [],
+        }
         content["docs"] = {
-            **s(*DOC_SECTION_COPY[page.key]),
+            **s("", nav_labels[3], copy["setup"]),
             "links": [
-                {"href": product["nightly_url"], "title": "GitHub Releases", "text": summary},
-                {"href": product["docs_url"], "title": "eMuleBB Rust docs", "text": summary},
+                {"href": ANDROID_PAGE.url, "title": "Android"},
+                {"href": f"{SITE_BASE_URL}/windows-32-bit/", "title": "Windows 10 · x86"},
+                {"href": product["nightly_url"], "title": "GitHub Releases"},
+                {"href": routes["use"]["downloads_url"], "title": nav_labels[3]},
             ],
         }
-        if platform_links := content.get("platform_links"):
-            content["docs"] = {
-                **s(*DOC_SECTION_COPY[page.key]),
-                "links": [
-                    {"href": ANDROID_PAGE.url, "title": platform_links["android_label"]},
-                    {"href": routes["use"]["downloads_url"], "title": platform_links["downloads_label"]},
-                    {"href": product["docs_url"], "title": platform_links["docs_label"]},
-                ],
-                "compatibility": {
-                    "title": platform_links["windows_title"],
-                    "note": platform_links["windows_note"],
-                    "label": platform_links["community_label"],
-                    "href": COMMUNITY_RELEASES_URL,
-                },
-            }
         content["repos"] = {
             **s(nav_labels[-1], "eMuleBB"),
             "links": [
@@ -1251,12 +1237,12 @@ def render_rust_redirect() -> str:
 """
 
 
-def render_sitemap(lastmod: str) -> str:
+def render_sitemap(lastmod: str, platforms: tuple[PageSpec, ...]) -> str:
     """Render sitemap.xml from the canonical page table."""
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    for page in (*PAGES, LANGUAGE_PAGE, *FAQ_PAGES, ANDROID_PAGE):
+    for page in (*PAGES, LANGUAGE_PAGE, *FAQ_PAGES, *platforms):
         lines.extend(
             [
                 "  <url>",
@@ -1331,18 +1317,31 @@ def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[P
         brand=branding,
         asset_prefix=relative_prefix(LANGUAGE_PAGE),
     )
-    android = json.loads((root / "content" / "android.json").read_text(encoding="utf-8"))
-    outputs[ANDROID_PAGE.output_path] = env.get_template("android.html.j2").render(
-        site_base_url=SITE_BASE_URL,
-        pico_cdn=PICO_CDN,
-        page=ANDROID_PAGE,
-        content=to_namespace(android),
-        platform_docs=f"{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#keep-a-shield-or-other-tv-device-running",
-        rust_releases=RUST_RELEASES_URL,
-        mfc_release=MFC_RELEASES_URL,
-        brand=branding,
-    )
-    outputs[Path("sitemap.xml")] = render_sitemap(lastmod)
+    catalog = platform_catalog(root)
+    platform_routes = platform_pages(catalog)
+    platform_nav = [
+        {**item, "href": item.get("href") or f'{SITE_BASE_URL}/#{item["id"]}'}
+        for item in CONTENT["en"]["nav"]
+    ]
+    guide = env.get_template("platform.html.j2")
+    for page in platform_routes:
+        item = catalog[page.key]
+        context = {
+            **item,
+            "menu": MENU_COPY["en"],
+            "nav_label": CONTENT["en"]["nav_label"],
+            "nav": platform_nav,
+            "release_url": RUST_RELEASES_URL,
+            "guide_url": f'{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#{item["docs"]}',
+            "related": [{"href": f"{SITE_BASE_URL}/{slug}/", "label": catalog[slug]["heading"]}
+                        for slug in item["related"]],
+        }
+        outputs[page.output_path] = guide.render(
+            site_base_url=SITE_BASE_URL, pico_cdn=PICO_CDN, ga_measurement_id=GA_MEASUREMENT_ID,
+            page=page, content=to_namespace(context), brand=branding,
+            asset_prefix=relative_prefix(page),
+        )
+    outputs[Path("sitemap.xml")] = render_sitemap(lastmod, platform_routes)
     outputs[Path("robots.txt")] = (
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {SITE_BASE_URL}/sitemap.xml\n"
