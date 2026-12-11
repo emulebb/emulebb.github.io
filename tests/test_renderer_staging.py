@@ -91,10 +91,19 @@ class RendererStagingTests(unittest.TestCase):
         outputs = renderer.render_outputs(root, "2026-11-10", contract)
         self.assertEqual(len(renderer.PAGES), 44)
         self.assertEqual(len(renderer.FAQ_PAGES), 16)
-        self.assertEqual(len(outputs), 65)
+        self.assertEqual(len(outputs), 78)
+        platforms = renderer.platform_catalog(root)
+        self.assertEqual(len(platforms), 14)
+        for slug in platforms:
+            with self.subTest(platform=slug):
+                page = outputs[Path(slug) / "index.html"]
+                self.assertIn(f'<link href="https://emulebb.org/{slug}/" rel="canonical"/>', page)
+                self.assertIn('id="primary-nav"', page)
+                self.assertIn('href="https://github.com/emulebb/emulebb-rust/releases"', page)
+                self.assertIn(f"<loc>https://emulebb.org/{slug}/</loc>", outputs[Path("sitemap.xml")])
         android = outputs[Path("android/index.html")]
         self.assertIn('<link href="https://emulebb.org/android/" rel="canonical"/>', android)
-        self.assertIn("Find the signed APK and checksums on GitHub Releases", android)
+        self.assertIn("Download on GitHub", android)
         self.assertNotIn("/releases/download/", android)
         self.assertIn("Sitemap: https://emulebb.org/sitemap.xml", outputs[Path("robots.txt")])
         self.assertIn("Sitemap: https://emulebb.org/emulebb-tooling/sitemap.xml", outputs[Path("robots.txt")])
@@ -102,9 +111,9 @@ class RendererStagingTests(unittest.TestCase):
         self.assertEqual({name: (root / name).read_bytes() for name in inputs}, inputs)
         home = outputs[Path("index.html")]
         faq = outputs[Path("faq/index.html")]
-        self.assertIn("Use eMuleBB Rust", home)
-        self.assertIn("Develop with eMuleBB Rust", home)
-        self.assertIn("Run eMule on the device you already leave on", home)
+        self.assertIn("Download on GitHub", home)
+        self.assertIn("Contribute to eMuleBB Rust", home)
+        self.assertIn("The universal eMule daemon", home)
         self.assertIn('href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/#roadmap"', home)
         self.assertIn("Signed APK for Android 9 and later", home)
         self.assertNotIn("historical downloads", home.lower())
@@ -117,5 +126,5 @@ class RendererStagingTests(unittest.TestCase):
                 self.assertIn(f'<html lang="{language}"', localized)
                 self.assertIn(f'<link href="https://emulebb.org/{directory}/" rel="canonical"/>', localized)
                 self.assertIn('href="https://emulebb.org/android/"', localized)
-                self.assertIn('href="https://github.com/irwir/eMule/releases/"', localized)
+                self.assertIn('href="https://emulebb.org/windows-32-bit/"', localized)
                 self.assertNotIn("/releases/tag/", localized)

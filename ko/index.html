@@ -5,11 +5,11 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다." name="description"/>
+<meta content="eMuleBB Rust는 eD2K와 Kad 클라이언트로 백그라운드에서 실행됩니다." name="description"/>
 <meta content="index,follow" name="robots"/>
 <meta content="eMuleBB" name="author"/>
-<meta content="eMuleBB 홈 | eMule broadband edition" property="og:title"/>
-<meta content="eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다." property="og:description"/>
+<meta content="여러 환경에서 실행되는 eMule 데몬 | eMuleBB Rust" property="og:title"/>
+<meta content="eMuleBB Rust는 eD2K와 Kad 클라이언트로 백그라운드에서 실행됩니다." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/ko/" property="og:url"/>
 <meta content="eMule broadband edition" property="og:site_name"/>
@@ -62,7 +62,7 @@
 <link href="https://emulebb.org/zh-tw/" hreflang="zh-TW" rel="alternate"/>
 <link href="https://emulebb.org/" hreflang="x-default" rel="alternate"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMuleBB 홈 | eMule broadband edition</title>
+<title>여러 환경에서 실행되는 eMule 데몬 | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
@@ -81,8 +81,8 @@
 <span class="menu-toggle-label">메뉴</span>
 </button>
 <nav aria-label="기본 내비게이션" id="primary-nav">
-<a class="nav-download" href="https://github.com/emulebb/emulebb-rust/releases">다운로드</a>
-<a href="#proof">왜</a>
+<a class="nav-download" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a>
+<a href="#proof">기능</a>
 <a href="#docs">가이드</a>
 <a href="#repos">저장소</a>
 <a href="https://emulebb.org/ko/faq/">FAQ</a>
@@ -91,52 +91,47 @@
 <main id="top">
 <section class="hero">
 <div class="hero-copy">
-<p class="eyebrow">eMuleBB</p>
-<h1>eMuleBB Rust</h1>
-<p class="lead">eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다.</p>
+<p class="eyebrow">eMuleBB Rust</p>
+<h1>여러 환경에서 실행되는 eMule 데몬</h1>
+<p class="lead">eMuleBB Rust는 eD2K와 Kad 클라이언트로 백그라운드에서 실행됩니다.</p>
 <div aria-label="eMuleBB 요약" class="actions">
 <a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a>
-<a class="button secondary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/">eMuleBB Rust docs</a>
+<a class="button secondary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/">가이드</a>
 </div>
 </div>
 <aside aria-label="eMuleBB 요약" class="hero-panel">
-<p class="panel-kicker">eMuleBB 요약</p>
-<h2>eD2K · Kad</h2>
-<p>eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다.</p>
-<ul class="signal-list">
-<li>eD2K</li>
-<li>Kad</li>
-<li>GitHub</li>
-</ul>
+<p class="panel-kicker">eMuleBB Rust</p>
+<h2>실행 환경</h2>
+<p>Android, Windows, Linux, macOS와 함께 NAS 및 IBM Z의 Linux에서도 실행할 수 있습니다.</p>
+
 </aside>
 </section>
 <section class="section proof" id="proof">
 <div class="section-heading">
-<p class="eyebrow">왜</p>
-<h2>eMuleBB</h2>
-<p>eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다.</p>
+
+<h2>기능</h2>
+<p>브라우저나 인증된 REST API로 파일을 검색하고 내려받고 공유할 수 있습니다.</p>
 </div>
-<div aria-label="eMuleBB" class="proof-grid">
-<article>
-<span>eD2K · Kad</span>
-<h3>eMuleBB</h3>
-<p>eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다.</p>
-</article>
-</div>
+
 </section>
 <section class="section docs" id="docs">
 <div class="section-heading">
-<p class="eyebrow">문서</p>
-<h2>가이드, API, 릴리스 노트</h2>
+
+<h2>가이드</h2>
+<p>GitHub Releases에서 패키지를 고르고 데몬을 시작한 다음 같은 네트워크의 브라우저에서 WebUI를 엽니다.</p>
 </div>
 <div class="doc-list">
+<a href="https://emulebb.org/android/">
+<strong>Android</strong>
+</a>
+<a href="https://emulebb.org/windows-32-bit/">
+<strong>Windows 10 · x86</strong>
+</a>
 <a href="https://github.com/emulebb/emulebb-rust/releases">
 <strong>GitHub Releases</strong>
-<span>eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다.</span>
 </a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/">
-<strong>eMuleBB Rust docs</strong>
-<span>eMuleBB는 제품적 노력이자 엔지니어링 실천입니다. 실제 네트워크 동작을 지닌 복잡한 네이티브 Windows 클라이언트를 보존하고, 그것을 현대적인 빌드, 테스트, 문서, 자동화, 릴리스 증거로 둘러쌉니다.</span>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">
+<strong>가이드</strong>
 </a>
 </div>
 </section>

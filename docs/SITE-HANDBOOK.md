@@ -45,8 +45,8 @@ for the product message and repository roles.
 
 The English homepage is canonical. Keep this focused order:
 
-1. Hero that defines eMuleBB Rust, with equal Use and Develop routes and MFC
-   available through a secondary release archive link
+1. Hero that defines eMuleBB Rust, with GitHub Releases as the primary action and MFC available through a
+   secondary release archive link
 2. Concise eMuleBB Rust capability summary
 3. Essential downloads and documentation
 4. Focused repositories
@@ -54,7 +54,7 @@ The English homepage is canonical. Keep this focused order:
 Rules:
 
 - Required navigation anchors must resolve to existing section IDs.
-- The hero must explain that eMuleBB Rust is an eD2K/Kad client and name its
+- The hero must introduce eMuleBB Rust as the universal eMule daemon and describe its role as an eD2K and Kad client and name its
   operating surfaces before discussing release posture.
 - The second block must summarize the supported search/download,
   share/upload/seed, and WebUI/API operating capabilities.
@@ -108,8 +108,8 @@ documentation rather than expanding the homepage.
   must be changed through structured JSON under `content/` or the shared
   renderer rules in `tools/render_pages.py`, then rendered through the Jinja2
   templates under `templates/`.
-- Localized homepage and FAQ copy is intentionally frozen, minimal, and
-  evergreen. It may link to GitHub Releases and the Rust product docs, but must not contain
+- Localized homepage and FAQ copy is evergreen. Each translated homepage explains the daemon, browsing and API
+  control, available platform families, and how to start. It may link to GitHub Releases and the Rust product docs, but must not contain
   versions, beta targets, ETAs, nightly status, or other release-cycle claims.
   Future Rust status changes are made only in canonical English surfaces.
 - Completed locale pages use `index,follow`.
@@ -126,7 +126,7 @@ documentation rather than expanding the homepage.
   represented by the real regional pages `/pt-br/` and `/pt-pt/`.
 - Complete localized pages must:
   - match the English section contract
-  - use the frozen translated titles, descriptions, headings, and body copy
+  - use the localized daemon titles, descriptions, headings, and body copy
   - remain evergreen instead of mirroring current release facts
   - include reciprocal `hreflang` alternates
   - be added to `sitemap.xml`
@@ -137,6 +137,16 @@ documentation rather than expanding the homepage.
   `Kad`, `REST`, `JSON`, `API`, `WebServer`, `VPN/interface binding`,
   `UPnP/NAT`, `x64`, `ARM64`, `Debug`, `Release`, repo names, paths, URLs,
   commands, and code identifiers.
+
+## Platform Guides
+
+- Use the shared site header and platform template for the English download
+  pages. Keep the Android page at its current URL and give Android TV, SHIELD,
+  and Fire TV their own device-specific setup guidance.
+- Put the evergreen GitHub Releases URL first, followed by asset selection and
+  setup. Keep compatibility claims tied to current platform guidance.
+- Only the organization site has localized pages. Product guides and GitHub
+  READMEs use English.
 
 ## SEO And Metadata Policy
 
