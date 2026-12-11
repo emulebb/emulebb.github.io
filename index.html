@@ -8,8 +8,8 @@
 <meta content="Download eMuleBB Rust for Windows, Android, Linux and Mac. Run eD2K and Kad on Android TV, Raspberry Pi or a NAS and manage transfers from your browser." name="description"/>
 <meta content="index,follow" name="robots"/>
 <meta content="eMuleBB" name="author"/>
-<meta content="eMuleBB Rust | Download eMule for your platform" property="og:title"/>
-<meta content="A headless eD2K/Kad client built for resource-efficient sharing, large libraries, and unattended operation. Manage it through its embedded WebUI or authenticated REST API." property="og:description"/>
+<meta content="eMuleBB Rust | The universal eMule daemon" property="og:title"/>
+<meta content="A headless daemon that acts as an eD2K and Kad client. Use its WebUI or authenticated REST API to find, download, and share files. Run it on an Android phone, a PC, a NAS, or Linux on IBM Z." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/" property="og:url"/>
 <meta content="eMule broadband edition" property="og:site_name"/>
@@ -71,7 +71,7 @@
 <link href="https://emulebb.org/zh-tw/" hreflang="zh-TW" rel="alternate"/>
 <link href="https://emulebb.org/" hreflang="x-default" rel="alternate"/>
 <link href="assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule Downloads for Windows, Android, Linux &amp; Mac | eMuleBB Rust</title>
+<title>eMuleBB Rust — The universal eMule daemon for Android, Windows and Linux</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="styles.css" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
@@ -107,13 +107,13 @@
             "@type": "SoftwareApplication",
             "@id": "https://emulebb.org/#emulebb-rust",
             "name": "eMuleBB Rust",
-            "applicationCategory": "Peer-to-peer file sharing client",
+            "applicationCategory": "Peer-to-peer file sharing",
             "operatingSystem": "Windows, Linux, macOS, Android",
             "url": "https://emulebb.org/",
             "codeRepository": "https://github.com/emulebb/emulebb-rust",
             "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases",
             "softwareHelp": "https://emulebb.org/emulebb-tooling/products/emulebb-rust/",
-            "description": "A headless eD2K/Kad client built for resource-efficient sharing, large libraries, and unattended operation. Manage it through its embedded WebUI or authenticated REST API.",
+            "description": "A headless daemon that acts as an eD2K and Kad client. Use its WebUI or authenticated REST API to find, download, and share files. Run it on an Android phone, a PC, a NAS, or Linux on IBM Z.",
             "publisher": {"@id": "https://emulebb.org/#organization"}
           }
         ]
@@ -141,17 +141,17 @@
 <section class="hero">
 <div class="hero-copy">
 <p class="eyebrow">Active beta</p>
-<h1>Run eMule on the device you already leave on</h1>
-<p class="lead">eMuleBB Rust is an open-source eD2K/Kad client for always-on downloading and sharing. Run the daemon on a PC, Raspberry Pi, NAS or Android TV. Search the networks, manage transfers and keep your shared library available from a browser on your network.</p>
-<div aria-label="Project links" class="actions actions--equal">
-<a class="button primary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use eMuleBB Rust</a>
-<a class="button primary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop with eMuleBB Rust</a>
+<h1>The universal eMule daemon</h1>
+<p class="lead">eMuleBB Rust is an open-source, headless daemon that acts as an eD2K and Kad client. Run it on an older Android phone, a Raspberry Pi, a NAS, or Linux on IBM Z. Use a browser on another device to find files, manage downloads, and keep sharing.</p>
+<div aria-label="Project links" class="actions">
+<a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a>
+<a class="button secondary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
 </div>
 </div>
 <aside aria-label="eMuleBB product summary" class="hero-panel">
 <p class="panel-kicker">Downloads</p>
 <h2>Packages for your system</h2>
-<p>Choose the newest dated Nightly for Windows, Linux, macOS, Android, or Linux containers.</p>
+<p>Choose the newest dated Nightly for Android, Windows, macOS, Linux on PCs and servers, IBM Z, LoongArch, routers, and NAS containers.</p>
 <ul class="signal-list">
 <li>Signed APK for Android 9 and later</li>
 <li>Windows, Linux and macOS packages</li>
@@ -162,9 +162,10 @@
 <section class="section proof" id="proof">
 <div class="section-heading">
 <p class="eyebrow">What eMuleBB Rust does</p>
-<h2>Search, transfer and keep sharing</h2>
+<h2>Search, download and keep sharing</h2>
+<p>Headless means the daemon runs without a desktop window. Downloads and shared folders stay on the device running it. Open the embedded WebUI from that device or another browser on the same network, or automate the same work with the authenticated REST API.</p>
 </div>
-<div aria-label="Search, transfer and keep sharing" class="proof-grid">
+<div aria-label="Search, download and keep sharing" class="proof-grid">
 <article>
 <span>Browser control</span>
 <h3>Search and manage transfers</h3>
@@ -178,7 +179,22 @@
 <article>
 <span>Sharing and seeding</span>
 <h3>Keep your library available</h3>
-<p>Choose shared folder trees, monitor scanning and hashing, and keep completed files available to peers over time.</p>
+<p>Keep completed files available to peers. The daemon bounds concurrent file work and lets the WebUI page through large lists while files hash and transfers continue.</p>
+</article>
+<article>
+<span>Large libraries</span>
+<h3>Stress-tested with 50,000 and 100,000 shared files</h3>
+<p>Linux tests exercised hashing, verified transfers, Kad activity, and restart recovery. The 50,000-file run used one CPU and 512 MiB with no swap. The 100,000-file run used 1 GiB.</p>
+</article>
+<article>
+<span>Release engineering</span>
+<h3>Check exactly what you install</h3>
+<p><a href="https://github.com/emulebb/emulebb-rust/actions">GitHub Actions</a> runs CI, builds and tests packages before publication. Releases provide SHA-256 checksums and software bills of materials (SBOMs) for the artifacts that publish them.</p>
+</article>
+<article>
+<span>Maintenance</span>
+<h3>Keep dependencies visible</h3>
+<p><a href="https://github.com/emulebb/emulebb-rust/blob/main/.github/dependabot.yml">Dependabot</a> opens dependency update pull requests. GitHub CI and CodeQL help review changes. The same daemon and WebUI ship across platforms.</p>
 </article>
 </div>
 </section>
@@ -186,7 +202,7 @@
 <div class="section-heading">
 <p class="eyebrow">Downloads and setup</p>
 <h2>Download eMuleBB Rust for your platform</h2>
-<p>Choose your operating system and CPU. GitHub Releases lists the packages, SHA-256 checksums and qualification evidence for each Nightly beta.</p>
+<p>Choose the device that will run the daemon, then pick the package for its operating system and CPU. GitHub Releases lists the available packages and SHA-256 checksums.</p>
 </div>
 <p><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Browse eMuleBB Rust releases</a></p>
 <table class="platform-downloads">
@@ -195,36 +211,60 @@
 </thead>
 <tbody>
 <tr>
-<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#windows">Windows x64 and ARM64</a></th>
-<td>Portable ZIP for 64-bit Intel or AMD PCs and Windows on ARM. A Scoop manifest is also available.</td>
+<th scope="row"><a href="https://emulebb.org/android/">eMule for Android</a></th>
+<td>-android-universal.apk</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#windows">Windows 10 32-bit (x86)</a></th>
-<td>The Rust x86 ZIP passed a local Windows 10 smoke test. Check the Nightly for a qualified x86 asset. <a href="https://github.com/irwir/eMule/releases/">Separate eMule Community x86 client</a>.</td>
+<th scope="row"><a href="https://emulebb.org/android-tv/">eMule for Android TV</a></th>
+<td>-android-universal.apk</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/android/">Android phones and Android TV</a></th>
-<td>One signed APK for Android 9 and later on ARM64, 32-bit ARM (ARMv7) and x86_64. See the signed NVIDIA SHIELD TV Pro test. Android shell archives are available for ARM64 and x86_64.</td>
+<th scope="row"><a href="https://emulebb.org/nvidia-shield/">eMule for NVIDIA SHIELD TV</a></th>
+<td>-android-universal.apk</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/android/">Amazon Fire TV and Fire OS</a></th>
-<td>Check model and OS compatibility before sideloading. A Fire TV Stick 4K Max (2nd generation) passed a separate 32-bit ARM debug smoke test on Fire OS 8.</td>
+<th scope="row"><a href="https://emulebb.org/fire-tv/">eMule for Amazon Fire TV Stick</a></th>
+<td>-android-universal.apk</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#macos-intel-and-apple-silicon">macOS Intel and Apple Silicon</a></th>
-<td>Choose the Intel x64, Apple Silicon ARM64 or Universal 2 DMG.</td>
+<th scope="row"><a href="https://emulebb.org/windows/">eMule for Windows</a></th>
+<td>-windows-x64.zip or -windows-arm64.zip</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Linux and Raspberry Pi</a></th>
-<td>Debian and Ubuntu DEB, Fedora RPM, Alpine APK, AppImage and static musl archives for x86_64 or ARM64. Arch Linux has an x86_64 Pacman package. Use an ARM64 build on a 64-bit Raspberry Pi OS or Debian installation.</td>
+<th scope="row"><a href="https://emulebb.org/windows-32-bit/">eMule for Windows 10 32-bit</a></th>
+<td>-windows-x86.zip</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">Docker, Podman and NAS</a></th>
-<td>Run the Debian or Alpine OCI image on Linux amd64 or arm64. Options include the Debian Docker Compose bundle and a generic NAS Compose bundle for an existing shared library.</td>
+<th scope="row"><a href="https://emulebb.org/macos/">eMule for macOS</a></th>
+<td>-macos-x64.dmg, -macos-arm64.dmg or -macos-universal2.dmg</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#openwrt">OpenWrt routers</a></th>
-<td>OpenWrt APK packages for selected x86_64 and aarch64 firmware targets. Check the exact target and available writable storage.</td>
+<th scope="row"><a href="https://emulebb.org/linux/">eMule daemon for Linux</a></th>
+<td>Linux DEB, RPM, Arch package, Alpine APK, AppImage or portable archive</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/raspberry-pi/">eMule on Raspberry Pi</a></th>
+<td>-linux-arm64-musl.tar.zst or -linux-arm64.deb</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/linux-on-ibm-z/">eMule daemon for Linux on IBM Z (s390x)</a></th>
+<td>-linux-s390x-gnu.tar.zst</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/loongarch/">eMule daemon for LoongArch Linux</a></th>
+<td>-linux-loong64-gnu.tar.zst</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/openwrt/">eMule daemon for OpenWrt routers</a></th>
+<td>-linux-x86_64-openwrt.apk or -linux-aarch64-openwrt.apk</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/docker/">eMule daemon in Docker and Docker Compose</a></th>
+<td>Debian or Alpine OCI image, or -compose.zip</td>
+</tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/nas/">eMule daemon for NAS with Docker Compose</a></th>
+<td>-nas-compose.zip</td>
 </tr>
 </tbody>
 </table>
@@ -234,7 +274,7 @@
 <span>Match package filenames to your device and see the setup, update and runtime evidence for each platform.</span>
 </a>
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">
-<strong>Launch and use the client</strong>
+<strong>Launch and use the daemon</strong>
 <span>First launch, API-key login, networking, sharing and update precautions.</span>
 </a>
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/api/GUIDE-API-CONSUMERS/">

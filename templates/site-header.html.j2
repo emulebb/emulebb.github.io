@@ -1,0 +1,15 @@
+<header class="site-header">
+<a aria-label="eMule broadband edition home" class="brand brand-text" href="{{ home_href | default('#top') }}">{% if brand %}<img class="brand-logo" src="{{ asset_prefix }}{{ brand.logo_path }}" width="256" height="256" alt=""/>{% endif %}<span dir="ltr">eMuleBB</span></a>
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="{{ content.menu.open_label }}" class="menu-toggle" type="button">
+<span class="menu-toggle-label">{{ content.menu.label }}</span>
+</button>
+<nav aria-label="{{ content.nav_label }}" id="primary-nav">
+{%- for item in content.nav %}
+{%- if item.href %}
+<a{% if item.class is defined and item.class %} class="{{ item.class }}"{% endif %} href="{{ item.href }}">{{ item.label }}</a>
+{%- else %}
+<a href="#{{ item.id }}">{{ item.label }}</a>
+{%- endif %}
+{%- endfor %}
+</nav>
+</header>

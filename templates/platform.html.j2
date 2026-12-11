@@ -7,7 +7,7 @@
 <meta content="#0b1016" name="theme-color"/>
 <meta content="{{ content.description }}" name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="{{ content.title }}" property="og:title"/>
+<meta content="{{ content.heading }}" property="og:title"/>
 <meta content="{{ content.description }}" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="{{ page.url }}" property="og:url"/>
@@ -26,55 +26,67 @@
 <link href="{{ page.url }}" hreflang="x-default" rel="alternate"/>
 <link href="{{ site_base_url }}/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="{{ page.favicon_href }}" rel="icon" type="image/x-icon"/>
-<title>{{ content.title }}</title>
+<title>{{ content.heading }} | eMuleBB Rust</title>
 <link href="{{ pico_cdn }}" rel="stylesheet"/>
 <link href="{{ page.stylesheet_href }}" rel="stylesheet"/>
 <script type="application/ld+json">
 {{ {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "eMuleBB Rust for Android",
+  "name": "eMuleBB Rust",
   "url": page.url,
   "description": content.description,
   "applicationCategory": "UtilitiesApplication",
-  "operatingSystem": "Android 9 or later",
   "downloadUrl": content.release_url,
   "isAccessibleForFree": true
 } | tojson }}
 </script>
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_measurement_id }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', '{{ ga_measurement_id }}');
+</script>
 </head>
-<body>
+<body class="page-shell">
 <a class="skip-link" href="#top">Skip to content</a>
-<header class="site-header">
-<a aria-label="eMuleBB home" class="brand brand-text" href="../">{% if brand %}<img class="brand-logo" src="../{{ brand.logo_path }}" width="256" height="256" alt=""/>{% endif %}<span>eMuleBB</span></a>
-<div class="actions">
-<a href="../#docs">All platforms</a>
-<a href="../languages/">Languages</a>
-</div>
-</header>
-<main class="language-page" id="top">
+{% set home_href = site_base_url ~ "/" %}
+{% include "site-header.html.j2" %}
+<main id="top" class="platform-page">
 <section class="section language-hero">
-<h1>{{ content.title }}</h1>
-<div class="actions">
-<a class="button primary" href="{{ content.release_url }}">Find the signed APK and checksums on GitHub Releases</a>
-</div>
-<p>{{ content.package_summary }}</p>
+<p class="eyebrow">The universal eMule daemon</p>
+<h1>{{ content.heading }}</h1>
+<p class="lead">{{ content.lead }}</p>
+<div class="actions"><a class="button primary" href="{{ content.release_url }}">Download on GitHub</a></div>
+</section>
+<section class="section platform-content">
+<h2>Choose the package</h2>
+<p>Look for <strong>{{ content.asset }}</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
+<h2>Get started</h2>
 <ol>
-{% for step in content.install %}<li>{{ step }}</li>
+{% for step in content.steps %}<li>{{ step }}</li>
 {% endfor %}</ol>
-<p>{{ content.description }}</p>
-</section>
-<section class="section">
-<h2>Android TV and Fire TV evidence</h2>
-{% for test in content.device_checks %}
-<p><strong>{{ test.device }}</strong> {{ test.result }} {% if test.url %}<a href="{{ test.url }}">Test evidence</a>{% endif %}</p>
-{% endfor %}
-<p><a href="{{ platform_docs }}">Android storage and background operation guide</a></p>
-</section>
-<section class="section">
-<h2 id="windows-10-32-bit">eMule for Windows 10 32-bit</h2>
-<p>The current <a href="{{ rust_releases }}">eMuleBB Rust</a> and <a href="{{ mfc_release }}">eMuleBB MFC</a> Windows downloads are available for x64 and ARM64. For 32-bit Windows 10, use the <a href="{{ content.community_x86_release }}">upstream eMule Community release</a> and choose its x86 installer. It is a separate client.</p>
+<p>{{ content.note }}</p>
+<p><a href="{{ content.guide_url }}">Read the full platform setup guide</a></p>
+{% if page.key == "android" %}
+<h2 id="windows-10-32-bit">Windows 10 on a 32-bit PC</h2>
+<p>Use the <a href="{{ site_base_url }}/windows-32-bit/">Windows x86 ZIP guide</a> to pick the native package.</p>
+{% endif %}
+{% if content.related %}
+<h2>Related platforms</h2>
+<ul>{% for item in content.related %}<li><a href="{{ item.href }}">{{ item.label }}</a></li>{% endfor %}</ul>
+{% endif %}
 </section>
 </main>
+<footer>
+<span>eMule broadband edition</span>
+<div class="footer-links" aria-label="Footer links">
+<a href="{{ site_base_url }}/languages/">Languages</a>
+<a href="https://github.com/emulebb/emulebb-rust">GitHub</a>
+<a href="{{ content.release_url }}">Releases</a>
+</div>
+</footer>
+{% include "site-menu.html.j2" %}
 </body>
 </html>

@@ -1016,3 +1016,27 @@ footer {
     scroll-behavior: auto;
   }
 }
+
+/* Let short FAQ and platform pages stretch without introducing another background. */
+html {
+  background: var(--bg);
+}
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.page-shell > main {
+  flex: 1;
+}
+
+.platform-content :is(p, ol, ul) {
+  max-width: 72ch;
+}
+
+.platform-content li + li {
+  margin-top: 0.5rem;
+}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#0b1016" name="theme-color"/>
+<meta content="Run the eMuleBB Rust daemon on an Intel Mac or Apple Silicon. Choose a DMG and use the embedded WebUI for eD2K and Kad." name="description"/>
+<meta content="index,follow" name="robots"/>
+<meta content="eMule for macOS" property="og:title"/>
+<meta content="Run the eMuleBB Rust daemon on an Intel Mac or Apple Silicon. Choose a DMG and use the embedded WebUI for eD2K and Kad." property="og:description"/>
+<meta content="website" property="og:type"/>
+<meta content="https://emulebb.org/macos/" property="og:url"/>
+
+<meta content="https://emulebb.org/assets/brand/rust-social-preview.png" property="og:image"/>
+<meta content="1280" property="og:image:width"/>
+<meta content="640" property="og:image:height"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="eMuleBB Rust: eD2K and Kad with browser control on Windows, Linux and macOS" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="https://emulebb.org/assets/brand/rust-social-preview.png" name="twitter:image"/>
+<meta content="eMuleBB Rust: eD2K and Kad with browser control on Windows, Linux and macOS" name="twitter:image:alt"/>
+
+<link href="https://emulebb.org/macos/" rel="canonical"/>
+<link href="https://emulebb.org/macos/" hreflang="en" rel="alternate"/>
+<link href="https://emulebb.org/macos/" hreflang="x-default" rel="alternate"/>
+<link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
+<link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
+<title>eMule for macOS | eMuleBB Rust</title>
+<link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
+<link href="../styles.css" rel="stylesheet"/>
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Run the eMuleBB Rust daemon on an Intel Mac or Apple Silicon. Choose a DMG and use the embedded WebUI for eD2K and Kad.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/macos/"}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-8G02C2WFEB');
+</script>
+</head>
+<body class="page-shell">
+<a class="skip-link" href="#top">Skip to content</a>
+
+<header class="site-header">
+<a aria-label="eMule broadband edition home" class="brand brand-text" href="https://emulebb.org/"><img class="brand-logo" src="../assets/brand/emulebb-logo-256.png" width="256" height="256" alt=""/><span dir="ltr">eMuleBB</span></a>
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="Open primary navigation" class="menu-toggle" type="button">
+<span class="menu-toggle-label">Menu</span>
+</button>
+<nav aria-label="Primary navigation" id="primary-nav">
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/#proof">Capabilities</a>
+<a href="https://emulebb.org/#docs">Downloads</a>
+<a href="https://emulebb.org/android/">Android</a>
+<a href="https://emulebb.org/#repos">Repositories</a>
+<a href="https://emulebb.org/faq/">FAQ</a>
+</nav>
+</header>
+<main id="top" class="platform-page">
+<section class="section language-hero">
+<p class="eyebrow">The universal eMule daemon</p>
+<h1>eMule for macOS</h1>
+<p class="lead">Choose an Intel or Apple Silicon DMG, or use Universal2 when listed in the release.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+</section>
+<section class="section platform-content">
+<h2>Choose the package</h2>
+<p>Look for <strong>-macos-x64.dmg, -macos-arm64.dmg or -macos-universal2.dmg</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
+<h2>Get started</h2>
+<ol>
+<li>Open the DMG and install the app as described in the platform guide.</li>
+<li>Launch the app and open the WebUI to choose your incoming and shared folders.</li>
+</ol>
+<p>The current DMGs are unsigned and unnotarized. Follow the macOS instructions for the build you download.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#macos-intel-and-apple-silicon">Read the full platform setup guide</a></p>
+
+
+</section>
+</main>
+<footer>
+<span>eMule broadband edition</span>
+<div class="footer-links" aria-label="Footer links">
+<a href="https://emulebb.org/languages/">Languages</a>
+<a href="https://github.com/emulebb/emulebb-rust">GitHub</a>
+<a href="https://github.com/emulebb/emulebb-rust/releases">Releases</a>
+</div>
+</footer>
+<script>
+      (function () {
+        var button = document.querySelector(".menu-toggle");
+        var nav = document.getElementById("primary-nav");
+        if (!button || !nav) {
+          return;
+        }
+        function setOpen(open) {
+          nav.classList.toggle("is-open", open);
+          button.setAttribute("aria-expanded", String(open));
+          button.setAttribute("aria-label", open ? "Close primary navigation" : "Open primary navigation");
+        }
+        setOpen(false);
+        button.addEventListener("click", function () {
+          setOpen(button.getAttribute("aria-expanded") !== "true");
+        });
+        nav.addEventListener("click", function (event) {
+          if (event.target && event.target.closest("a")) {
+            setOpen(false);
+          }
+        });
+      })();
+    </script>
+</body>
+</html>
