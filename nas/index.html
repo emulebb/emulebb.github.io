@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS using Docker Compose. Keep your shared files and transfers on NAS storage." name="description"/>
+<meta content="Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS. Choose the NAS Compose bundle and configure shared folders, permissions and persistent downloads." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="eMule daemon for NAS with Docker Compose" property="og:title"/>
-<meta content="Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS using Docker Compose. Keep your shared files and transfers on NAS storage." property="og:description"/>
+<meta content="eMule for NAS: Docker Compose and Shared Storage | eMuleBB Rust" property="og:title"/>
+<meta content="Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS. Choose the NAS Compose bundle and configure shared folders, permissions and persistent downloads." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/nas/" property="og:url"/>
 
@@ -26,11 +26,11 @@
 <link href="https://emulebb.org/nas/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule daemon for NAS with Docker Compose | eMuleBB Rust</title>
+<title>eMule for NAS: Docker Compose and Shared Storage | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS using Docker Compose. Keep your shared files and transfers on NAS storage.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/nas/"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS. Choose the NAS Compose bundle and configure shared folders, permissions and persistent downloads.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/nas/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -62,19 +62,23 @@
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule daemon for NAS with Docker Compose</h1>
-<p class="lead">Use the generic NAS Compose bundle on a supported container runtime. It keeps the daemon profile and downloads on storage you choose.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+<p class="lead">Use a compatible NAS to host the eMuleBB Rust daemon close to your shared library. Keep downloads, the profile and shared files on the storage you choose, and manage eD2K and Kad from a browser on your network.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
 </section>
 <section class="section platform-content">
 <h2>Choose the package</h2>
-<p>Look for <strong>-nas-compose.zip</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
-<h2>Get started</h2>
+<p>Look for <strong>-nas-compose.zip</strong> in the release assets.</p>
+<p>Choose the generic NAS Compose ZIP for a supported Linux AMD64 or ARM64 container runtime.</p>
+<h2>NAS shares and permissions</h2>
+<p>Map writable folders for the profile and incoming files, and set a non-root user and group with the required permissions. You can mount an existing library read-only if the daemon only needs to upload from it. NAS controls and permission settings vary by appliance and firmware.</p>
+<h2>First launch</h2>
 <ol>
 <li>Choose a non-root user and group that can write the settings and incoming folders.</li>
 <li>Set persistent mounts in Compose. Mount an existing share read-only if you only want the daemon to upload from it, then open the WebUI on the LAN.</li>
 </ol>
-<p>The bundle uses OCI containers. Appliance setup and permissions vary by model and firmware.</p>
-<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">Read the full platform setup guide</a></p>
+<h2>Keep eMuleBB running</h2>
+<p>After a NAS reboot or storage remount, check that Compose starts against the intended volumes and that the WebUI still lists your expected incoming and shared folders.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">Full setup guide</a></p>
 
 
 <h2>Related platforms</h2>

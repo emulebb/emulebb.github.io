@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Install eMuleBB Rust on 64-bit LoongArch Linux with the loong64 GNU archive. Manage eD2K and Kad downloads via WebUI or REST." name="description"/>
+<meta content="Find the eMuleBB Rust loong64 archive for 64-bit LoongArch Linux. Check GNU/Linux compatibility, extract the package and start the WebUI." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="eMule daemon for LoongArch Linux" property="og:title"/>
-<meta content="Install eMuleBB Rust on 64-bit LoongArch Linux with the loong64 GNU archive. Manage eD2K and Kad downloads via WebUI or REST." property="og:description"/>
+<meta content="eMule for LoongArch Linux: loong64 Daemon Download | eMuleBB Rust" property="og:title"/>
+<meta content="Find the eMuleBB Rust loong64 archive for 64-bit LoongArch Linux. Check GNU/Linux compatibility, extract the package and start the WebUI." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/loongarch/" property="og:url"/>
 
@@ -26,11 +26,11 @@
 <link href="https://emulebb.org/loongarch/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule daemon for LoongArch Linux | eMuleBB Rust</title>
+<title>eMule for LoongArch Linux: loong64 Daemon Download | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Install eMuleBB Rust on 64-bit LoongArch Linux with the loong64 GNU archive. Manage eD2K and Kad downloads via WebUI or REST.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/loongarch/"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Find the eMuleBB Rust loong64 archive for 64-bit LoongArch Linux. Check GNU/Linux compatibility, extract the package and start the WebUI.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/loongarch/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -62,19 +62,23 @@
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule daemon for LoongArch Linux</h1>
-<p class="lead">Use the portable loong64 archive on a compatible 64-bit LoongArch GNU/Linux installation.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+<p class="lead">Run eMuleBB Rust on a 64-bit LoongArch GNU/Linux machine and manage its eD2K and Kad transfers from a browser. The portable archive includes the daemon and the files required to serve the WebUI.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
 </section>
 <section class="section platform-content">
 <h2>Choose the package</h2>
-<p>Look for <strong>-linux-loong64-gnu.tar.zst</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
-<h2>Get started</h2>
+<p>Look for <strong>-linux-loong64-gnu.tar.zst</strong> in the release assets.</p>
+<p>Choose the loong64 GNU/Linux archive when listed in the release. On LoongArch64 Linux, uname -m reports loongarch64.</p>
+<h2>Checking the loong64 build</h2>
+<p>Check the release’s tested distribution and runtime requirements before extracting the archive. Keep the WebUI directory next to the daemon when moving the package or preparing an update.</p>
+<h2>First launch</h2>
 <ol>
 <li>Check that uname -m reports loongarch64. Select the loong64 GNU/Linux archive by name.</li>
 <li>Extract the archive with tar and zstd. Keep the WebUI alongside the daemon and choose a writable profile.</li>
 </ol>
-<p>Consult the release notes for the tested Linux environment and runtime requirements.</p>
-<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#portable-gnu-archives-for-ibm-z-and-loongarch64">Read the full platform setup guide</a></p>
+<h2>Keep eMuleBB running</h2>
+<p>Choose a writable profile and let the daemon use the same paths when restarted. If this machine will share files unattended, check WebUI reachability and transfer progress after a restart.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#portable-gnu-archives-for-ibm-z-and-loongarch64">Full setup guide</a></p>
 
 
 <h2>Related platforms</h2>

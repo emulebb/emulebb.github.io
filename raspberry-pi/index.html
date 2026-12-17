@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Run eMuleBB Rust on a Raspberry Pi with a 64-bit Linux OS. Keep a small eD2K and Kad server running without leaving a desktop on." name="description"/>
+<meta content="Run eMuleBB Rust on a Raspberry Pi with 64-bit Linux. Choose the ARM64 package and set up storage for unattended eD2K and Kad transfers." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="eMule on Raspberry Pi" property="og:title"/>
-<meta content="Run eMuleBB Rust on a Raspberry Pi with a 64-bit Linux OS. Keep a small eD2K and Kad server running without leaving a desktop on." property="og:description"/>
+<meta content="eMule for Raspberry Pi: 64-bit ARM Linux Setup | eMuleBB Rust" property="og:title"/>
+<meta content="Run eMuleBB Rust on a Raspberry Pi with 64-bit Linux. Choose the ARM64 package and set up storage for unattended eD2K and Kad transfers." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/raspberry-pi/" property="og:url"/>
 
@@ -26,11 +26,11 @@
 <link href="https://emulebb.org/raspberry-pi/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule on Raspberry Pi | eMuleBB Rust</title>
+<title>eMule for Raspberry Pi: 64-bit ARM Linux Setup | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Run eMuleBB Rust on a Raspberry Pi with a 64-bit Linux OS. Keep a small eD2K and Kad server running without leaving a desktop on.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/raspberry-pi/"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Run eMuleBB Rust on a Raspberry Pi with 64-bit Linux. Choose the ARM64 package and set up storage for unattended eD2K and Kad transfers.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/raspberry-pi/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -62,19 +62,23 @@
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule on Raspberry Pi</h1>
-<p class="lead">Use an ARM64 Linux package on a Pi running supported 64-bit Raspberry Pi OS or Debian. You can control it from your everyday computer or phone.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+<p class="lead">A Raspberry Pi running supported 64-bit Linux can host the eMuleBB Rust daemon without a desktop session. Browse, queue downloads and manage shared folders from a phone or computer while the Pi does the transfer work.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
 </section>
 <section class="section platform-content">
 <h2>Choose the package</h2>
-<p>Look for <strong>-linux-arm64-musl.tar.zst or -linux-arm64.deb</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
-<h2>Get started</h2>
+<p>Look for <strong>-linux-arm64-musl.tar.zst or -linux-arm64.deb</strong> in the release assets.</p>
+<p>Pick the ARM64 musl archive or a compatible ARM64 DEB. Check for aarch64 and a 64-bit userspace, then verify the checksum for the exact package you chose.</p>
+<h2>Check CPU and Raspberry Pi OS bitness</h2>
+<p>Check both the Pi model and the installed userspace before downloading. The ARM64 build needs a 64-bit OS. If you choose a Debian package, consult the Linux guide for its distro and libc requirements.</p>
+<h2>First launch</h2>
 <ol>
 <li>Run uname -m and check for aarch64. Download the matching ARM64 package.</li>
 <li>Give the daemon a writable profile and an incoming directory on suitable storage. Open the WebUI from your local network.</li>
 </ol>
-<p>Check OS bitness as well as the Pi model. ARM64 packages require a 64-bit userspace.</p>
-<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Read the full platform setup guide</a></p>
+<h2>Keep eMuleBB running</h2>
+<p>Use a writable profile and enough space for temporary and finished files. If downloads go to a separate disk, check after reboot that the volume is mounted and the WebUI can still see the intended folders.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Full setup guide</a></p>
 
 
 <h2>Related platforms</h2>
