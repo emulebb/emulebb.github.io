@@ -1,14 +1,21 @@
 {
   "android": {
     "heading": "eMule for Android",
-    "description": "Install the signed eMuleBB APK on a phone or tablet. Run the eD2K and Kad daemon on Android and manage downloads from a browser.",
-    "lead": "Signed APK for Android 9 or later on ARM64, 32-bit ARM and x86_64. The daemon does the downloading on the Android device.",
+    "title": "eMule for Android: APK Download and Setup",
+    "description": "Download the signed eMuleBB APK for Android 9 and later. Choose storage, start the daemon and manage eD2K and Kad transfers in the WebUI.",
+    "lead": "Run eMuleBB Rust directly on an Android phone or tablet. The daemon searches eD2K and Kad, downloads files and shares your library on the device. Use the browser on that device or another one on your network to manage it.",
+    "download_group": "mobile",
+    "download_label": "Android",
+    "download_detail": "Signed APK for phones and tablets",
     "asset": "-android-universal.apk",
+    "compatibility": "The universal APK targets Android 9 or later. It includes ARM64, 32-bit ARM and x86_64, and Android selects the correct build when you install it. Verify the SHA-256 checksum from the same release.",
     "steps": [
       "Open the APK and allow your chosen installer to install it if Android asks.",
       "Launch eMuleBB, tap Start, then open the WebUI and enter the API key shown by the app."
     ],
-    "note": "Use app storage if you want the simplest setup. Review the storage guide before sharing existing folders. Start eMuleBB again after reboot.",
+    "usage_heading": "Storage for downloads and shared files",
+    "usage": "App storage keeps downloads and shared files inside eMuleBB. On Android 11 and later, the shared-storage option uses dedicated folders under Downloads if the device grants all-files access. Choose the mode before the first start. Save any files you want to keep before uninstalling in app-storage mode.",
+    "operation": "Allow continuous background operation if the device offers it. Keep the phone or tablet on power, lock the screen and check from a second device after the normal idle period. The daemon can keep working after you close the browser. Start eMuleBB again after reboot.",
     "docs": "android-application",
     "related": [
       "android-tv",
@@ -19,14 +26,21 @@
   },
   "android-tv": {
     "heading": "eMule for Android TV",
-    "description": "Run the eMuleBB daemon on compatible Android TV boxes. Install the signed APK and manage eD2K and Kad downloads from your phone.",
-    "lead": "Leave the daemon on the TV box and use the WebUI on another device. The signed APK targets Android 9 or later.",
+    "title": "eMule for Android TV: APK and Browser Setup",
+    "description": "Download eMuleBB for a compatible Android TV box. Check the APK requirements, start the daemon with the remote and control transfers from another device.",
+    "lead": "Use a compatible Android TV box to run eMuleBB Rust and keep the TV remote for starting and stopping it. Once the daemon is running, use the WebUI on a phone or computer to search eD2K and Kad, queue downloads and manage sharing.",
+    "download_group": "mobile",
+    "download_label": "Android TV",
+    "download_detail": "APK for compatible TV boxes",
     "asset": "-android-universal.apk",
+    "compatibility": "Use the universal Android APK on compatible Android TV devices running Android 9 or later. The same file includes ARM64, 32-bit ARM and x86_64.",
     "steps": [
       "Check the box’s Android version and CPU. Transfer the APK to the box and open it with a TV file manager.",
       "Start the app with the remote. Open the address shown on the TV in a phone or laptop browser on the same network and enter the API key."
     ],
-    "note": "TV boxes vary in storage and standby behavior. Test whether the WebUI stays reachable when the display turns off, and start the app again after a reboot.",
+    "usage_heading": "Remote controls and device compatibility",
+    "usage": "The Android TV emulator passed checks for the TV launcher, remote Start and Stop, authenticated WebUI and app-managed storage. For a physical box, check the Android version, CPU and storage access. Manufacturer standby settings can vary even on boxes using the same Android version.",
+    "operation": "Try app storage first, then use a browser on another device to confirm the WebUI is still reachable after the display turns off and the box passes its usual idle timeout. Start eMuleBB again after a reboot.",
     "docs": "android-9-and-tv",
     "related": [
       "android",
@@ -37,14 +51,21 @@
   },
   "nvidia-shield": {
     "heading": "eMule for NVIDIA SHIELD TV",
-    "description": "Install eMuleBB on a compatible NVIDIA SHIELD TV or SHIELD TV Pro. Check your model and configure browser access.",
-    "lead": "The signed Android APK includes ARM64 and 32-bit ARM support. Check the device model, Android version, and storage requirements before installing.",
+    "title": "eMule for NVIDIA SHIELD TV and SHIELD TV Pro",
+    "description": "Find the eMuleBB APK for NVIDIA SHIELD TV. Check Pro and tube compatibility, then test sleep and HDMI-CEC settings for unattended downloads.",
+    "lead": "Run eMuleBB Rust on a compatible NVIDIA SHIELD and control eD2K and Kad downloads from a phone or computer. The daemon runs on the SHIELD, so the WebUI can stay accessible with the display off if the device stays powered and awake.",
+    "download_group": "mobile",
+    "download_label": "NVIDIA SHIELD TV",
+    "download_detail": "SHIELD TV and Pro compatibility",
     "asset": "-android-universal.apk",
+    "compatibility": "Use the signed Android universal APK, which includes both SHIELD CPU variants. Check the Android version and model against the compatibility guide before installing.",
     "steps": [
       "Sideload the APK. Open eMuleBB, select Allow continuous background operation, then Start.",
       "Use Show API key and open the address shown on the TV from a browser on your local network."
     ],
-    "note": "If the WebUI goes away when the TV turns off, check SHIELD sleep settings and HDMI-CEC power control. Start with app storage and check external storage separately.",
+    "usage_heading": "SHIELD TV Pro and tube models",
+    "usage": "The 2019 SHIELD TV Pro uses ARM64 and has a documented signed standby check. The 2019 tube uses 32-bit ARM. Its runtime and microSD behavior still need separate device testing. Start with app storage, and check external storage before relying on it for a shared library.",
+    "operation": "If the WebUI stops responding when you turn off the TV, check SHIELD sleep settings and HDMI-CEC power control. Turn off the TV with its own remote and try the WebUI again after the old sleep timeout. Start the app again after reboot.",
     "docs": "keep-a-shield-or-other-tv-device-running",
     "related": [
       "android-tv",
@@ -54,14 +75,21 @@
   },
   "fire-tv": {
     "heading": "eMule for Amazon Fire TV Stick",
-    "description": "Find the eMuleBB APK for compatible Fire TV devices, identify your Fire TV Stick model, and open the WebUI from another device.",
-    "lead": "Fire TV support depends on the model and Fire OS version. The Fire TV Stick 4K Max (2nd generation) uses the 32-bit ARM build. Check your model before installing.",
+    "title": "eMule for Fire TV Stick: APK and Fire OS Compatibility",
+    "description": "Choose the eMuleBB APK for a compatible Amazon Fire TV Stick. Check Fire OS, learn what was tested on the 4K Max and open the WebUI on your LAN.",
+    "lead": "A compatible Amazon Fire TV Stick can host the eMuleBB Rust daemon while you manage downloads and sharing in a browser on the same network. Check the exact model and Fire OS version before you sideload the app.",
+    "download_group": "mobile",
+    "download_label": "Amazon Fire TV Stick",
+    "download_detail": "Check your model and Fire OS",
     "asset": "-android-universal.apk",
+    "compatibility": "Choose the Android universal APK. The tested 4K Max uses its 32-bit ARM variant, which the installer selects automatically.",
     "steps": [
       "Look up the device under Settings → My Fire TV → About. Sideload the APK using the method supported by your Fire TV.",
       "Open eMuleBB and select Start. Enter the local WebUI address and API key in a browser on the same network."
     ],
-    "note": "On Fire OS 8, start with app storage. Check the compatibility guide for evidence and limitations on other models.",
+    "usage_heading": "Fire TV Stick 4K Max and Fire OS",
+    "usage": "The Fire TV Stick 4K Max (2nd generation, Fire OS 8) passed a basic retail debug test with app storage. The Fire TV Stick HD (2024, Fire OS 7) has a separate compatibility entry with retail runtime still pending. Use the model table in the full guide before assuming another Fire TV behaves the same way.",
+    "operation": "Power the stick from its supplied adapter so the TV turning off does not cut power. Check whether the WebUI stays reachable after the TV turns off, and start eMuleBB again after a reboot. Fire TV standby and endurance qualification is still pending.",
     "docs": "android-9-and-tv",
     "related": [
       "android-tv",
@@ -71,14 +99,21 @@
   },
   "windows": {
     "heading": "eMule for Windows",
-    "description": "Download eMuleBB Rust for Windows x64 or ARM64 and run the eD2K and Kad daemon with a browser interface.",
-    "lead": "Choose the portable ZIP for your Windows architecture. The daemon can keep sharing while you control it through a browser.",
+    "title": "eMule for Windows: x64 and ARM64 Downloads",
+    "description": "Download the eMuleBB Rust portable ZIP for Windows x64 or ARM64. Start the daemon and choose where eD2K and Kad downloads and shared files live.",
+    "lead": "Use eMuleBB Rust on a Windows PC to search eD2K and Kad, download files and share a library. The daemon runs on the PC while you manage it from a browser. A Windows machine that stays awake can keep transfers running after the browser closes.",
+    "download_group": "desktop",
+    "download_label": "Windows",
+    "download_detail": "Portable ZIP for x64 and ARM64",
     "asset": "-windows-x64.zip or -windows-arm64.zip",
+    "compatibility": "Check System type in Windows Settings and choose the portable ZIP for x64 or ARM64. The separate Windows 10 32-bit page covers x86.",
     "steps": [
       "Extract the whole ZIP to a writable folder. Keep the WebUI files next to the daemon.",
       "Start the launcher and open the WebUI. Configure your incoming and shared folders before starting transfers."
     ],
-    "note": "Use the separate x86 package for 32-bit Windows 10.",
+    "usage_heading": "Portable setup on Windows",
+    "usage": "Extract the complete ZIP to a writable folder and keep the bundled WebUI alongside the executable. Pick a writable profile and confirm the incoming and shared folders in the WebUI before adding a large library.",
+    "operation": "Check Windows sleep and power settings on the host. If you configure automatic startup, reboot and confirm that it opens the same profile and that the selected storage is already available.",
     "docs": "windows",
     "related": [
       "windows-32-bit"
@@ -86,14 +121,21 @@
   },
   "windows-32-bit": {
     "heading": "eMule for Windows 10 32-bit",
-    "description": "Download the eMuleBB Rust Windows x86 ZIP for a 32-bit Windows 10 PC. Start the daemon and manage eD2K and Kad in your browser.",
-    "lead": "Choose the native Windows x86 ZIP for a 32-bit Windows 10 PC. Check the release assets for the 32-bit build.",
+    "title": "eMule for 32-bit Windows 10: x86 ZIP",
+    "description": "Find the native eMuleBB Rust x86 ZIP for 32-bit Windows 10. Check your system type, extract the portable package and start the WebUI.",
+    "lead": "Run eMuleBB Rust on a PC with a 32-bit installation of Windows 10. The native x86 package runs the daemon on that machine, and you can use a browser to control eD2K and Kad downloads and sharing.",
+    "download_group": "desktop",
+    "download_label": "Windows 10 (32-bit)",
+    "download_detail": "Native x86 ZIP",
     "asset": "-windows-x86.zip",
+    "compatibility": "Look for the Windows x86 ZIP when the selected release lists it. For a 64-bit Windows installation, choose the appropriate x64 or ARM64 package from the Windows page.",
     "steps": [
       "Check System type in Windows Settings. Choose the x86 ZIP for 32-bit Windows 10.",
       "Extract the complete package to a writable folder and launch it. Open the WebUI to choose where downloads and shared files belong."
     ],
-    "note": "Check the release notes for the Windows version covered by the selected package. The x64 and ARM64 downloads are separate.",
+    "usage_heading": "Check Windows system type",
+    "usage": "Match the package to the installed operating system. A PC with a 64-bit processor can still be running 32-bit Windows 10. System type in Windows Settings identifies the operating system bitness.",
+    "operation": "Leave enough free space for temporary and completed downloads. With the browser closed, check from another device that the daemon stays reachable when Windows enters its normal idle state.",
     "docs": "windows",
     "related": [
       "windows"
@@ -101,27 +143,41 @@
   },
   "macos": {
     "heading": "eMule for macOS",
-    "description": "Run the eMuleBB Rust daemon on an Intel Mac or Apple Silicon. Choose a DMG and use the embedded WebUI for eD2K and Kad.",
-    "lead": "Choose an Intel or Apple Silicon DMG, or use Universal2 when listed in the release.",
+    "title": "eMule for Mac: Intel and Apple Silicon Downloads",
+    "description": "Choose an eMuleBB Rust DMG for an Intel Mac or Apple Silicon. Follow the macOS installation guide and manage eD2K and Kad in the WebUI.",
+    "lead": "Run the eMuleBB Rust daemon on your Mac to manage eD2K and Kad downloads and sharing. Open the WebUI on the Mac or another device on your local network. Closing the browser leaves the daemon running while the Mac stays awake.",
+    "download_group": "desktop",
+    "download_label": "macOS",
+    "download_detail": "Intel and Apple Silicon DMGs",
     "asset": "-macos-x64.dmg, -macos-arm64.dmg or -macos-universal2.dmg",
+    "compatibility": "Choose the x64 DMG for Intel or the ARM64 DMG for Apple Silicon. Universal2 supports both when the release lists it.",
     "steps": [
       "Open the DMG and install the app as described in the platform guide.",
       "Launch the app and open the WebUI to choose your incoming and shared folders."
     ],
-    "note": "The current DMGs are unsigned and unnotarized. Follow the macOS instructions for the build you download.",
+    "usage_heading": "Installing the Mac app",
+    "usage": "Check About This Mac for the processor and read the release-specific macOS instructions before opening the DMG. The current DMGs are unsigned and unnotarized. Use the full guide for any macOS prompts and the correct installation procedure.",
+    "operation": "Check the Mac’s sleep settings and test a transfer after the display turns off. If the profile or downloads are on an external disk, check that the disk remains mounted during the test.",
     "docs": "macos-intel-and-apple-silicon",
     "related": []
   },
   "linux": {
     "heading": "eMule daemon for Linux",
-    "description": "Install eMuleBB Rust on Linux using DEB, RPM, Arch, Alpine, AppImage, or portable archives. Control eD2K and Kad from a browser.",
-    "lead": "Use the native package for your distro, or keep the standalone archive on a compatible system. x86_64 and ARM64 have the broadest package choice.",
+    "title": "eMule for Linux: Daemon Packages and Setup",
+    "description": "Choose an eMuleBB Rust Linux package or portable build for your distro and CPU. Set up the daemon for headless eD2K and Kad transfers.",
+    "lead": "Run eMuleBB Rust on a Linux desktop or headless host. The daemon manages eD2K and Kad transfers and shares files from the host’s storage. The WebUI and REST API let you manage it from another device.",
+    "download_group": "desktop",
+    "download_label": "Linux",
+    "download_detail": "Native packages and portable builds",
     "asset": "Linux DEB, RPM, Arch package, Alpine APK, AppImage or portable archive",
+    "compatibility": "Use a DEB, RPM, Arch package, Alpine APK, AppImage or archive listed for your CPU and distro. x86_64 and ARM64 have the broadest selection.",
     "steps": [
       "Match your CPU and distro to the release assets and verify the SHA-256 checksum.",
       "Launch the daemon with a writable profile. Open the WebUI on the host or from a browser on your network."
     ],
-    "note": "A portable archive includes an adjacent WebUI directory. Keep the layout intact when moving or updating it.",
+    "usage_heading": "Native packages and portable builds",
+    "usage": "Pick a native package if your distro and CPU match the release’s package requirements. On a compatible system, an AppImage or archive can be useful for a portable layout. Check the distro and libc requirements before choosing, and keep the bundled WebUI with an extracted archive.",
+    "operation": "For a native service, give its account write access to the profile and download directories. Verify that the intended storage is mounted before the daemon starts, then confirm the WebUI and a transfer after reboot.",
     "docs": "linux",
     "related": [
       "raspberry-pi",
@@ -132,14 +188,21 @@
   },
   "raspberry-pi": {
     "heading": "eMule on Raspberry Pi",
-    "description": "Run eMuleBB Rust on a Raspberry Pi with a 64-bit Linux OS. Keep a small eD2K and Kad server running without leaving a desktop on.",
-    "lead": "Use an ARM64 Linux package on a Pi running supported 64-bit Raspberry Pi OS or Debian. You can control it from your everyday computer or phone.",
+    "title": "eMule for Raspberry Pi: 64-bit ARM Linux Setup",
+    "description": "Run eMuleBB Rust on a Raspberry Pi with 64-bit Linux. Choose the ARM64 package and set up storage for unattended eD2K and Kad transfers.",
+    "lead": "A Raspberry Pi running supported 64-bit Linux can host the eMuleBB Rust daemon without a desktop session. Browse, queue downloads and manage shared folders from a phone or computer while the Pi does the transfer work.",
+    "download_group": "desktop",
+    "download_label": "Raspberry Pi",
+    "download_detail": "ARM64 on 64-bit Linux",
     "asset": "-linux-arm64-musl.tar.zst or -linux-arm64.deb",
+    "compatibility": "Pick the ARM64 musl archive or a compatible ARM64 DEB. Check for aarch64 and a 64-bit userspace, then verify the checksum for the exact package you chose.",
     "steps": [
       "Run uname -m and check for aarch64. Download the matching ARM64 package.",
       "Give the daemon a writable profile and an incoming directory on suitable storage. Open the WebUI from your local network."
     ],
-    "note": "Check OS bitness as well as the Pi model. ARM64 packages require a 64-bit userspace.",
+    "usage_heading": "Check CPU and Raspberry Pi OS bitness",
+    "usage": "Check both the Pi model and the installed userspace before downloading. The ARM64 build needs a 64-bit OS. If you choose a Debian package, consult the Linux guide for its distro and libc requirements.",
+    "operation": "Use a writable profile and enough space for temporary and finished files. If downloads go to a separate disk, check after reboot that the volume is mounted and the WebUI can still see the intended folders.",
     "docs": "linux",
     "related": [
       "linux",
@@ -148,14 +211,21 @@
   },
   "linux-on-ibm-z": {
     "heading": "eMule daemon for Linux on IBM Z (s390x)",
-    "description": "Download the eMuleBB Rust s390x archive for GNU/Linux on IBM Z. Run eD2K and Kad on a mainframe Linux guest.",
-    "lead": "Run the browser-controlled daemon on Linux on IBM Z. Select the portable s390x GNU/Linux archive.",
+    "title": "eMule for IBM Z Linux: s390x Daemon Download",
+    "description": "Find the eMuleBB Rust s390x GNU/Linux archive for IBM Z. Check runtime requirements and open the WebUI from another device.",
+    "lead": "Use the s390x build to run the eMuleBB Rust daemon in an IBM Z Linux environment. The daemon handles transfers on the Linux guest, and you can manage downloads and shares from a browser elsewhere on the network.",
+    "download_group": "desktop",
+    "download_label": "Linux on IBM Z",
+    "download_detail": "Portable s390x GNU archive",
     "asset": "-linux-s390x-gnu.tar.zst",
+    "compatibility": "Look for the s390x GNU archive when the release lists it. Check that uname -m reports s390x.",
     "steps": [
       "Check that uname -m reports s390x and that the target meets the release’s GNU/Linux requirements.",
       "Extract the full archive with tar and zstd, and run the daemon from a writable profile. Open the WebUI using the host’s local network address."
     ],
-    "note": "This build targets GNU/Linux on IBM Z. Keep the bundled WebUI with the daemon.",
+    "usage_heading": "Installing the s390x archive",
+    "usage": "Extract the complete GNU/Linux archive and keep the WebUI assets alongside the daemon. Check the archive’s runtime requirements and qualification notes before using it on a guest with a different distribution.",
+    "operation": "Use a writable profile and confirm the service account can access the intended storage. If you configure the daemon as a service, check that it starts under the same account and profile after the guest reboots.",
     "docs": "portable-gnu-archives-for-ibm-z-and-loongarch64",
     "related": [
       "linux",
@@ -164,14 +234,21 @@
   },
   "loongarch": {
     "heading": "eMule daemon for LoongArch Linux",
-    "description": "Install eMuleBB Rust on 64-bit LoongArch Linux with the loong64 GNU archive. Manage eD2K and Kad downloads via WebUI or REST.",
-    "lead": "Use the portable loong64 archive on a compatible 64-bit LoongArch GNU/Linux installation.",
+    "title": "eMule for LoongArch Linux: loong64 Daemon Download",
+    "description": "Find the eMuleBB Rust loong64 archive for 64-bit LoongArch Linux. Check GNU/Linux compatibility, extract the package and start the WebUI.",
+    "lead": "Run eMuleBB Rust on a 64-bit LoongArch GNU/Linux machine and manage its eD2K and Kad transfers from a browser. The portable archive includes the daemon and the files required to serve the WebUI.",
+    "download_group": "desktop",
+    "download_label": "LoongArch Linux",
+    "download_detail": "Portable loong64 GNU archive",
     "asset": "-linux-loong64-gnu.tar.zst",
+    "compatibility": "Choose the loong64 GNU/Linux archive when listed in the release. On LoongArch64 Linux, uname -m reports loongarch64.",
     "steps": [
       "Check that uname -m reports loongarch64. Select the loong64 GNU/Linux archive by name.",
       "Extract the archive with tar and zstd. Keep the WebUI alongside the daemon and choose a writable profile."
     ],
-    "note": "Consult the release notes for the tested Linux environment and runtime requirements.",
+    "usage_heading": "Checking the loong64 build",
+    "usage": "Check the release’s tested distribution and runtime requirements before extracting the archive. Keep the WebUI directory next to the daemon when moving the package or preparing an update.",
+    "operation": "Choose a writable profile and let the daemon use the same paths when restarted. If this machine will share files unattended, check WebUI reachability and transfer progress after a restart.",
     "docs": "portable-gnu-archives-for-ibm-z-and-loongarch64",
     "related": [
       "linux",
@@ -180,14 +257,21 @@
   },
   "openwrt": {
     "heading": "eMule daemon for OpenWrt routers",
-    "description": "Run eMuleBB Rust on supported OpenWrt x86/64 and armsr/armv8 firmware. Install the router APK and put downloads on writable storage.",
-    "lead": "The OpenWrt APK is built for OpenWrt’s package manager. Check the exact firmware target before installing.",
+    "title": "eMule for OpenWrt: Router APK and Storage Setup",
+    "description": "Find the eMuleBB Rust OpenWrt APK for matching x86/64 or armsr/armv8 firmware. Set up writable router storage and manage transfers on your LAN.",
+    "lead": "A compatible OpenWrt router can host eMuleBB Rust while you control it from another device on your LAN. Check the firmware target, storage and package manager before setting it up as an unattended download or sharing host.",
+    "download_group": "servers",
+    "download_label": "OpenWrt",
+    "download_detail": "Router APK for matching firmware",
     "asset": "-linux-x86_64-openwrt.apk or -linux-aarch64-openwrt.apk",
+    "compatibility": "Choose the x86_64 or aarch64 OpenWrt APK for the matching firmware target. Use the OpenWrt-specific filename to distinguish it from Android and Alpine APKs.",
     "steps": [
       "Confirm that your firmware uses the matching target and APK package manager.",
       "Mount suitable storage for the writable profile and downloads, then follow the router setup guide and open the WebUI on your LAN."
     ],
-    "note": "Keep payloads on a mounted volume with enough free space. The Android and Alpine APKs are different packages.",
+    "usage_heading": "Firmware targets and router storage",
+    "usage": "The APK is for the supported OpenWrt firmware targets and APK package manager. Choose an appropriate mounted volume for the profile, temporary payloads and completed files. Check that the daemon’s account can write to the intended locations.",
+    "operation": "Before relying on the router as a permanent host, check that its storage comes back after reboot and that the daemon uses the same profile. Then check the WebUI and verify a transfer over the LAN.",
     "docs": "openwrt",
     "related": [
       "linux",
@@ -196,14 +280,21 @@
   },
   "docker": {
     "heading": "eMule daemon in Docker and Docker Compose",
-    "description": "Run eMuleBB Rust in an AMD64 or ARM64 Linux container. Choose Debian or Alpine and keep downloads and settings on persistent storage.",
-    "lead": "The Debian and Alpine OCI images let you run the daemon with Docker. Use the plain Compose bundle for a ready deployment layout.",
+    "title": "eMule in Docker: Container Images and Compose Setup",
+    "description": "Run eMuleBB Rust in Docker on AMD64 or ARM64. Choose a Debian or Alpine image, configure Compose and keep your profile and downloads on persistent storage.",
+    "lead": "Run the eMuleBB Rust daemon in a Linux container and control eD2K and Kad transfers through the WebUI. Use the Debian or Alpine image for your own container configuration, or start with the Compose bundle.",
+    "download_group": "servers",
+    "download_label": "Docker and Compose",
+    "download_detail": "Debian and Alpine container images",
     "asset": "Debian or Alpine OCI image, or -compose.zip",
+    "compatibility": "Use the release-listed Debian or Alpine OCI image for Linux AMD64 or ARM64. The plain Compose ZIP is for a direct Debian-based deployment.",
     "steps": [
       "Get the exact image reference or Compose bundle from GitHub Releases.",
       "Set persistent profile and data mounts, start the service, then open the WebUI from your local network."
     ],
-    "note": "Pin an image digest for reproducible updates. Keep the old image and a compatible stopped profile if you need to roll back.",
+    "usage_heading": "Persistent data and container updates",
+    "usage": "Mount the profile and data so container replacement preserves settings and downloads. Choose a runtime account that can write to those mounts. Pin an image digest when you need to reproduce an installation.",
+    "operation": "Check the restart settings and volume mounts before relying on unattended transfers. After restarting the service, confirm the same profile and directories are present. Keep the old image and a compatible stopped profile for rollback.",
     "docs": "containers",
     "related": [
       "nas",
@@ -212,14 +303,21 @@
   },
   "nas": {
     "heading": "eMule daemon for NAS with Docker Compose",
-    "description": "Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS using Docker Compose. Keep your shared files and transfers on NAS storage.",
-    "lead": "Use the generic NAS Compose bundle on a supported container runtime. It keeps the daemon profile and downloads on storage you choose.",
+    "title": "eMule for NAS: Docker Compose and Shared Storage",
+    "description": "Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS. Choose the NAS Compose bundle and configure shared folders, permissions and persistent downloads.",
+    "lead": "Use a compatible NAS to host the eMuleBB Rust daemon close to your shared library. Keep downloads, the profile and shared files on the storage you choose, and manage eD2K and Kad from a browser on your network.",
+    "download_group": "servers",
+    "download_label": "NAS",
+    "download_detail": "Generic NAS Docker Compose bundle",
     "asset": "-nas-compose.zip",
+    "compatibility": "Choose the generic NAS Compose ZIP for a supported Linux AMD64 or ARM64 container runtime.",
     "steps": [
       "Choose a non-root user and group that can write the settings and incoming folders.",
       "Set persistent mounts in Compose. Mount an existing share read-only if you only want the daemon to upload from it, then open the WebUI on the LAN."
     ],
-    "note": "The bundle uses OCI containers. Appliance setup and permissions vary by model and firmware.",
+    "usage_heading": "NAS shares and permissions",
+    "usage": "Map writable folders for the profile and incoming files, and set a non-root user and group with the required permissions. You can mount an existing library read-only if the daemon only needs to upload from it. NAS controls and permission settings vary by appliance and firmware.",
+    "operation": "After a NAS reboot or storage remount, check that Compose starts against the intended volumes and that the WebUI still lists your expected incoming and shared folders.",
     "docs": "containers",
     "related": [
       "docker",

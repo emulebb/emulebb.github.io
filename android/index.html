@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Install the signed eMuleBB APK on a phone or tablet. Run the eD2K and Kad daemon on Android and manage downloads from a browser." name="description"/>
+<meta content="Download the signed eMuleBB APK for Android 9 and later. Choose storage, start the daemon and manage eD2K and Kad transfers in the WebUI." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="eMule for Android" property="og:title"/>
-<meta content="Install the signed eMuleBB APK on a phone or tablet. Run the eD2K and Kad daemon on Android and manage downloads from a browser." property="og:description"/>
+<meta content="eMule for Android: APK Download and Setup | eMuleBB Rust" property="og:title"/>
+<meta content="Download the signed eMuleBB APK for Android 9 and later. Choose storage, start the daemon and manage eD2K and Kad transfers in the WebUI." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/android/" property="og:url"/>
 
@@ -26,11 +26,11 @@
 <link href="https://emulebb.org/android/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule for Android | eMuleBB Rust</title>
+<title>eMule for Android: APK Download and Setup | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Install the signed eMuleBB APK on a phone or tablet. Run the eD2K and Kad daemon on Android and manage downloads from a browser.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/android/"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Download the signed eMuleBB APK for Android 9 and later. Choose storage, start the daemon and manage eD2K and Kad transfers in the WebUI.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/android/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -62,19 +62,23 @@
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule for Android</h1>
-<p class="lead">Signed APK for Android 9 or later on ARM64, 32-bit ARM and x86_64. The daemon does the downloading on the Android device.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+<p class="lead">Run eMuleBB Rust directly on an Android phone or tablet. The daemon searches eD2K and Kad, downloads files and shares your library on the device. Use the browser on that device or another one on your network to manage it.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
 </section>
 <section class="section platform-content">
 <h2>Choose the package</h2>
-<p>Look for <strong>-android-universal.apk</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
-<h2>Get started</h2>
+<p>Look for <strong>-android-universal.apk</strong> in the release assets.</p>
+<p>The universal APK targets Android 9 or later. It includes ARM64, 32-bit ARM and x86_64, and Android selects the correct build when you install it. Verify the SHA-256 checksum from the same release.</p>
+<h2>Storage for downloads and shared files</h2>
+<p>App storage keeps downloads and shared files inside eMuleBB. On Android 11 and later, the shared-storage option uses dedicated folders under Downloads if the device grants all-files access. Choose the mode before the first start. Save any files you want to keep before uninstalling in app-storage mode.</p>
+<h2>First launch</h2>
 <ol>
 <li>Open the APK and allow your chosen installer to install it if Android asks.</li>
 <li>Launch eMuleBB, tap Start, then open the WebUI and enter the API key shown by the app.</li>
 </ol>
-<p>Use app storage if you want the simplest setup. Review the storage guide before sharing existing folders. Start eMuleBB again after reboot.</p>
-<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#android-application">Read the full platform setup guide</a></p>
+<h2>Keep eMuleBB running</h2>
+<p>Allow continuous background operation if the device offers it. Keep the phone or tablet on power, lock the screen and check from a second device after the normal idle period. The daemon can keep working after you close the browser. Start eMuleBB again after reboot.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#android-application">Full setup guide</a></p>
 
 <p><a href="https://emule-today.pages.dev/emule-on-android/">Device setup walkthrough on eMule Today</a></p>
 

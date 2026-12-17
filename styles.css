@@ -690,22 +690,78 @@ h3 {
   font-size: 1.05rem;
 }
 
+.platform-download-table {
+  width: min(100%, 54rem);
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
 .platform-downloads {
   width: 100%;
-  margin-bottom: 24px;
+  margin: 0;
   border-collapse: collapse;
+  table-layout: fixed;
 }
 
 .platform-downloads th,
 .platform-downloads td {
-  padding: 0.65rem 0.5rem;
+  padding: 0.65rem clamp(0.65rem, 2vw, 1rem);
   border-bottom: 1px solid var(--line);
+  background-color: var(--panel);
+  color: var(--ink);
   text-align: start;
   vertical-align: top;
+  overflow-wrap: anywhere;
 }
 
-.platform-downloads th:first-child {
-  width: 31%;
+.platform-downloads thead th {
+  background-color: var(--panel-high);
+  font-weight: 750;
+}
+
+.platform-downloads thead th:first-child {
+  width: 46%;
+}
+
+.platform-downloads .platform-download-group th {
+  background-color: var(--panel-soft);
+  font-weight: 750;
+}
+
+.platform-downloads td {
+  color: var(--muted);
+}
+
+.platform-downloads tbody:last-child tr:last-child > * {
+  border-bottom: 0;
+}
+
+.platform-downloads th[scope="row"] a,
+.platform-content a {
+  color: var(--blue);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.platform-downloads th[scope="row"] a:focus-visible,
+.platform-content a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.platform-content {
+  max-width: 72ch;
+  overflow-wrap: anywhere;
+}
+
+.platform-content h2 {
+  margin-top: 1.5em;
+}
+
+.platform-content h2:first-child {
+  margin-top: 0;
 }
 
 .automation {
