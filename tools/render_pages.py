@@ -274,7 +274,7 @@ def faq_item(question: str, answer: str, doc_title: str, doc_href: str) -> dict[
 
 FAQ_CONTENT: dict[str, dict[str, Any]] = {
     "en": {
-        "title": "FAQ | eMule broadband edition",
+        "title": "FAQ | eMuleBB Rust",
         "meta_description": "Short answers for eMule users who want to try eMuleBB for binding, sharing, upload slots, Kad, REST, and stable 0.7.3.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Quick eMuleBB answers for eMule users moving to the broadband edition.",
@@ -293,7 +293,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("How do I share my library in eMule?", "eMuleBB keeps the familiar Shared Files model: add curated roots, keep Temp out of shares, use stable paths, and let hashing finish before scaling up.", "Sharing guide", FAQ_LINKS["sharing"]),
             faq_item("How do I limit upload slots in eMule?", "eMuleBB adds a finite broadband upload-slot target, weak-slot recycling, and practical diagnostics so fast lines stay useful without flooding the queue.", "Downloads and search guide", FAQ_LINKS["downloads"]),
             faq_item("Is eMuleBB a protocol fork of eMule?", "No. eMuleBB keeps stock-compatible eD2K and Kad behavior as the default, then improves local limits, automation, diagnostics, and release discipline around it.", "Product guide", FAQ_LINKS["product"]),
-            faq_item("Which eMule release should I use for testing?", FAQ_TESTING_ANSWERS["en"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Where can I download eMuleBB Rust?", FAQ_TESTING_ANSWERS["en"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("How do I keep eMule WebServer or REST safe?", "eMuleBB treats WebServer and REST as trusted-controller surfaces. Enable them only when needed, bind deliberately, use an API key, and avoid broad exposure.", "Controllers and REST guide", FAQ_LINKS["controllers"]),
             faq_item("How do I use eMule with Kad and servers?", "eMuleBB keeps classic server, global, and Kad search workflows. Start with trusted server lists, bootstrap Kad deliberately, and diagnose Low ID or firewalled Kad before changing many settings.", "Network guide", FAQ_LINKS["network"]),
             faq_item("How do I handle large shared libraries in eMule?", "eMuleBB is built for large libraries: add roots gradually, use long-path capable Windows setups, review share-ignore rules, and let startup cache work settle.", "Sharing guide", FAQ_LINKS["sharing"]),
@@ -301,8 +301,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "it": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Risposte brevi per utenti eMule che vogliono provare eMuleBB per binding, condivisione, slot di upload, Kad, REST e test 0.7.3.",
+        "title": "Domande frequenti | eMuleBB Rust",
+        "meta_description": "Trova i download di eMuleBB Rust e scopri come condividere grandi raccolte, usare Kad e configurare la connessione e l’API REST.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Risposte rapide eMuleBB per utenti eMule.",
         "nav_label": "Navigazione FAQ",
@@ -320,7 +320,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Come condivido la mia libreria in eMule?", "eMuleBB conserva il modello Shared Files: aggiungi radici curate, tieni Temp fuori dalle condivisioni, usa percorsi stabili e lascia finire l'hashing.", "Guida condivisione", FAQ_LINKS["sharing"]),
             faq_item("Come limito gli slot di upload in eMule?", "eMuleBB aggiunge un target finito di slot upload, riciclo degli slot deboli e diagnostica utile per sfruttare linee veloci senza saturare la coda.", "Guida download e ricerca", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB e un fork di protocollo di eMule?", "No. eMuleBB mantiene compatibili eD2K e Kad stock, migliorando limiti locali, automazione, diagnostica e disciplina di rilascio.", "Guida prodotto", FAQ_LINKS["product"]),
-            faq_item("Quale release di eMule dovrei usare per i test?", FAQ_TESTING_ANSWERS["it"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Dove posso scaricare eMuleBB Rust?", FAQ_TESTING_ANSWERS["it"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Come tengo sicuri WebServer o REST di eMule?", "eMuleBB tratta WebServer e REST come superfici per controller fidati. Abilitali solo quando servono, configura il bind, usa una API key ed evita esposizione ampia.", "Guida controller e REST", FAQ_LINKS["controllers"]),
             faq_item("Come uso eMule con Kad e server?", "eMuleBB conserva server, ricerca globale e Kad. Parti da liste server fidate, avvia Kad con cura e diagnostica Low ID o Kad firewalled prima di cambiare troppe opzioni.", "Guida rete", FAQ_LINKS["network"]),
             faq_item("Come gestisco grandi librerie condivise in eMule?", "eMuleBB e pensato per grandi librerie: aggiungi radici gradualmente, usa Windows con long paths, rivedi share-ignore e lascia stabilizzare la cache di avvio.", "Guida condivisione", FAQ_LINKS["sharing"]),
@@ -328,8 +328,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "es": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Respuestas breves para usuarios de eMule que quieren probar eMuleBB con binding, biblioteca compartida, slots de subida, Kad, REST y 0.7.3.",
+        "title": "Preguntas frecuentes | eMuleBB Rust",
+        "meta_description": "Resuelve dudas sobre eMuleBB Rust: descarga el programa, comparte colecciones grandes y configura la red, Kad y el acceso mediante REST.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Respuestas rapidas de eMuleBB para usuarios de eMule.",
         "nav_label": "Navegacion FAQ",
@@ -347,7 +347,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Como comparto mi biblioteca en eMule?", "eMuleBB conserva el modelo Shared Files: agrega raices cuidadas, deja Temp fuera de las compartidas, usa rutas estables y espera a que termine el hashing.", "Guia de comparticion", FAQ_LINKS["sharing"]),
             faq_item("Como limito los slots de subida en eMule?", "eMuleBB agrega un objetivo finito de slots de subida, reciclaje de slots debiles y diagnostico practico para aprovechar lineas rapidas sin inundar la cola.", "Guia de descargas y busqueda", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB es un fork de protocolo de eMule?", "No. eMuleBB mantiene eD2K y Kad compatibles con el comportamiento stock, y mejora limites locales, automatizacion, diagnostico y disciplina de release.", "Guia del producto", FAQ_LINKS["product"]),
-            faq_item("Que release de eMule debo usar para pruebas?", FAQ_TESTING_ANSWERS["es"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("¿Dónde puedo descargar eMuleBB Rust?", FAQ_TESTING_ANSWERS["es"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Como mantengo seguro WebServer o REST de eMule?", "eMuleBB trata WebServer y REST como superficies para controladores confiables. Activalos solo cuando haga falta, configura el bind, usa API key y evita exponerlos ampliamente.", "Guia de controladores y REST", FAQ_LINKS["controllers"]),
             faq_item("Como uso eMule con Kad y servidores?", "eMuleBB conserva servidores, busqueda global y Kad. Empieza con listas confiables, arranca Kad con cuidado y diagnostica Low ID o Kad firewalled antes de tocar muchas opciones.", "Guia de red", FAQ_LINKS["network"]),
             faq_item("Como manejo bibliotecas compartidas grandes en eMule?", "eMuleBB esta preparado para bibliotecas grandes: agrega raices gradualmente, usa Windows con long paths, revisa share-ignore y deja asentarse la cache de inicio.", "Guia de comparticion", FAQ_LINKS["sharing"]),
@@ -355,8 +355,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "pt_br": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Respostas curtas para usuarios do eMule que querem testar o eMuleBB com binding, compartilhamento, slots de upload, Kad, REST e 0.7.3.",
+        "title": "Perguntas frequentes | eMuleBB Rust",
+        "meta_description": "Encontre os downloads do eMuleBB Rust e tire dúvidas sobre o compartilhamento de grandes coleções, o uso do Kad e a configuração da rede.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Respostas rapidas do eMuleBB para usuarios do eMule.",
         "nav_label": "Navegacao FAQ",
@@ -374,7 +374,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Como compartilho minha biblioteca no eMule?", "O eMuleBB mantem o modelo Shared Files: adicione raizes selecionadas, deixe Temp fora do compartilhamento, use caminhos estaveis e espere o hashing terminar.", "Guia de compartilhamento", FAQ_LINKS["sharing"]),
             faq_item("Como limito os slots de upload no eMule?", "O eMuleBB adiciona alvo finito de slots de upload, reciclagem de slots fracos e diagnosticos praticos para aproveitar links rapidos sem lotar a fila.", "Guia de downloads e busca", FAQ_LINKS["downloads"]),
             faq_item("O eMuleBB e um fork de protocolo do eMule?", "Nao. O eMuleBB mantem eD2K e Kad compativeis com o comportamento stock e melhora limites locais, automacao, diagnosticos e disciplina de release.", "Guia do produto", FAQ_LINKS["product"]),
-            faq_item("Qual release do eMule devo usar para testes?", FAQ_TESTING_ANSWERS["pt_br"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Onde posso baixar o eMuleBB Rust?", FAQ_TESTING_ANSWERS["pt_br"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Como mantenho seguros WebServer ou REST do eMule?", "O eMuleBB trata WebServer e REST como superficies para controladores confiaveis. Ative apenas quando precisar, configure bind, use API key e evite exposicao ampla.", "Guia de controladores e REST", FAQ_LINKS["controllers"]),
             faq_item("Como uso eMule com Kad e servidores?", "O eMuleBB mantem servidores, busca global e Kad. Comece com listas confiaveis, inicialize Kad com cuidado e diagnostique Low ID ou Kad firewalled antes de mudar muita coisa.", "Guia de rede", FAQ_LINKS["network"]),
             faq_item("Como lidar com grandes bibliotecas compartilhadas no eMule?", "O eMuleBB foi feito para bibliotecas grandes: adicione raizes aos poucos, use Windows com long paths, revise share-ignore e deixe a cache de inicio estabilizar.", "Guia de compartilhamento", FAQ_LINKS["sharing"]),
@@ -382,8 +382,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "fr": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Reponses courtes pour les utilisateurs eMule qui veulent essayer eMuleBB: binding, partage, slots d'upload, Kad, REST et 0.7.3.",
+        "title": "Questions fréquentes | eMuleBB Rust",
+        "meta_description": "Trouvez les téléchargements d’eMuleBB Rust et apprenez à partager de grandes collections, à utiliser Kad et à configurer le réseau.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Reponses rapides eMuleBB pour utilisateurs eMule.",
         "nav_label": "Navigation FAQ",
@@ -401,7 +401,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Comment partager ma bibliotheque dans eMule?", "eMuleBB garde le modele Shared Files: ajoutez des racines choisies, gardez Temp hors des partages, utilisez des chemins stables et laissez le hachage finir.", "Guide partage", FAQ_LINKS["sharing"]),
             faq_item("Comment limiter les slots d'upload dans eMule?", "eMuleBB ajoute une cible finie de slots d'upload, le recyclage des slots faibles et des diagnostics utiles pour exploiter les lignes rapides sans noyer la file.", "Guide telechargements et recherche", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB est-il un fork de protocole d'eMule?", "Non. eMuleBB garde eD2K et Kad compatibles avec le comportement stock, puis ameliore limites locales, automatisation, diagnostics et discipline de release.", "Guide produit", FAQ_LINKS["product"]),
-            faq_item("Quelle release eMule utiliser pour tester?", FAQ_TESTING_ANSWERS["fr"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Où télécharger eMuleBB Rust ?", FAQ_TESTING_ANSWERS["fr"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Comment securiser WebServer ou REST d'eMule?", "eMuleBB traite WebServer et REST comme des surfaces pour controleurs de confiance. Activez-les seulement si besoin, liez-les explicitement, utilisez une API key et evitez l'exposition large.", "Guide controleurs et REST", FAQ_LINKS["controllers"]),
             faq_item("Comment utiliser eMule avec Kad et les serveurs?", "eMuleBB conserve serveurs, recherche globale et Kad. Commencez avec des listes fiables, amorcez Kad proprement et diagnostiquez Low ID ou Kad firewalled avant de trop changer.", "Guide reseau", FAQ_LINKS["network"]),
             faq_item("Comment gerer de grandes bibliotheques partagees dans eMule?", "eMuleBB vise les grandes bibliotheques: ajoutez les racines graduellement, utilisez Windows avec long paths, revoyez share-ignore et laissez la cache de demarrage se stabiliser.", "Guide partage", FAQ_LINKS["sharing"]),
@@ -409,8 +409,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "de": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Kurze Antworten fuer eMule-Nutzer, die eMuleBB fuer Binding, Shares, Upload-Slots, Kad, REST und 0.7.3 testen wollen.",
+        "title": "Häufige Fragen | eMuleBB Rust",
+        "meta_description": "Finde eMuleBB Rust zum Download und erfahre, wie du große Dateisammlungen freigibst, Kad einrichtest und den Netzwerkzugriff steuerst.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Schnelle eMuleBB-Antworten fuer eMule-Nutzer.",
         "nav_label": "FAQ-Navigation",
@@ -428,7 +428,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Wie teile ich meine Bibliothek in eMule?", "eMuleBB behaelt das bekannte Shared-Files-Modell: kuratierte Wurzeln hinzufuegen, Temp nicht teilen, stabile Pfade nutzen und Hashing auslaufen lassen.", "Sharing Guide", FAQ_LINKS["sharing"]),
             faq_item("Wie begrenze ich Upload-Slots in eMule?", "eMuleBB fuegt ein endliches Upload-Slot-Ziel, Recycling schwacher Slots und praktische Diagnose hinzu, damit schnelle Leitungen nutzbar bleiben ohne die Queue zu fluten.", "Downloads and Search Guide", FAQ_LINKS["downloads"]),
             faq_item("Ist eMuleBB ein Protokoll-Fork von eMule?", "Nein. eMuleBB haelt eD2K und Kad stock-kompatibel und verbessert darum herum lokale Limits, Automatisierung, Diagnose und Release-Disziplin.", "Product Guide", FAQ_LINKS["product"]),
-            faq_item("Welche eMule-Release soll ich testen?", FAQ_TESTING_ANSWERS["de"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Wo kann ich eMuleBB Rust herunterladen?", FAQ_TESTING_ANSWERS["de"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Wie halte ich eMule WebServer oder REST sicher?", "eMuleBB behandelt WebServer und REST als Oberflaechen fuer vertrauenswuerdige Controller. Nur bei Bedarf aktivieren, bewusst binden, API key nutzen und breite Exposition vermeiden.", "Controllers and REST Guide", FAQ_LINKS["controllers"]),
             faq_item("Wie nutze ich eMule mit Kad und Servern?", "eMuleBB behaelt Server, globale Suche und Kad. Starte mit vertrauenswuerdigen Serverlisten, bootstrappe Kad bewusst und diagnostiziere Low ID oder Kad firewalled vor grossen Aenderungen.", "Network Guide", FAQ_LINKS["network"]),
             faq_item("Wie betreibe ich grosse Freigabe-Bibliotheken in eMule?", "eMuleBB ist fuer grosse Bibliotheken gedacht: Wurzeln schrittweise hinzufuegen, Windows mit long paths nutzen, share-ignore pruefen und Startup-Cache stabilisieren lassen.", "Sharing Guide", FAQ_LINKS["sharing"]),
@@ -436,8 +436,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "pl": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Krotkie odpowiedzi dla uzytkownikow eMule, ktorzy chca wyprobowac eMuleBB: binding, udostepnianie, sloty uploadu, Kad, REST i 0.7.3.",
+        "title": "Najczęstsze pytania | eMuleBB Rust",
+        "meta_description": "Dowiedz się, skąd pobrać eMuleBB Rust, jak udostępniać duże zbiory plików, korzystać z Kad i konfigurować połączenie sieciowe.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Szybkie odpowiedzi eMuleBB dla uzytkownikow eMule.",
         "nav_label": "Nawigacja FAQ",
@@ -455,7 +455,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Jak udostepnic biblioteke w eMule?", "eMuleBB zachowuje model Shared Files: dodawaj wybrane katalogi, trzymaj Temp poza udostepnianiem, uzywaj stalych sciezek i poczekaj na zakonczenie hashowania.", "Przewodnik udostepniania", FAQ_LINKS["sharing"]),
             faq_item("Jak ograniczyc sloty uploadu w eMule?", "eMuleBB dodaje skonczony cel slotow uploadu, odzyskiwanie slabych slotow i praktyczna diagnostyke, aby szybkie lacza pomagaly bez zalewania kolejki.", "Przewodnik pobierania i wyszukiwania", FAQ_LINKS["downloads"]),
             faq_item("Czy eMuleBB jest forkiem protokolu eMule?", "Nie. eMuleBB zachowuje zgodne eD2K i Kad, a dookola nich poprawia lokalne limity, automatyzacje, diagnostyke i dyscypline wydan.", "Przewodnik produktu", FAQ_LINKS["product"]),
-            faq_item("Ktore wydanie eMule wybrac do testow?", FAQ_TESTING_ANSWERS["pl"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Skąd pobrać eMuleBB Rust?", FAQ_TESTING_ANSWERS["pl"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Jak zabezpieczyc WebServer albo REST w eMule?", "eMuleBB traktuje WebServer i REST jako powierzchnie dla zaufanych kontrolerow. Wlaczaj je tylko w razie potrzeby, ustaw bind, uzyj API key i unikaj szerokiej ekspozycji.", "Przewodnik kontrolerow i REST", FAQ_LINKS["controllers"]),
             faq_item("Jak uzywac eMule z Kad i serwerami?", "eMuleBB zachowuje serwery, wyszukiwanie globalne i Kad. Zacznij od zaufanych list, ostroznie bootstrapuj Kad i diagnozuj Low ID lub Kad firewalled przed duzymi zmianami.", "Przewodnik sieciowy", FAQ_LINKS["network"]),
             faq_item("Jak obslugiwac duze biblioteki udostepniane w eMule?", "eMuleBB jest przygotowany na duze biblioteki: dodawaj katalogi stopniowo, uzywaj Windows z long paths, sprawdz share-ignore i pozwol ustabilizowac cache startowy.", "Przewodnik udostepniania", FAQ_LINKS["sharing"]),
@@ -463,8 +463,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "nl": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Korte antwoorden voor eMule-gebruikers die eMuleBB willen proberen voor binding, delen, uploadslots, Kad, REST en 0.7.3.",
+        "title": "Veelgestelde vragen | eMuleBB Rust",
+        "meta_description": "Vind downloads voor eMuleBB Rust en lees hoe je grote bestandscollecties deelt, Kad gebruikt en de netwerktoegang instelt.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Snelle eMuleBB-antwoorden voor eMule-gebruikers.",
         "nav_label": "FAQ-navigatie",
@@ -482,7 +482,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Hoe deel ik mijn bibliotheek in eMule?", "eMuleBB houdt het bekende Shared Files-model: voeg gekozen roots toe, houd Temp buiten shares, gebruik stabiele paden en laat hashing afronden.", "Deelgids", FAQ_LINKS["sharing"]),
             faq_item("Hoe beperk ik uploadslots in eMule?", "eMuleBB voegt een eindig uploadslotdoel, recycling van zwakke slots en praktische diagnostiek toe zodat snelle lijnen nuttig blijven zonder de wachtrij te overspoelen.", "Downloads en zoekgids", FAQ_LINKS["downloads"]),
             faq_item("Is eMuleBB een protocolfork van eMule?", "Nee. eMuleBB houdt eD2K en Kad stock-compatibel en verbetert daaromheen lokale limieten, automatisering, diagnostiek en release-discipline.", "Productgids", FAQ_LINKS["product"]),
-            faq_item("Welke eMule-release moet ik testen?", FAQ_TESTING_ANSWERS["nl"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Waar kan ik eMuleBB Rust downloaden?", FAQ_TESTING_ANSWERS["nl"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Hoe houd ik eMule WebServer of REST veilig?", "eMuleBB behandelt WebServer en REST als oppervlakken voor vertrouwde controllers. Zet ze alleen aan wanneer nodig, bind bewust, gebruik een API key en voorkom brede blootstelling.", "Controllers en REST-gids", FAQ_LINKS["controllers"]),
             faq_item("Hoe gebruik ik eMule met Kad en servers?", "eMuleBB houdt servers, globale zoekactie en Kad. Begin met vertrouwde serverlijsten, bootstrap Kad bewust en diagnoseer Low ID of Kad firewalled voordat je veel wijzigt.", "Netwerkgids", FAQ_LINKS["network"]),
             faq_item("Hoe beheer ik grote gedeelde bibliotheken in eMule?", "eMuleBB is gemaakt voor grote bibliotheken: voeg roots geleidelijk toe, gebruik Windows met long paths, controleer share-ignore en laat de startcache stabiliseren.", "Deelgids", FAQ_LINKS["sharing"]),
@@ -490,8 +490,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "ru": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Короткие ответы для пользователей eMule, которые хотят попробовать eMuleBB: binding, общие папки, upload slots, Kad, REST и 0.7.3.",
+        "title": "Часто задаваемые вопросы | eMuleBB Rust",
+        "meta_description": "Узнайте, где скачать eMuleBB Rust, как делиться большими коллекциями файлов, настраивать сеть и пользоваться Kad.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Быстрые ответы eMuleBB для пользователей eMule.",
         "nav_label": "Навигация FAQ",
@@ -509,7 +509,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Как расшарить библиотеку в eMule?", "eMuleBB сохраняет модель Shared Files: добавляйте выбранные корни, не шарьте Temp, используйте стабильные пути и дождитесь окончания hashing.", "Sharing guide", FAQ_LINKS["sharing"]),
             faq_item("Как ограничить upload slots в eMule?", "eMuleBB добавляет конечную цель upload slots, переработку слабых слотов и полезную диагностику, чтобы быстрый канал не превращался в хаос очереди.", "Downloads and search guide", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB является protocol fork eMule?", "Нет. eMuleBB сохраняет совместимое поведение eD2K и Kad, а вокруг него улучшает локальные лимиты, automation, диагностику и дисциплину релизов.", "Product guide", FAQ_LINKS["product"]),
-            faq_item("Какой релиз eMule использовать для тестов?", FAQ_TESTING_ANSWERS["ru"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Где скачать eMuleBB Rust?", FAQ_TESTING_ANSWERS["ru"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Как безопасно включить eMule WebServer или REST?", "eMuleBB считает WebServer и REST поверхностями для доверенных контроллеров. Включайте их только при необходимости, задавайте bind, используйте API key и не открывайте широко.", "Controllers and REST guide", FAQ_LINKS["controllers"]),
             faq_item("Как использовать eMule с Kad и серверами?", "eMuleBB сохраняет серверы, global search и Kad. Начните с доверенных списков серверов, аккуратно bootstrap Kad и диагностируйте Low ID или Kad firewalled до массовых изменений.", "Network guide", FAQ_LINKS["network"]),
             faq_item("Как работать с большой общей библиотекой в eMule?", "eMuleBB рассчитан на большие библиотеки: добавляйте корни постепенно, используйте Windows с long paths, проверяйте share-ignore и дайте startup cache стабилизироваться.", "Sharing guide", FAQ_LINKS["sharing"]),
@@ -517,8 +517,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "uk": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Короткі відповіді для користувачів eMule, які хочуть спробувати eMuleBB: binding, спільні бібліотеки, upload slots, Kad, REST і 0.7.3.",
+        "title": "Поширені запитання | eMuleBB Rust",
+        "meta_description": "Дізнайтеся, де завантажити eMuleBB Rust, як ділитися великими колекціями файлів, користуватися Kad і налаштовувати мережу.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Швидкі відповіді eMuleBB для користувачів eMule.",
         "nav_label": "Навігація FAQ",
@@ -536,7 +536,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Як поділитися бібліотекою в eMule?", "eMuleBB зберігає модель Shared Files: додавайте вибрані корені, не діліться Temp, використовуйте стабільні шляхи й дочекайтеся завершення hashing.", "Sharing guide", FAQ_LINKS["sharing"]),
             faq_item("Як обмежити upload slots в eMule?", "eMuleBB додає скінченну ціль upload slots, переробку слабких слотів і корисну діагностику, щоб швидкий канал не перевантажував чергу.", "Downloads and search guide", FAQ_LINKS["downloads"]),
             faq_item("Чи є eMuleBB protocol fork від eMule?", "Ні. eMuleBB зберігає сумісну поведінку eD2K і Kad, а навколо неї покращує локальні ліміти, automation, діагностику та дисципліну релізів.", "Product guide", FAQ_LINKS["product"]),
-            faq_item("Який реліз eMule використовувати для тестів?", FAQ_TESTING_ANSWERS["uk"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Де завантажити eMuleBB Rust?", FAQ_TESTING_ANSWERS["uk"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Як безпечно використовувати eMule WebServer або REST?", "eMuleBB розглядає WebServer і REST як поверхні для довірених контролерів. Увімкніть лише за потреби, задайте bind, використовуйте API key і не відкривайте широко.", "Controllers and REST guide", FAQ_LINKS["controllers"]),
             faq_item("Як використовувати eMule з Kad і серверами?", "eMuleBB зберігає сервери, global search і Kad. Почніть із довірених списків серверів, обережно bootstrap Kad і діагностуйте Low ID або Kad firewalled перед масовими змінами.", "Network guide", FAQ_LINKS["network"]),
             faq_item("Як працювати з великою спільною бібліотекою в eMule?", "eMuleBB розрахований на великі бібліотеки: додавайте корені поступово, використовуйте Windows з long paths, перевіряйте share-ignore і дайте startup cache стабілізуватися.", "Sharing guide", FAQ_LINKS["sharing"]),
@@ -544,8 +544,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "zh_cn": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "面向 eMule 用户的简短问答：用 eMuleBB 处理绑定、共享库、上传槽、Kad、REST 和 0.7.3 测试。",
+        "title": "常见问题 | eMuleBB Rust",
+        "meta_description": "查找 eMuleBB Rust 的下载入口，了解如何共享大量文件、使用 Kad，以及配置网络连接和 REST API。",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "面向 eMule 用户的 eMuleBB 快速问答。",
         "nav_label": "FAQ 导航",
@@ -563,7 +563,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("如何在 eMule 中共享我的资料库?", "eMuleBB 保留 Shared Files 模型：添加经过整理的根目录，不共享 Temp，使用稳定路径，并等待 hashing 完成。", "共享指南", FAQ_LINKS["sharing"]),
             faq_item("如何限制 eMule 的上传槽?", "eMuleBB 增加有限的上传槽目标、弱槽回收和实用诊断，让高速线路更有用，同时避免队列失控。", "下载和搜索指南", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB 是 eMule 的协议分叉吗?", "不是。eMuleBB 默认保持 eD2K 和 Kad 的 stock 兼容行为，只在本地限制、自动化、诊断和发布纪律上改进。", "产品指南", FAQ_LINKS["product"]),
-            faq_item("测试时应该使用哪个 eMule 版本?", FAQ_TESTING_ANSWERS["zh_cn"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("在哪里下载 eMuleBB Rust？", FAQ_TESTING_ANSWERS["zh_cn"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("如何保证 eMule WebServer 或 REST 安全?", "eMuleBB 把 WebServer 和 REST 视为可信控制器接口。只在需要时启用，明确 bind，使用 API key，并避免大范围暴露。", "控制器和 REST 指南", FAQ_LINKS["controllers"]),
             faq_item("如何在 eMule 中使用 Kad 和服务器?", "eMuleBB 保留服务器、global search 和 Kad 工作流。先使用可信服务器列表，谨慎 bootstrap Kad，并在大量改设置前诊断 Low ID 或 Kad firewalled。", "网络指南", FAQ_LINKS["network"]),
             faq_item("如何处理 eMule 的大型共享库?", "eMuleBB 面向大型资料库：逐步添加根目录，使用支持 long paths 的 Windows，检查 share-ignore，并让 startup cache 稳定下来。", "共享指南", FAQ_LINKS["sharing"]),
@@ -571,8 +571,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "ja": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "eMule ユーザー向けの短いFAQ。eMuleBB の binding、共有ライブラリ、upload slots、Kad、REST、0.7.3 テストを扱います。",
+        "title": "よくある質問 | eMuleBB Rust",
+        "meta_description": "eMuleBB Rust のダウンロード先や、大量のファイルの共有、Kad の使い方、ネットワークと REST API の設定を解説します。",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "eMule ユーザー向け eMuleBB クイックFAQ。",
         "nav_label": "FAQ ナビゲーション",
@@ -590,7 +590,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("eMule でライブラリを共有するには?", "eMuleBB は Shared Files モデルを保ちます。整理した root を追加し、Temp は共有せず、安定したパスを使い、hashing 完了を待ちます。", "共有ガイド", FAQ_LINKS["sharing"]),
             faq_item("eMule の upload slots を制限するには?", "eMuleBB は有限の upload slot 目標、弱い slot の再利用、実用的な診断を追加し、高速回線をキュー崩壊なしに活かします。", "ダウンロードと検索ガイド", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB は eMule のプロトコル fork ですか?", "いいえ。eMuleBB は eD2K と Kad の stock 互換動作を保ち、その周囲でローカル制限、自動化、診断、リリース規律を改善します。", "製品ガイド", FAQ_LINKS["product"]),
-            faq_item("テストにはどの eMule release を使えばよいですか?", FAQ_TESTING_ANSWERS["ja"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("eMuleBB Rust はどこでダウンロードできますか？", FAQ_TESTING_ANSWERS["ja"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("eMule WebServer や REST を安全に保つには?", "eMuleBB は WebServer と REST を信頼済み controller 向けの surface として扱います。必要な時だけ有効化し、明示的に bind し、API key を使い、広い公開は避けます。", "Controllers and REST guide", FAQ_LINKS["controllers"]),
             faq_item("eMule で Kad とサーバーを使うには?", "eMuleBB は server、global search、Kad の流れを保ちます。信頼できる server list から始め、Kad を慎重に bootstrap し、Low ID や Kad firewalled を先に診断します。", "ネットワークガイド", FAQ_LINKS["network"]),
             faq_item("eMule の大きな共有ライブラリを扱うには?", "eMuleBB は大きなライブラリ向けです。root を段階的に追加し、long paths 対応 Windows を使い、share-ignore を確認し、startup cache が落ち着くのを待ちます。", "共有ガイド", FAQ_LINKS["sharing"]),
@@ -598,8 +598,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "pt_pt": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "Respostas curtas para utilizadores eMule que querem experimentar o eMuleBB para binding, partilha, slots de upload, Kad, REST e testes de 0.7.3.",
+        "title": "Perguntas frequentes | eMuleBB Rust",
+        "meta_description": "Saiba onde descarregar o eMuleBB Rust, como partilhar grandes coleções de ficheiros, usar o Kad e configurar a ligação à rede.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "Respostas rápidas do eMuleBB para utilizadores eMule.",
         "nav_label": "Navegação das FAQ",
@@ -617,7 +617,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("Como partilho a minha biblioteca no eMule?", "O eMuleBB mantém o modelo Shared Files: adicione raízes selecionadas, mantenha a Temp fora das partilhas, use caminhos estáveis e deixe o hashing terminar antes de crescer.", "Guia de partilha", FAQ_LINKS["sharing"]),
             faq_item("Como limito os slots de upload no eMule?", "O eMuleBB acrescenta um alvo finito de slots de upload em banda larga, reciclagem de slots fracos e diagnósticos práticos para que ligações rápidas continuem úteis sem inundar a fila.", "Guia de transferências e pesquisa", FAQ_LINKS["downloads"]),
             faq_item("O eMuleBB é um fork de protocolo do eMule?", "Não. O eMuleBB mantém o comportamento eD2K e Kad compatível com o stock por omissão e melhora os limites locais, a automação, os diagnósticos e a disciplina de release à sua volta.", "Guia do produto", FAQ_LINKS["product"]),
-            faq_item("Que release do eMule devo usar para testar?", FAQ_TESTING_ANSWERS["pt_pt"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("Onde posso transferir o eMuleBB Rust?", FAQ_TESTING_ANSWERS["pt_pt"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("Como mantenho o WebServer ou o REST do eMule seguros?", "O eMuleBB trata o WebServer e o REST como superfícies para controladores de confiança. Ative-os apenas quando necessário, faça bind deliberadamente, use uma API key e evite exposição ampla.", "Guia de controladores e REST", FAQ_LINKS["controllers"]),
             faq_item("Como uso o eMule com Kad e servidores?", "O eMuleBB mantém os fluxos clássicos de servidor, pesquisa global e Kad. Comece com listas de servidores de confiança, faça bootstrap do Kad deliberadamente e diagnostique Low ID ou Kad com firewall antes de mudar muitas opções.", "Guia de rede", FAQ_LINKS["network"]),
             faq_item("Como lido com grandes bibliotecas partilhadas no eMule?", "O eMuleBB foi feito para grandes bibliotecas: adicione raízes gradualmente, use Windows com long paths, reveja as regras de share-ignore e deixe a cache de arranque assentar.", "Guia de partilha", FAQ_LINKS["sharing"]),
@@ -625,8 +625,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "tr": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "binding, paylaşım, yükleme yuvaları, Kad, REST ve 0.7.3 testleri için eMuleBB'yi denemek isteyen eMule kullanıcılarına kısa yanıtlar.",
+        "title": "Sık sorulan sorular | eMuleBB Rust",
+        "meta_description": "eMuleBB Rust’ı nereden indireceğinizi, büyük dosya koleksiyonlarını nasıl paylaşacağınızı ve Kad ile ağ ayarlarını nasıl yapacağınızı öğrenin.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "eMule kullanıcıları için hızlı eMuleBB yanıtları.",
         "nav_label": "SSS gezinmesi",
@@ -644,7 +644,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("eMule'de kütüphanemi nasıl paylaşırım?", "eMuleBB tanıdık Shared Files modelini korur: özenle seçilmiş kökler ekleyin, Temp'i paylaşımların dışında tutun, kararlı yollar kullanın ve büyütmeden önce hashing'in bitmesini bekleyin.", "Paylaşım kılavuzu", FAQ_LINKS["sharing"]),
             faq_item("eMule'de yükleme yuvalarını nasıl sınırlandırırım?", "eMuleBB, sınırlı bir geniş bant yükleme yuvası hedefi, zayıf yuva geri dönüşümü ve pratik tanılama ekler; böylece hızlı hatlar kuyruğu boğmadan yararlı kalır.", "İndirme ve arama kılavuzu", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB, eMule'nin bir protokol fork'u mu?", "Hayır. eMuleBB stok uyumlu eD2K ve Kad davranışını varsayılan olarak korur, ardından çevresindeki yerel sınırları, otomasyonu, tanılamayı ve sürüm disiplinini geliştirir.", "Ürün kılavuzu", FAQ_LINKS["product"]),
-            faq_item("Test için hangi eMule sürümünü kullanmalıyım?", FAQ_TESTING_ANSWERS["tr"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("eMuleBB Rust’ı nereden indirebilirim?", FAQ_TESTING_ANSWERS["tr"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("eMule WebServer veya REST'i nasıl güvende tutarım?", "eMuleBB, WebServer ve REST'i güvenilir denetleyici yüzeyleri olarak ele alır. Yalnızca gerektiğinde etkinleştirin, bilinçli bind yapın, bir API key kullanın ve geniş erişimden kaçının.", "Denetleyiciler ve REST kılavuzu", FAQ_LINKS["controllers"]),
             faq_item("eMule'yi Kad ve sunucularla nasıl kullanırım?", "eMuleBB klasik sunucu, küresel ve Kad arama iş akışlarını korur. Güvenilir sunucu listeleriyle başlayın, Kad'ı bilinçli olarak bootstrap edin ve çok ayar değiştirmeden önce Low ID veya güvenlik duvarı arkasındaki Kad'ı teşhis edin.", "Ağ kılavuzu", FAQ_LINKS["network"]),
             faq_item("eMule'de büyük paylaşılan kütüphaneleri nasıl yönetirim?", "eMuleBB büyük kütüphaneler için yapılmıştır: kökleri kademeli ekleyin, uzun yol destekli Windows kurulumları kullanın, share-ignore kurallarını gözden geçirin ve başlangıç önbelleğinin yerleşmesini bekleyin.", "Paylaşım kılavuzu", FAQ_LINKS["sharing"]),
@@ -652,8 +652,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "ko": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "binding, 공유, 업로드 슬롯, Kad, REST, 0.7.3 테스트를 위해 eMuleBB를 사용해 보려는 eMule 사용자를 위한 짧은 답변.",
+        "title": "자주 묻는 질문 | eMuleBB Rust",
+        "meta_description": "eMuleBB Rust 다운로드부터 대규모 파일 공유, Kad 사용법, 네트워크와 REST API 설정까지 자주 묻는 질문을 확인하세요.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "eMule 사용자를 위한 빠른 eMuleBB 답변.",
         "nav_label": "FAQ 내비게이션",
@@ -671,7 +671,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("eMule에서 라이브러리를 어떻게 공유하나요?", "eMuleBB는 익숙한 Shared Files 모델을 유지합니다. 정리된 루트를 추가하고, Temp는 공유에서 빼고, 안정적인 경로를 사용하며, 규모를 키우기 전에 hashing이 끝나게 두세요.", "공유 가이드", FAQ_LINKS["sharing"]),
             faq_item("eMule에서 업로드 슬롯을 어떻게 제한하나요?", "eMuleBB는 한정된 광대역 업로드 슬롯 목표, 약한 슬롯 재활용, 실용적인 진단을 추가하여 빠른 회선이 큐를 넘치게 하지 않으면서 유용하게 유지되도록 합니다.", "다운로드 및 검색 가이드", FAQ_LINKS["downloads"]),
             faq_item("eMuleBB는 eMule의 프로토콜 포크인가요?", "아니요. eMuleBB는 스톡 호환 eD2K 및 Kad 동작을 기본으로 유지하고, 그 주위에서 로컬 한계, 자동화, 진단, 릴리스 규율을 개선합니다.", "제품 가이드", FAQ_LINKS["product"]),
-            faq_item("테스트에는 어떤 eMule 릴리스를 사용해야 하나요?", FAQ_TESTING_ANSWERS["ko"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("eMuleBB Rust는 어디에서 다운로드할 수 있나요?", FAQ_TESTING_ANSWERS["ko"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("eMule WebServer나 REST를 어떻게 안전하게 유지하나요?", "eMuleBB는 WebServer와 REST를 신뢰된 컨트롤러 표면으로 다룹니다. 필요할 때만 활성화하고, 의도적으로 bind하고, API key를 사용하며, 광범위한 노출을 피하세요.", "컨트롤러 및 REST 가이드", FAQ_LINKS["controllers"]),
             faq_item("eMule을 Kad 및 서버와 함께 어떻게 사용하나요?", "eMuleBB는 클래식한 서버, 글로벌, Kad 검색 워크플로를 유지합니다. 신뢰할 수 있는 서버 목록으로 시작하고, Kad를 의도적으로 bootstrap하며, 많은 설정을 바꾸기 전에 Low ID나 방화벽 뒤의 Kad를 진단하세요.", "네트워크 가이드", FAQ_LINKS["network"]),
             faq_item("eMule에서 큰 공유 라이브러리를 어떻게 다루나요?", "eMuleBB는 큰 라이브러리를 위해 만들어졌습니다. 루트를 점진적으로 추가하고, 긴 경로를 지원하는 Windows 설정을 사용하고, share-ignore 규칙을 검토하며, 시작 캐시 작업이 안정되게 두세요.", "공유 가이드", FAQ_LINKS["sharing"]),
@@ -679,8 +679,8 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
         ],
     },
     "ar_ae": {
-        "title": "FAQ | eMule broadband edition",
-        "meta_description": "إجابات قصيرة لمستخدمي eMule الراغبين في تجربة eMuleBB من أجل binding والمشاركة وخانات الرفع وKad وREST واختبارات 0.7.3.",
+        "title": "الأسئلة الشائعة | eMuleBB Rust",
+        "meta_description": "إجابات عن تنزيل eMuleBB Rust وإعداد مشاركة الملفات، وربط الاتصال بواجهة شبكة، واستخدام Kad وواجهة REST.",
         "og_title": "FAQ | eMule broadband edition",
         "og_description": "إجابات eMuleBB سريعة لمستخدمي eMule.",
         "nav_label": "تنقل الأسئلة الشائعة",
@@ -698,7 +698,7 @@ FAQ_CONTENT: dict[str, dict[str, Any]] = {
             faq_item("كيف أشارك مكتبتي في eMule؟", "يحافظ eMuleBB على نموذج Shared Files المألوف: أضف جذورًا منسّقة، وأبقِ Temp خارج المشاركات، واستخدم مسارات ثابتة، ودع الـ hashing ينتهي قبل التوسّع.", "دليل المشاركة", FAQ_LINKS["sharing"]),
             faq_item("كيف أحدّ من خانات الرفع في eMule؟", "يضيف eMuleBB هدفًا محدودًا لخانات الرفع عريض النطاق، وإعادة تدوير الخانات الضعيفة، وتشخيصًا عمليًا حتى تبقى الخطوط السريعة مفيدة دون إغراق الطابور.", "دليل التنزيل والبحث", FAQ_LINKS["downloads"]),
             faq_item("هل eMuleBB تفرّع بروتوكول من eMule؟", "لا. يحافظ eMuleBB على سلوك eD2K وKad المتوافق مع الأصل افتراضيًا، ثم يحسّن الحدود المحلية والأتمتة والتشخيص وانضباط الإصدار حوله.", "دليل المنتج", FAQ_LINKS["product"]),
-            faq_item("أي إصدار eMule يجب أن أستخدم للاختبار؟", FAQ_TESTING_ANSWERS["ar_ae"], "eMuleBB Rust releases", RUST_RELEASES_URL),
+            faq_item("أين يمكنني تنزيل eMuleBB Rust؟", FAQ_TESTING_ANSWERS["ar_ae"], "eMuleBB Rust releases", RUST_RELEASES_URL),
             faq_item("كيف أبقي WebServer أو REST في eMule آمنًا؟", "يتعامل eMuleBB مع WebServer وREST كأسطح لمتحكمات موثوقة. فعّلها عند الحاجة فقط، واربط عن قصد، واستخدم مفتاح API، وتجنّب الكشف الواسع.", "دليل المتحكمات وREST", FAQ_LINKS["controllers"]),
             faq_item("كيف أستخدم eMule مع Kad والخوادم؟", "يحافظ eMuleBB على سير عمل البحث عبر الخادم والبحث العام وKad. ابدأ بقوائم خوادم موثوقة، وقم بـ bootstrap لـ Kad عن قصد، وشخّص Low ID أو Kad خلف جدار الحماية قبل تغيير إعدادات كثيرة.", "دليل الشبكة", FAQ_LINKS["network"]),
             faq_item("كيف أتعامل مع المكتبات المشتركة الكبيرة في eMule؟", "صُمِّم eMuleBB للمكتبات الكبيرة: أضف الجذور تدريجيًا، واستخدم إعدادات Windows داعمة للمسارات الطويلة، وراجع قواعد share-ignore، ودع عمل ذاكرة بدء التشغيل يستقر.", "دليل المشاركة", FAQ_LINKS["sharing"]),
@@ -777,7 +777,7 @@ def rust_product(contract: dict[str, Any]) -> dict[str, str]:
         "development_eta": "Beta 3 is expected after a few more weeks of implementation and stabilization.",
         "testing_summary": "Repeatedly tested on live eD2K/Kad networks.",
         "nightly_url": channel["download_url"],
-        "release_url": f"{RUST_REPOSITORY_URL}/releases/tag/rust-v0.1.0-beta.2",
+        "release_url": RUST_RELEASES_URL,
         "docs_url": f"{DOCS_SITE_URL}/products/emulebb-rust/",
         "issues_url": f"{RUST_REPOSITORY_URL}/issues",
     }
@@ -870,20 +870,27 @@ def ensure_stock_locale_content(root: Path) -> None:
 def apply_faq_product_copy() -> None:
     """Normalize current product-lane metadata across localized FAQ copy."""
 
-    for key, faq in FAQ_CONTENT.items():
-        faq["meta_description"] = FAQ_TESTING_ANSWERS[key]
+    for faq in FAQ_CONTENT.values():
+        faq["og_title"] = faq["title"]
+        faq["og_description"] = faq["meta_description"]
 
 
-def prepare_english_faq(routes: dict[str, Any], summary: str) -> None:
+def prepare_english_faq(routes: dict[str, Any], summary: str, *, stable: bool) -> None:
     """Refresh canonical adoption answers while preserving every translated value."""
     user, develop = routes["use"], routes["develop"]
     FAQ_CONTENT["en"].update({
-        "title": "eMuleBB Rust FAQ | Packages, browser control and beta updates",
+        "title": "eMuleBB Rust FAQ | Downloads, setup and updates",
         "og_title": "eMuleBB Rust FAQ",
-        "meta_description": "Choose a package, open the browser console, configure sharing and understand beta updates.",
+        "meta_description": (
+            "Set up the eMuleBB Rust daemon for eD2K and Kad. Choose a package, open the browser console "
+            "and configure unattended downloads and sharing."
+        ),
         "og_description": "Practical answers for using and developing with the eMuleBB Rust client.",
         "h1": "Using eMuleBB Rust",
-        "lead": "Choose a build and set up unattended eD2K and Kad sharing through the browser console.",
+        "lead": (
+            "Set up the eMule daemon for unattended eD2K and Kad transfers. "
+            "A daemon, sometimes misspelled “demon”, is a program that runs in the background."
+        ),
         "items": [
             faq_item(
                 "What is eMuleBB Rust?",
@@ -892,11 +899,14 @@ def prepare_english_faq(routes: dict[str, Any], summary: str) -> None:
             ),
             faq_item(
                 "Which package should I download?",
-                "Choose the newest dated Nightly for Windows, Linux, macOS, Android or Linux containers. "
-                "For Android 9 and later, use the signed APK for ARM64, ARMv7 or x86_64. Start its foreground service manually. "
+                ("Choose the stable release for everyday use or a dated Nightly for testing. "
+                 if stable else "Choose a release for Windows, Linux, macOS, Android or Linux containers. ")
+                + "Match the package name to your operating system and CPU. "
+                "For Android 9 and later, choose the signed -android-universal.apk for ARM64, ARMv7 or x86_64. "
+                "Start its foreground service manually. "
                 "Separate native Android shell archives have compile and ELF checks. "
                 "See the platform guide for the APK's emulator coverage and the evidence for each build.",
-                "See all packages, or install on Android", f"{SITE_BASE_URL}/#docs",
+                "Browse eMuleBB Rust releases", RUST_RELEASES_URL,
             ),
             faq_item(
                 "How do I open the browser console?",
@@ -934,13 +944,14 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
     product = rust_product(contract)
     channels = {channel["key"]: channel for channel in contract["release_channels"]}
     rust_channel = channels["rust-nightly"]
+    stable_channel = channels.get("rust-stable")
     repositories = {repository["key"]: repository for repository in contract["repositories"]}
     routes = contract.get("reader_routes") or {
-        "use": {"label": "Use eMuleBB Rust", "url": product["docs_url"], "downloads_url": product["nightly_url"]},
+        "use": {"label": "Use eMuleBB Rust", "url": product["docs_url"], "downloads_url": RUST_RELEASES_URL},
         "develop": {"label": "Develop with eMuleBB Rust", "url": rust_channel["contributing_url"],
                     "api_url": product["docs_url"] + "api/"},
     }
-    prepare_english_faq(routes, contract["organization"]["summary"])
+    prepare_english_faq(routes, contract["organization"]["summary"], stable=stable_channel is not None)
     platforms = platform_catalog(root)
     localized = json.loads((root / "content" / "daemon-locales.json").read_text(encoding="utf-8"))
     if set(localized) != {page.key for page in PAGES if page.key != "en"}:
@@ -958,12 +969,13 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                 {
                     "title": "eMuleBB Rust — The universal eMule daemon for Android, Windows and Linux",
                     "meta_description": (
-                        "Download eMuleBB Rust for Windows, Android, Linux and Mac. Run eD2K and Kad on "
-                        "Android TV, Raspberry Pi or a NAS and manage transfers from your browser."
+                        "Run the eMuleBB Rust daemon on Android, Windows, Linux or macOS. Share large libraries over "
+                        "eD2K and Kad and manage unattended downloads from a browser."
                     ),
                     "og_title": "eMuleBB Rust | The universal eMule daemon",
                     "og_description": contract["organization"]["summary"],
                     "structured_description": contract["organization"]["summary"],
+                    "software_version": product["published_version"] if stable_channel else None,
                     "nav": [
                         {"href": routes["use"]["url"], "label": "Use"},
                         {"href": routes["develop"]["url"], "label": "Develop"},
@@ -974,20 +986,21 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         {"href": faq_href, "label": "FAQ"},
                     ],
                     "hero": {
-                        "eyebrow": product["lifecycle_label"],
+                        "eyebrow": "eMuleBB Rust",
                         "h1": "The universal eMule daemon",
                         "lead": (
-                            "eMuleBB Rust is an open-source, headless daemon that acts as an eD2K and Kad client. "
-                            "Run it on an older Android phone, a Raspberry Pi, a NAS, or Linux on IBM Z. "
-                            "Use a browser on another device to find files, manage downloads, and keep sharing."
+                            "eMuleBB Rust is a headless eD2K and Kad client for unattended downloads and long-running sharing. "
+                            "Keep a large file library on a supported Android device, Raspberry Pi, NAS, or Linux on IBM Z. "
+                            "Use your browser to find files and manage transfers while the daemon runs in the background."
                         ),
                         "install": "Download on GitHub",
-                        "primary_href": product["nightly_url"],
+                        "primary_href": RUST_RELEASES_URL,
                         "source": "Get started",
                         "secondary_href": routes["use"]["url"],
                         "panel_kicker": "Downloads",
                         "panel_h2": "Packages for your system",
-                        "panel_p": rust_channel["description"],
+                        "panel_p": (f'{stable_channel["description"]} Choose a dated Nightly to test upcoming changes.'
+                                    if stable_channel else rust_channel["description"]),
                         "signals": [
                             "Signed APK for Android 9 and later",
                             "Windows, Linux and macOS packages",
@@ -1041,7 +1054,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         **s("Downloads and setup", "Download eMuleBB Rust for your platform",
                             "Choose the device that will run the daemon, then pick the package for its operating system "
                             "and CPU. GitHub Releases lists the available packages and SHA-256 checksums."),
-                        "download": {"href": product["nightly_url"], "label": "Browse eMuleBB Rust releases"},
+                        "download": {"href": RUST_RELEASES_URL, "label": "Browse eMuleBB Rust releases"},
                         "platforms": [
                             {"href": page.url, "title": item["heading"], "text": item["asset"]}
                             for page, item in zip(platform_pages(platforms), platforms.values(), strict=True)
@@ -1060,7 +1073,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                             {
                                 "href": routes["develop"]["api_url"],
                                 "title": "Make your first API request",
-                                "text": "Authentication, canonical OpenAPI, responses and beta compatibility limits.",
+                                "text": "Authentication, canonical OpenAPI, responses and compatibility.",
                             },
                             {
                                 "href": routes["develop"]["url"],
@@ -1087,17 +1100,21 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                     },
                 }
             )
-            content["maintenance"] = {"href": MFC_RELEASES_URL, "label": "eMuleBB MFC releases"}
+            content["maintenance"] = {
+                "href": channels.get("mfc-stable", {}).get("download_url", MFC_RELEASES_URL),
+                "label": "eMuleBB MFC Windows archive",
+            }
             continue
 
         copy = localized[page.key]
         summary = copy["summary"]
         nav_labels = [item["label"] for item in content["nav"]]
         title = f'{copy["heading"]} | eMuleBB Rust'
-        content.update(title=title, meta_description=summary, og_title=title,
-                       og_description=summary, structured_description=summary)
+        description = copy.get("description", f'{summary} {copy["usage"]}')
+        content.update(title=title, meta_description=description, og_title=title,
+                       og_description=description, structured_description=summary)
         content["nav"] = [
-            {"href": product["nightly_url"], "label": "GitHub Releases", "class": "nav-download"},
+            {"href": RUST_RELEASES_URL, "label": "GitHub Releases", "class": "nav-download"},
             {"id": "proof", "label": nav_labels[1]},
             {"id": "docs", "label": nav_labels[3]},
             {"id": "repos", "label": nav_labels[-1]},
@@ -1108,7 +1125,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
             "h1": copy["heading"],
             "lead": summary,
             "install": "GitHub Releases",
-            "primary_href": product["nightly_url"],
+            "primary_href": RUST_RELEASES_URL,
             "source": nav_labels[3],
             "secondary_href": product["docs_url"],
             "panel_kicker": "eMuleBB Rust",
@@ -1125,7 +1142,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
             "links": [
                 {"href": ANDROID_PAGE.url, "title": "Android"},
                 {"href": f"{SITE_BASE_URL}/windows-32-bit/", "title": "Windows 10 · x86"},
-                {"href": product["nightly_url"], "title": "GitHub Releases"},
+                {"href": RUST_RELEASES_URL, "title": "GitHub Releases"},
                 {"href": routes["use"]["downloads_url"], "title": nav_labels[3]},
             ],
         }
@@ -1237,7 +1254,7 @@ def render_rust_redirect() -> str:
 """
 
 
-def render_sitemap(lastmod: str, platforms: tuple[PageSpec, ...]) -> str:
+def render_sitemap(platforms: tuple[PageSpec, ...]) -> str:
     """Render sitemap.xml from the canonical page table."""
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
@@ -1247,7 +1264,6 @@ def render_sitemap(lastmod: str, platforms: tuple[PageSpec, ...]) -> str:
             [
                 "  <url>",
                 f"    <loc>{page.url}</loc>",
-                f"    <lastmod>{lastmod}</lastmod>",
                 "    <changefreq>weekly</changefreq>",
                 f"    <priority>{page.priority}</priority>",
                 "  </url>",
@@ -1257,7 +1273,7 @@ def render_sitemap(lastmod: str, platforms: tuple[PageSpec, ...]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[Path, str]:
+def render_outputs(root: Path, contract: dict[str, Any]) -> dict[Path, str]:
     """Render every generated file into an in-memory path map."""
 
     prepare_focused_content(root, contract)
@@ -1312,7 +1328,6 @@ def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[P
         pico_cdn=PICO_CDN,
         ga_measurement_id=GA_MEASUREMENT_ID,
         page=LANGUAGE_PAGE,
-        alternates=alt,
         groups=language_groups(),
         brand=branding,
         asset_prefix=relative_prefix(LANGUAGE_PAGE),
@@ -1333,6 +1348,7 @@ def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[P
             "nav": platform_nav,
             "release_url": RUST_RELEASES_URL,
             "guide_url": f'{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#{item["docs"]}',
+            "external_setup_url": item.get("external_setup_url"),
             "related": [{"href": f"{SITE_BASE_URL}/{slug}/", "label": catalog[slug]["heading"]}
                         for slug in item["related"]],
         }
@@ -1341,7 +1357,7 @@ def render_outputs(root: Path, lastmod: str, contract: dict[str, Any]) -> dict[P
             page=page, content=to_namespace(context), brand=branding,
             asset_prefix=relative_prefix(page),
         )
-    outputs[Path("sitemap.xml")] = render_sitemap(lastmod, platform_routes)
+    outputs[Path("sitemap.xml")] = render_sitemap(platform_routes)
     outputs[Path("robots.txt")] = (
         "User-agent: *\nAllow: /\n\n"
         f"Sitemap: {SITE_BASE_URL}/sitemap.xml\n"
@@ -1442,7 +1458,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--capabilities", action="store_true", help="Print supported protocols without rendering or writing.")
     parser.add_argument("--workspace-output-root", type=Path, help="Explicit inherited external output boundary.")
     parser.add_argument("--output-root", type=Path, help="Stage a new OUTPUT/artifacts/public-presence/<run>/site child.")
-    parser.add_argument("--lastmod", default=dt.date.today().isoformat())
+    parser.add_argument("--lastmod", help="Legacy renderer argument. Sitemap dates are omitted.")
     parser.add_argument("--check", action="store_true", help="Fail if generated files differ.")
     return parser.parse_args(argv)
 
@@ -1457,7 +1473,8 @@ def main(argv: list[str] | None = None) -> int:
                           "check": True}, sort_keys=True))
         return 0
     try:
-        dt.date.fromisoformat(args.lastmod)
+        if args.lastmod is not None:
+            dt.date.fromisoformat(args.lastmod)
     except ValueError as exc:
         raise SystemExit(f"--lastmod must be an ISO date, got {args.lastmod!r}") from exc
     root = args.root.resolve()
@@ -1475,7 +1492,7 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError, json.JSONDecodeError) as exc:
         print(f"render error: {exc}", file=sys.stderr)
         return 1
-    outputs = render_outputs(root, args.lastmod, contract)
+    outputs = render_outputs(root, contract)
     return write_outputs(output_root, outputs, args.check)
 
 

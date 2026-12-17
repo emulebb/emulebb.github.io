@@ -1,11 +1,13 @@
 """The manager can validate and stage Pages without modifying source or old evidence."""
 import contextlib
 import copy
+import html
 import importlib.util
 import io
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import tempfile
 import unittest
@@ -82,13 +84,39 @@ class RendererStagingTests(unittest.TestCase):
         self.assertEqual(page.read_text(encoding="utf-8"), "original")
         self.assertFalse(self.site.exists())
 
+    def test_stable_copy_uses_generic_release_links_and_evergreen_locale_metadata(self):
+        root = Path(__file__).resolve().parents[1]
+        contract = renderer.load_public_presence_contract(renderer.DEFAULT_PUBLIC_PRESENCE_CONTRACT)
+        product = renderer.rust_product(contract)
+        contract["products"] = [{**product, "published_version": "0.1.0"}]
+        if not any(channel["key"] == "rust-stable" for channel in contract["release_channels"]):
+            contract["release_channels"].append({
+                "key": "rust-stable", "description": "Choose a numbered release for regular use.",
+                "download_url": renderer.RUST_RELEASES_URL,
+            })
+        output = renderer.render_outputs(root, contract)
+        english = output[Path("index.html")]
+        self.assertIn('"softwareVersion": "0.1.0"', english)
+        self.assertIn("eMuleBB MFC Windows archive", english)
+        self.assertNotRegex(output[Path("languages/index.html")], r'<link\b[^>]*hreflang=')
+        self.assertNotIn("<lastmod>", output[Path("sitemap.xml")])
+        for path, html in output.items():
+            self.assertNotIn(f"{renderer.RUST_RELEASES_URL}/tag/", html, path)
+            self.assertNotIn(f"{renderer.RUST_RELEASES_URL}/latest", html, path)
+        for page in renderer.FAQ_PAGES:
+            if page.key != "en":
+                self.assertNotIn("FAQ | eMule broadband edition", output[page.output_path])
+        self.assertIn("https://emule-today.pages.dev/emule-on-android/", output[Path("android-tv/index.html")])
+        self.assertIn("https://emule-today.pages.dev/emule-on-fire-tv/", output[Path("fire-tv/index.html")])
+        self.assertIn("https://emule-today.pages.dev/emule-on-nvidia-shield/", output[Path("nvidia-shield/index.html")])
+
     def test_shared_render_preserves_all_locales_and_non_english_faq_values(self):
         root = Path(__file__).resolve().parents[1]
         inputs = {name: (root / name).read_bytes() for name in ("content/locales.json", "content/stock-locales.json")}
         renderer.apply_faq_product_copy()
         frozen = {key: copy.deepcopy(value) for key, value in renderer.FAQ_CONTENT.items() if key != "en"}
         contract = renderer.load_public_presence_contract(renderer.DEFAULT_PUBLIC_PRESENCE_CONTRACT)
-        outputs = renderer.render_outputs(root, "2026-11-10", contract)
+        outputs = renderer.render_outputs(root, contract)
         self.assertEqual(len(renderer.PAGES), 44)
         self.assertEqual(len(renderer.FAQ_PAGES), 16)
         self.assertEqual(len(outputs), 78)
@@ -114,12 +142,24 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn("Download on GitHub", home)
         self.assertIn("Contribute to eMuleBB Rust", home)
         self.assertIn("The universal eMule daemon", home)
+        self.assertIn("large libraries over eD2K and Kad", home)
         self.assertIn('href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/#roadmap"', home)
         self.assertIn("Signed APK for Android 9 and later", home)
         self.assertNotIn("historical downloads", home.lower())
-        self.assertIn("signed APK for ARM64, ARMv7 or x86_64", faq)
+        self.assertIn("signed -android-universal.apk for ARM64, ARMv7 or x86_64", faq)
         self.assertIn("native Android shell archives have compile and ELF checks", faq)
+        self.assertEqual(faq.count("“demon”"), 1)
         self.assertNotIn("experimental", faq.lower())
+        descriptions = []
+        for page in (*renderer.PAGES, *renderer.FAQ_PAGES):
+            with self.subTest(page=page.output_path):
+                match = re.search(r'<meta content="([^"]+)" name="description"/>', outputs[page.output_path])
+                self.assertIsNotNone(match)
+                description = html.unescape(match[1])
+                self.assertIn("eMuleBB Rust", description)
+                self.assertNotEqual(description, renderer.FAQ_TESTING_ANSWERS.get(page.key))
+                descriptions.append(description)
+        self.assertEqual(len(descriptions), len(set(descriptions)))
         for directory, language in (("de", "de"), ("zh-cn", "zh-CN"), ("ru", "ru"), ("es", "es"), ("pt-br", "pt-BR")):
             with self.subTest(directory=directory):
                 localized = outputs[Path(directory) / "index.html"]

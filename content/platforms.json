@@ -14,7 +14,8 @@
       "android-tv",
       "nvidia-shield",
       "fire-tv"
-    ]
+    ],
+    "external_setup_url": "https://emule-today.pages.dev/emule-on-android/"
   },
   "android-tv": {
     "heading": "eMule for Android TV",
@@ -31,12 +32,13 @@
       "android",
       "nvidia-shield",
       "fire-tv"
-    ]
+    ],
+    "external_setup_url": "https://emule-today.pages.dev/emule-on-android/"
   },
   "nvidia-shield": {
     "heading": "eMule for NVIDIA SHIELD TV",
-    "description": "Install eMuleBB on NVIDIA SHIELD TV Pro. Use the browser interface from another device and keep the daemon running with the TV off.",
-    "lead": "The same signed Android APK includes ARM64 for the SHIELD TV Pro and 32-bit ARM for compatible devices. SHIELD model and storage support vary.",
+    "description": "Install eMuleBB on a compatible NVIDIA SHIELD TV or SHIELD TV Pro. Check your model and configure browser access.",
+    "lead": "The signed Android APK includes ARM64 and 32-bit ARM support. Check the device model, Android version, and storage requirements before installing.",
     "asset": "-android-universal.apk",
     "steps": [
       "Sideload the APK. Open eMuleBB, select Allow continuous background operation, then Start.",
@@ -47,7 +49,8 @@
     "related": [
       "android-tv",
       "fire-tv"
-    ]
+    ],
+    "external_setup_url": "https://emule-today.pages.dev/emule-on-nvidia-shield/"
   },
   "fire-tv": {
     "heading": "eMule for Amazon Fire TV Stick",
@@ -58,12 +61,13 @@
       "Look up the device under Settings → My Fire TV → About. Sideload the APK using the method supported by your Fire TV.",
       "Open eMuleBB and select Start. Enter the local WebUI address and API key in a browser on the same network."
     ],
-    "note": "On Fire OS 8, start with app storage. The Fire TV Stick HD (2024) and other models have separate compatibility limits.",
+    "note": "On Fire OS 8, start with app storage. Check the compatibility guide for evidence and limitations on other models.",
     "docs": "android-9-and-tv",
     "related": [
       "android-tv",
       "nvidia-shield"
-    ]
+    ],
+    "external_setup_url": "https://emule-today.pages.dev/emule-on-fire-tv/"
   },
   "windows": {
     "heading": "eMule for Windows",
@@ -83,7 +87,7 @@
   "windows-32-bit": {
     "heading": "eMule for Windows 10 32-bit",
     "description": "Download the eMuleBB Rust Windows x86 ZIP for a 32-bit Windows 10 PC. Start the daemon and manage eD2K and Kad in your browser.",
-    "lead": "A native Windows x86 ZIP is available in selected Nightlies. Check the release assets for the 32-bit build.",
+    "lead": "Choose the native Windows x86 ZIP for a 32-bit Windows 10 PC. Check the release assets for the 32-bit build.",
     "asset": "-windows-x86.zip",
     "steps": [
       "Check System type in Windows Settings. Choose the x86 ZIP for 32-bit Windows 10.",
@@ -145,7 +149,7 @@
   "linux-on-ibm-z": {
     "heading": "eMule daemon for Linux on IBM Z (s390x)",
     "description": "Download the eMuleBB Rust s390x archive for GNU/Linux on IBM Z. Run eD2K and Kad on a mainframe Linux guest.",
-    "lead": "Run the same browser-controlled daemon on a Linux on IBM Z system. Select the s390x GNU/Linux archive when the Nightly lists it.",
+    "lead": "Run the browser-controlled daemon on Linux on IBM Z. Select the portable s390x GNU/Linux archive.",
     "asset": "-linux-s390x-gnu.tar.zst",
     "steps": [
       "Check that uname -m reports s390x and that the target meets the release’s GNU/Linux requirements.",
@@ -164,7 +168,7 @@
     "lead": "Use the portable loong64 archive on a compatible 64-bit LoongArch GNU/Linux installation.",
     "asset": "-linux-loong64-gnu.tar.zst",
     "steps": [
-      "Check that uname -m reports loongarch64. Download a Nightly that lists the loong64 archive.",
+      "Check that uname -m reports loongarch64. Select the loong64 GNU/Linux archive by name.",
       "Extract the archive with tar and zstd. Keep the WebUI alongside the daemon and choose a writable profile."
     ],
     "note": "Consult the release notes for the tested Linux environment and runtime requirements.",

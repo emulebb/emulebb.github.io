@@ -69,6 +69,9 @@
 {% endfor %}</ol>
 <p>{{ content.note }}</p>
 <p><a href="{{ content.guide_url }}">Read the full platform setup guide</a></p>
+{% if content.external_setup_url %}
+<p><a href="{{ content.external_setup_url }}">Device setup walkthrough on eMule Today</a></p>
+{% endif -%}
 {% if page.key == "android" %}
 <h2 id="windows-10-32-bit">Windows 10 on a 32-bit PC</h2>
 <p>Use the <a href="{{ site_base_url }}/windows-32-bit/">Windows x86 ZIP guide</a> to pick the native package.</p>
