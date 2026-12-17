@@ -94,6 +94,7 @@
 <p class="eyebrow">eMuleBB Rust</p>
 <h1>あらゆる環境で動く eMule デーモン</h1>
 <p class="lead">eMuleBB Rust は eD2K と Kad のクライアントとしてバックグラウンドで動作します。</p>
+<p>eMuleBB Rust は、ファイルを保管するパソコンや自宅のサーバーで動かします。大きなファイルライブラリから共有するフォルダーを選び、ダウンロードを始めたら、ブラウザーを閉じてもホスト上のデーモンが動いている間は転送が続きます。</p>
 <div aria-label="eMuleBB の概要" class="actions">
 <a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a>
 <a class="button secondary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/">ガイド</a>
@@ -111,6 +112,7 @@
 
 <h2>機能</h2>
 <p>ブラウザーや認証付き REST API からファイルを検索、ダウンロード、共有できます。</p>
+<p>eD2K はサーバーが持つ索引を使って検索し、Kad は分散ネットワークを通じてファイルや入手先を探します。ダウンロード状況の確認や共有フォルダーの管理には WebUI を、スクリプトでの自動化や外部ツールとの連携には認証付き REST API を使えます。</p>
 </div>
 
 </section>
@@ -119,6 +121,7 @@
 
 <h2>ガイド</h2>
 <p>GitHub Releases でパッケージを選んでデーモンを起動し、同じネットワーク上のブラウザーで WebUI を開きます。</p>
+<p>GitHub Releases で、動かす機器の OS と CPU アーキテクチャーに合うパッケージを選びます。初回起動時は一時ファイルとダウンロード済みファイルの保存先を決め、空き容量を確認してから、信頼できるローカルネットワーク上の端末で WebUI を開きます。</p>
 </div>
 <div class="doc-list">
 <a href="https://emulebb.org/android/">

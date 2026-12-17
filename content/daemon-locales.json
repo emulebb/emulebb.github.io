@@ -5,7 +5,10 @@
     "usage": "ابحث عن الملفات ونزّلها وشارك مجلداتك من المتصفح، أو استخدم واجهة REST API الموثّقة بمفتاح.",
     "platform_title": "الأجهزة المدعومة",
     "platforms": "تتوفر حزم لأجهزة Android وWindows وLinux وmacOS، ولخوادم NAS وLinux on IBM Z.",
-    "setup": "اختر حزمة جهازك من GitHub Releases، وشغّل الخدمة، ثم افتح واجهة الويب من جهاز على الشبكة المحلية."
+    "setup": "اختر حزمة جهازك من GitHub Releases، وشغّل الخدمة، ثم افتح واجهة الويب من جهاز على الشبكة المحلية.",
+    "overview": "شغّل eMuleBB Rust على الجهاز الذي سيحتفظ بالملفات، مثل حاسوب يبقى قيد التشغيل أو خادم تخزين منزلي. يمكنك إغلاق المتصفح بعد ترتيب التنزيلات وتحديد المجلدات التي تريد مشاركتها، إذ يواصل الجهاز المضيف العمل على مكتبة ملفاتك حتى في غيابك ما دامت الخدمة قيد التشغيل.",
+    "operation": "يعتمد البحث عبر eD2K على فهارس الخوادم، بينما تتيح Kad العثور على الملفات والمصادر عبر شبكة موزعة. استخدم واجهة الويب لمراجعة حالة التنزيلات والمجلدات المشتركة، أو واجهة REST API الموثّقة بمفتاح لدمج هذه العمليات في برامجك النصية.",
+    "getting_started": "طابق نظام التشغيل ومعمارية المعالج مع الحزمة المدرجة في GitHub Releases، وراجع دليل المنصة عند الاختيار بين صيغ الحزم. عند التشغيل الأول، اختر مكانًا للملفات المؤقتة وآخر للتنزيلات المكتملة، وتأكد من توفر مساحة كافية، ثم افتح واجهة الويب من جهاز على شبكة محلية موثوقة."
   },
   "eu": {
     "heading": "eMule zerbitzu unibertsala",
@@ -14,7 +17,10 @@
     "usage": "Bilatu eta deskargatu fitxategiak eta partekatu karpetak nabigatzailetik edo autentifikatutako REST APIaren bidez.",
     "platform_title": "Non exekutatu",
     "platforms": "Android, Windows, Linux eta macOS, baita NAS eta IBM Z sistemak ere.",
-    "setup": "Aukeratu paketea GitHub Releases atalean, abiarazi zerbitzua eta ireki WebUI sare lokaleko nabigatzaile batean."
+    "setup": "Aukeratu paketea GitHub Releases atalean, abiarazi zerbitzua eta ireki WebUI sare lokaleko nabigatzaile batean.",
+    "overview": "Deskargatutako fitxategiak eta partekatutako bilduma zerbitzua exekutatzen duen gailuan gordetzen dira. Beste gailu batetik begira dezakezu deskarga-ilara, fitxategiak hara kopiatu gabe.",
+    "operation": "Zerbitzuak martxan jarraitzen duen bitartean, eD2K eta Kad bidezko deskargek eta bilduma handien partekatzeak aurrera egiten dute nabigatzailea itxita ere. Erabili WebUI eskuz kudeatzeko eta autentifikatutako REST APIa ohiko zereginak automatizatzeko.",
+    "getting_started": "Aukeratu zerbitzua exekutatuko duen gailuaren sistema eragileari eta prozesadore-arkitekturari dagokien paketea. Egin lehen abioa konfiantzazko sare lokal batean, eta aukeratu idazteko baimena eta behar adina toki dituzten karpetak."
   },
   "bg": {
     "heading": "Универсалният демон за eMule",
@@ -22,7 +28,10 @@
     "usage": "Търсете, изтегляйте и споделяйте файлове през браузъра или чрез REST API с удостоверяване.",
     "platform_title": "Поддържани устройства",
     "platforms": "Има пакети за Android, Windows, Linux и macOS, както и варианти за NAS и IBM Z.",
-    "setup": "Изберете пакет от GitHub Releases, стартирайте демона и отворете WebUI от устройство в локалната мрежа."
+    "setup": "Изберете пакет от GitHub Releases, стартирайте демона и отворете WebUI от устройство в локалната мрежа.",
+    "overview": "Изтеглените файлове и споделената библиотека остават на устройството, на което работи услугата. Можете да проверявате опашката от друго устройство, без да копирате файловете на него.",
+    "operation": "Докато услугата работи, изтеглянията и споделянето на големи колекции през eD2K и Kad продължават и при затворен браузър. Използвайте WebUI за ръчно управление, а REST API с удостоверяване за автоматизация.",
+    "getting_started": "Съобразете пакета с операционната система и архитектурата на процесора на устройството, на което ще работи услугата. Направете първото стартиране в доверена локална мрежа и посочете папки с право на запис и достатъчно свободно място."
   },
   "ca": {
     "heading": "El dimoni universal d’eMule",
@@ -30,7 +39,10 @@
     "usage": "Cerqueu, baixeu i compartiu fitxers des del navegador o amb l’API REST autenticada.",
     "platform_title": "On es pot executar",
     "platforms": "Android, Windows, Linux i macOS, amb opcions per a NAS i Linux en IBM Z.",
-    "setup": "Trieu el paquet del vostre dispositiu a GitHub Releases, engegueu el dimoni i obriu el WebUI des de la xarxa local."
+    "setup": "Trieu el paquet del vostre dispositiu a GitHub Releases, engegueu el dimoni i obriu el WebUI des de la xarxa local.",
+    "overview": "El dimoni s’executa al dispositiu on es desen els fitxers, com ara un ordinador o un NAS compatible. Pots deixar-lo en marxa i controlar les transferències des del navegador d’un altre dispositiu de la mateixa xarxa.",
+    "operation": "Si tanques el navegador, les baixades continuen i les carpetes compartides continuen disponibles mentre el dimoni estigui en marxa. Això et permet compartir una col·lecció gran de fitxers sense tenir la interfície oberta.",
+    "getting_started": "Comprova el sistema operatiu i l’arquitectura del dispositiu que executarà el dimoni. Quan l’hagis engegat, obre el WebUI, tria on vols desar les baixades i afegeix les carpetes que vols compartir."
   },
   "cs": {
     "heading": "Univerzální démon eMule",
@@ -38,7 +50,10 @@
     "usage": "Vyhledávejte, stahujte a sdílejte soubory z prohlížeče nebo přes ověřené rozhraní REST API.",
     "platform_title": "Kde běží",
     "platforms": "Android, Windows, Linux a macOS, včetně možností pro NAS a Linux na IBM Z.",
-    "setup": "Vyberte balíček na GitHub Releases, spusťte démona a otevřete WebUI v prohlížeči v místní síti."
+    "setup": "Vyberte balíček na GitHub Releases, spusťte démona a otevřete WebUI v prohlížeči v místní síti.",
+    "overview": "Stažené soubory i sdílená knihovna zůstávají v počítači, na kterém služba běží. Frontu tak můžete zkontrolovat z jiného zařízení bez kopírování souborů.",
+    "operation": "Dokud služba běží, stahování i sdílení velkých knihoven v sítích eD2K a Kad pokračuje i po zavření prohlížeče. Webové rozhraní slouží k ručnímu ovládání a rozhraní REST API s ověřováním k automatizaci.",
+    "getting_started": "Balíček vybírejte podle operačního systému a architektury procesoru zařízení, na kterém služba poběží. Poprvé ji spusťte v důvěryhodné místní síti a zvolte složky s právem zápisu a dostatkem volného místa."
   },
   "da": {
     "heading": "Den universelle eMule-daemon",
@@ -46,7 +61,10 @@
     "usage": "Søg efter, hent og del filer via browseren eller det godkendte REST API.",
     "platform_title": "Hvor kan den køre?",
     "platforms": "Android, Windows, Linux og macOS med muligheder for NAS og Linux på IBM Z.",
-    "setup": "Vælg pakken på GitHub Releases, start daemonen, og åbn WebUI fra en browser på lokalnettet."
+    "setup": "Vælg pakken på GitHub Releases, start daemonen, og åbn WebUI fra en browser på lokalnettet.",
+    "overview": "Filerne bliver på den maskine, hvor tjenesten kører. Du kan derfor bruge en anden enhed til at følge køen uden at flytte dit bibliotek.",
+    "operation": "Så længe tjenesten kører, fortsætter hentning og deling af store samlinger via eD2K og Kad, også når browseren er lukket. WebUI er til manuel betjening, mens REST API’et med godkendelse kan bruges til automatisering.",
+    "getting_started": "Vælg en pakke, der passer til operativsystemet og processorarkitekturen på den maskine, hvor tjenesten skal køre. Start den første gang på et lokalnet, du har tillid til, og vælg mapper med skriveadgang og tilstrækkelig ledig plads."
   },
   "el": {
     "heading": "Η καθολική υπηρεσία eMule",
@@ -55,7 +73,10 @@
     "usage": "Αναζητήστε, κατεβάστε και μοιραστείτε αρχεία από τον περιηγητή ή μέσω του REST API με έλεγχο ταυτότητας.",
     "platform_title": "Συσκευές και συστήματα",
     "platforms": "Android, Windows, Linux και macOS, καθώς και NAS και Linux σε IBM Z.",
-    "setup": "Επιλέξτε πακέτο από το GitHub Releases, εκκινήστε την υπηρεσία και ανοίξτε το WebUI από το τοπικό δίκτυο."
+    "setup": "Επιλέξτε πακέτο από το GitHub Releases, εκκινήστε την υπηρεσία και ανοίξτε το WebUI από το τοπικό δίκτυο.",
+    "overview": "Τα αρχεία λήψης και η κοινόχρηστη βιβλιοθήκη παραμένουν στη συσκευή όπου εκτελείται η υπηρεσία. Μπορείτε να ελέγχετε την ουρά από άλλη συσκευή χωρίς να μεταφέρετε εκεί τα αρχεία.",
+    "operation": "Όσο εκτελείται η υπηρεσία, οι λήψεις και ο διαμοιρασμός μεγάλων συλλογών μέσω eD2K και Kad συνεχίζονται ακόμη κι όταν κλείσετε τον περιηγητή. Χρησιμοποιήστε το WebUI για χειροκίνητο έλεγχο και το REST API με έλεγχο ταυτότητας για αυτοματισμούς.",
+    "getting_started": "Επιλέξτε πακέτο για το λειτουργικό σύστημα και την αρχιτεκτονική του επεξεργαστή της συσκευής όπου θα εκτελείται η υπηρεσία. Κάντε την πρώτη εκκίνηση σε έμπιστο τοπικό δίκτυο και επιλέξτε φακέλους με δικαίωμα εγγραφής και αρκετό ελεύθερο χώρο."
   },
   "es": {
     "heading": "El daemon universal de eMule",
@@ -63,7 +84,10 @@
     "usage": "Busca, descarga y comparte archivos desde el navegador o mediante una API REST autenticada.",
     "platform_title": "Dónde se puede ejecutar",
     "platforms": "Hay paquetes para Android, Windows, Linux y macOS, además de opciones para NAS y Linux en IBM Z.",
-    "setup": "Elige tu paquete en GitHub Releases, inicia el daemon y abre la interfaz web desde un dispositivo de la red local."
+    "setup": "Elige tu paquete en GitHub Releases, inicia el daemon y abre la interfaz web desde un dispositivo de la red local.",
+    "overview": "El daemon se ejecuta en el equipo que guarda los archivos, por ejemplo un PC o un NAS compatible. Puedes dejarlo encendido y controlar las transferencias desde el navegador de otro dispositivo de la misma red.",
+    "operation": "Puedes cerrar el navegador mientras se descargan archivos o se comparte una colección grande. El daemon sigue trabajando mientras esté en marcha, y los archivos se guardan en el equipo que lo ejecuta.",
+    "getting_started": "Comprueba el sistema operativo y la arquitectura del equipo donde instalarás el daemon. Después de iniciar eMuleBB Rust, abre la WebUI, elige la carpeta de descargas y añade las carpetas que quieras compartir."
   },
   "ast": {
     "heading": "El serviciu universal d’eMule",
@@ -71,7 +95,10 @@
     "usage": "Busca, descarga y comparte ficheros dende’l restolador o cola API REST autenticada.",
     "platform_title": "Onde funciona",
     "platforms": "Android, Windows, Linux y macOS, con opciones pa NAS y Linux n’IBM Z.",
-    "setup": "Escueye’l paquete en GitHub Releases, arranca’l serviciu y abre la interfaz web dende la rede local."
+    "setup": "Escueye’l paquete en GitHub Releases, arranca’l serviciu y abre la interfaz web dende la rede local.",
+    "overview": "El serviciu corre nel equipu onde se guarden los ficheros, como un ordenador o un NAS compatible. Puedes dexalu encendíu y controlar les tresferencies dende’l navegador d’otru dispositivu de la mesma rede.",
+    "operation": "Si zarres el navegador, les descargues siguen y les carpetes compartíes continúen disponibles mientres el serviciu tea en marcha. Asina puedes compartir una colección grande ensin caltener abierta la interfaz.",
+    "getting_started": "Comprueba’l sistema operativu y l’arquitectura del equipu que va executar el serviciu. En arrancando eMuleBB Rust, abre la WebUI, escueyi ónde guardar les descargues y amiesta les carpetes que quies compartir."
   },
   "et": {
     "heading": "Universaalne eMule’i deemon",
@@ -79,7 +106,10 @@
     "usage": "Otsi, laadi alla ja jaga faile brauseris või autenditud REST API kaudu.",
     "platform_title": "Kus see töötab",
     "platforms": "Android, Windows, Linux ja macOS, samuti NAS ning Linux IBM Z-l.",
-    "setup": "Vali pakett GitHub Releases lehelt, käivita deemon ja ava WebUI kohtvõrgu brauseris."
+    "setup": "Vali pakett GitHub Releases lehelt, käivita deemon ja ava WebUI kohtvõrgu brauseris.",
+    "overview": "Allalaaditud failid ja jagatav failikogu asuvad seadmes, kus teenus töötab. Järjekorda saab jälgida teisest seadmest ilma faile sinna kopeerimata.",
+    "operation": "Kuni teenus töötab, jätkub suurte kogude jagamine eD2K ja Kadi võrgus ning allalaadimine ka suletud brauseriga. Veebiliides sobib käsitsi haldamiseks ja autenditud REST API korduvate toimingute automatiseerimiseks.",
+    "getting_started": "Vali pakett teenust käitava seadme operatsioonisüsteemi ja protsessori arhitektuuri järgi. Käivita teenus esimest korda usaldusväärses kohtvõrgus ning vali kaustad, kuhu tohib kirjutada ja kus on piisavalt vaba ruumi."
   },
   "fa": {
     "heading": "سرویس همگانی eMule",
@@ -87,7 +117,10 @@
     "usage": "فایل‌ها را در مرورگر جست‌وجو، دریافت و هم‌رسانی کنید یا از API احراز هویت‌شدهٔ REST استفاده کنید.",
     "platform_title": "دستگاه‌های پشتیبانی‌شده",
     "platforms": "برای Android، Windows، Linux و macOS و همچنین NAS و Linux روی IBM Z بسته وجود دارد.",
-    "setup": "بستهٔ دستگاهتان را از GitHub Releases بگیرید، سرویس را راه بیندازید و رابط وب را از شبکهٔ محلی باز کنید."
+    "setup": "بستهٔ دستگاهتان را از GitHub Releases بگیرید، سرویس را راه بیندازید و رابط وب را از شبکهٔ محلی باز کنید.",
+    "overview": "eMuleBB Rust را روی دستگاهی اجرا کنید که قرار است فایل‌ها را نگه دارد، مانند رایانه‌ای که روشن می‌ماند یا یک سرور خانگی. پس از انتخاب پوشه‌های هم‌رسانی برای مجموعهٔ فایل‌های خود، می‌توانید مرورگر را ببندید، زیرا تا زمانی که سرویس روی دستگاه میزبان فعال است، دریافت و هم‌رسانی ادامه دارد.",
+    "operation": "جست‌وجوی eD2K از فهرست فایل‌های سرورها استفاده می‌کند، در حالی که Kad فایل‌ها و منابع را از طریق شبکه‌ای توزیع‌شده پیدا می‌کند. با WebUI وضعیت دریافت‌ها و پوشه‌های هم‌رسان را بررسی کنید و برای خودکارسازی یا اتصال ابزارهای خود از API احراز هویت‌شدهٔ REST استفاده کنید.",
+    "getting_started": "در GitHub Releases بسته‌ای را انتخاب کنید که با سیستم‌عامل و معماری پردازندهٔ دستگاه میزبان سازگار باشد. در اجرای نخست، محل فایل‌های موقت و دریافت‌های کامل را مشخص کنید و پس از بررسی فضای آزاد، WebUI را از دستگاهی در یک شبکهٔ محلی مورد اعتماد باز کنید."
   },
   "fi": {
     "heading": "Yleiskäyttöinen eMule-taustapalvelu",
@@ -95,7 +128,10 @@
     "usage": "Hae, lataa ja jaa tiedostoja selaimella tai tunnistautumista käyttävällä REST-rajapinnalla.",
     "platform_title": "Missä se toimii",
     "platforms": "Android, Windows, Linux ja macOS sekä NAS ja Linux IBM Z:llä.",
-    "setup": "Valitse paketti GitHub Releases -sivulta, käynnistä palvelu ja avaa verkkokäyttöliittymä lähiverkossa."
+    "setup": "Valitse paketti GitHub Releases -sivulta, käynnistä palvelu ja avaa verkkokäyttöliittymä lähiverkossa.",
+    "overview": "Lataukset ja jaettu kirjasto säilyvät laitteella, jolla palvelu toimii. Voit tarkistaa latausjonon toiselta laitteelta kopioimatta tiedostoja sinne.",
+    "operation": "Kun palvelu on käynnissä, lataukset ja suurten kokoelmien jakaminen eD2K- ja Kad-verkoissa jatkuvat selaimen sulkemisen jälkeenkin. Verkkokäyttöliittymä sopii käsin ohjaamiseen ja tunnistautumista käyttävä REST-rajapinta toistuvien toimien automatisointiin.",
+    "getting_started": "Valitse paketti palvelua ajavan laitteen käyttöjärjestelmän ja suoritinarkkitehtuurin mukaan. Käynnistä palvelu ensimmäisen kerran luotetussa lähiverkossa ja valitse kansiot, joihin palvelulla on kirjoitusoikeus ja joissa on riittävästi vapaata tilaa."
   },
   "br": {
     "heading": "Servij hollek eMule",
@@ -103,7 +139,10 @@
     "usage": "Klaskit, pellgargit ha rannit restroù gant ar merdeer pe gant an API REST gant gwiriadur.",
     "platform_title": "Pelec’h e labour",
     "platforms": "Android, Windows, Linux ha macOS, ha diskoulmoù evit NAS ha Linux war IBM Z.",
-    "setup": "Dibabit ar pakad war GitHub Releases, lañsit ar servij hag digorit ar WebUI diwar ar rouedad lec’hel."
+    "setup": "Dibabit ar pakad war GitHub Releases, lañsit ar servij hag digorit ar WebUI diwar ar rouedad lec’hel.",
+    "overview": "Ar servij a dro war an urzhiataer pe war un NAS kenglotus ma vez enrollet ar restroù. Gallout a reer lezel an trevnad da vont ha merañ an treuzkasadennoù gant merdeer un trevnad all war ar memes rouedad.",
+    "operation": "Pa serrer ar merdeer ez a an pellgargadennoù war-raok hag e chom an teuliadoù rannet hegerz keit ma tro ar servij. Gallout a reer rannañ ur bern restroù hep lezel an etrefas digor.",
+    "getting_started": "Gwiriañ ar reizhiad korvoiñ hag ar savouriezh war an trevnad ma vo lañset ar servij. Goude al lañs, digeriñ ar WebUI, dibab pelec’h enrollañ an pellgargadennoù hag ouzhpennañ an teuliadoù da rannañ."
   },
   "pt_br": {
     "heading": "O daemon universal do eMule",
@@ -111,7 +150,10 @@
     "usage": "Busque, baixe e compartilhe arquivos pelo navegador ou pela API REST autenticada.",
     "platform_title": "Onde roda",
     "platforms": "Há pacotes para Android, Windows, Linux e macOS, além de opções para NAS e Linux no IBM Z.",
-    "setup": "Escolha o pacote no GitHub Releases, inicie o daemon e abra a interface web de um dispositivo na rede local."
+    "setup": "Escolha o pacote no GitHub Releases, inicie o daemon e abra a interface web de um dispositivo na rede local.",
+    "overview": "O daemon roda no aparelho que armazena os arquivos, como um PC ou NAS compatível. Você pode deixá-lo ligado e acompanhar as transferências pelo navegador de outro aparelho na mesma rede.",
+    "operation": "Fechar o navegador não interrompe os downloads nem tira as pastas compartilhadas do ar, desde que o daemon continue rodando. Assim, você pode manter uma coleção grande disponível sem deixar a interface aberta.",
+    "getting_started": "Confira o sistema operacional e a arquitetura do aparelho em que o daemon vai rodar. Depois de iniciá-lo, abra a WebUI, escolha onde salvar os downloads e adicione as pastas que deseja compartilhar."
   },
   "pt_pt": {
     "heading": "O daemon universal do eMule",
@@ -119,7 +161,10 @@
     "usage": "Pesquise, descarregue e partilhe ficheiros no navegador ou através da API REST autenticada.",
     "platform_title": "Onde pode correr",
     "platforms": "Há pacotes para Android, Windows, Linux e macOS, com opções para NAS e Linux no IBM Z.",
-    "setup": "Escolha o pacote no GitHub Releases, inicie o daemon e abra a interface web a partir da rede local."
+    "setup": "Escolha o pacote no GitHub Releases, inicie o daemon e abra a interface web a partir da rede local.",
+    "overview": "O serviço corre no equipamento onde os ficheiros ficam guardados, como um computador ou um NAS compatível. Pode deixá-lo ligado e gerir as transferências no navegador de outro equipamento ligado à mesma rede.",
+    "operation": "Pode fechar o navegador enquanto decorrem as transferências. Desde que o serviço continue em execução, os ficheiros são descarregados e as pastas partilhadas continuam disponíveis, mesmo quando tem uma coleção grande.",
+    "getting_started": "Confirme o sistema operativo e a arquitetura do equipamento onde vai instalar o serviço. Depois de o iniciar, abra a WebUI, escolha onde guardar as transferências e adicione as pastas que quer partilhar."
   },
   "gl": {
     "heading": "O daemon universal de eMule",
@@ -127,7 +172,10 @@
     "usage": "Busca, descarga e comparte ficheiros desde o navegador ou mediante a API REST autenticada.",
     "platform_title": "Onde funciona",
     "platforms": "Hai paquetes para Android, Windows, Linux e macOS, con opcións para NAS e Linux en IBM Z.",
-    "setup": "Escolle un paquete en GitHub Releases, inicia o daemon e abre a interface web desde a rede local."
+    "setup": "Escolle un paquete en GitHub Releases, inicia o daemon e abre a interface web desde a rede local.",
+    "overview": "O servizo execútase no equipo que garda os ficheiros, como un ordenador ou un NAS compatible. Podes deixalo aceso e xestionar as transferencias dende o navegador doutro dispositivo da mesma rede.",
+    "operation": "Aínda que peches o navegador, as descargas continúan e os cartafoles compartidos seguen dispoñibles mentres o servizo estea en marcha. Así podes compartir unha colección grande sen deixar a interface aberta.",
+    "getting_started": "Comproba o sistema operativo e a arquitectura do equipo onde vai funcionar o servizo. Unha vez iniciado, abre a WebUI, escolle onde gardar as descargas e engade os cartafoles que queiras compartir."
   },
   "he": {
     "heading": "שירות eMule האוניברסלי",
@@ -135,7 +183,10 @@
     "usage": "אפשר לחפש קבצים, להוריד ולשתף אותם דרך הדפדפן או דרך REST API מאומת.",
     "platform_title": "מערכות נתמכות",
     "platforms": "קיימות חבילות ל־Android, Windows, Linux ו־macOS, וכן אפשרויות ל־NAS ולינוקס על IBM Z.",
-    "setup": "בחרו חבילה ב־GitHub Releases, הפעילו את השירות ופתחו את ממשק האינטרנט ממכשיר ברשת המקומית."
+    "setup": "בחרו חבילה ב־GitHub Releases, הפעילו את השירות ופתחו את ממשק האינטרנט ממכשיר ברשת המקומית.",
+    "overview": "כדאי להפעיל את eMuleBB Rust במחשב או בשרת הביתי שבו הקבצים יישמרו. אחרי שבוחרים תיקיות לשיתוף ומתחילים הורדות, אפשר לסגור את הדפדפן. כל עוד השירות פועל במכשיר המארח, ההעברות והשיתוף מספריית הקבצים נמשכים גם בלי השגחה.",
+    "operation": "החיפוש ב־eD2K נעזר באינדקסים של שרתים, ואילו Kad מאתר קבצים ומקורות ברשת מבוזרת. ממשק ה־WebUI מתאים לבדיקת תור ההורדות ולניהול תיקיות משותפות, ואפשר להשתמש ב־REST API עם אימות כדי לבצע פעולות אוטומטיות מתסריטים.",
+    "getting_started": "ב־GitHub Releases בחרו בחבילה שתואמת למערכת ההפעלה ולארכיטקטורת המעבד של המכשיר המארח. בהפעלה הראשונה בחרו תיקיות לקבצים זמניים ולהורדות שהושלמו, ודאו שיש מספיק מקום פנוי ופתחו את ממשק ה־WebUI ממכשיר ברשת מקומית שאתם סומכים עליה."
   },
   "hu": {
     "heading": "Az univerzális eMule démon",
@@ -143,7 +194,10 @@
     "usage": "Keressen, töltsön le és osszon meg fájlokat böngészőből vagy hitelesített REST API-n keresztül.",
     "platform_title": "Hol futtatható?",
     "platforms": "Android, Windows, Linux és macOS, valamint NAS és IBM Z Linux.",
-    "setup": "Válasszon csomagot a GitHub Releases oldalon, indítsa el a démont, majd nyissa meg a webes felületet a helyi hálózatról."
+    "setup": "Válasszon csomagot a GitHub Releases oldalon, indítsa el a démont, majd nyissa meg a webes felületet a helyi hálózatról.",
+    "overview": "A letöltések és a megosztott könyvtár azon az eszközön maradnak, amelyen a szolgáltatás fut. A letöltési sort másik eszközről is ellenőrizheti a fájlok átmásolása nélkül.",
+    "operation": "Amíg a szolgáltatás fut, a letöltések és a nagy gyűjtemények megosztása az eD2K és Kad hálózaton a böngésző bezárása után is folytatódik. Kézi vezérléshez használja a webes felületet, az ismétlődő feladatokat pedig a hitelesített REST API-val automatizálhatja.",
+    "getting_started": "Válasszon a szolgáltatást futtató eszköz operációs rendszeréhez és processzorarchitektúrájához illő csomagot. Az első indítást megbízható helyi hálózaton végezze, és olyan mappákat jelöljön ki, amelyekbe a szolgáltatás írhat, és ahol van elegendő szabad hely."
   },
   "it": {
     "heading": "Il demone eMule universale",
@@ -151,7 +205,10 @@
     "usage": "Cerca, scarica e condividi file dal browser o tramite un’API REST autenticata.",
     "platform_title": "Dove può girare",
     "platforms": "Android, Windows, Linux e macOS, con opzioni per NAS e Linux su IBM Z.",
-    "setup": "Scegli il pacchetto su GitHub Releases, avvia il demone e apri l’interfaccia web da un dispositivo sulla rete locale."
+    "setup": "Scegli il pacchetto su GitHub Releases, avvia il demone e apri l’interfaccia web da un dispositivo sulla rete locale.",
+    "overview": "Puoi lasciare il demone in esecuzione su un PC, un NAS compatibile o un altro dispositivo supportato. Per controllare i trasferimenti, basta aprire il browser anche da un altro dispositivo della stessa rete.",
+    "operation": "I file restano sul dispositivo che esegue eMuleBB Rust. Anche a browser chiuso, i download proseguono e le cartelle condivise rimangono disponibili finché il demone è in esecuzione. Puoi così condividere raccolte di grandi dimensioni senza lasciare aperta l’interfaccia.",
+    "getting_started": "Prima di scaricare il pacchetto, verifica il sistema operativo e l’architettura del dispositivo che ospiterà il demone. Dopo l’avvio, apri la WebUI, scegli dove salvare i download e aggiungi le cartelle che vuoi condividere."
   },
   "ja": {
     "heading": "あらゆる環境で動く eMule デーモン",
@@ -159,7 +216,10 @@
     "usage": "ブラウザーや認証付き REST API からファイルを検索、ダウンロード、共有できます。",
     "platform_title": "対応環境",
     "platforms": "Android、Windows、Linux、macOS のほか、NAS や IBM Z 上の Linux でも使えます。",
-    "setup": "GitHub Releases でパッケージを選んでデーモンを起動し、同じネットワーク上のブラウザーで WebUI を開きます。"
+    "setup": "GitHub Releases でパッケージを選んでデーモンを起動し、同じネットワーク上のブラウザーで WebUI を開きます。",
+    "overview": "eMuleBB Rust は、ファイルを保管するパソコンや自宅のサーバーで動かします。大きなファイルライブラリから共有するフォルダーを選び、ダウンロードを始めたら、ブラウザーを閉じてもホスト上のデーモンが動いている間は転送が続きます。",
+    "operation": "eD2K はサーバーが持つ索引を使って検索し、Kad は分散ネットワークを通じてファイルや入手先を探します。ダウンロード状況の確認や共有フォルダーの管理には WebUI を、スクリプトでの自動化や外部ツールとの連携には認証付き REST API を使えます。",
+    "getting_started": "GitHub Releases で、動かす機器の OS と CPU アーキテクチャーに合うパッケージを選びます。初回起動時は一時ファイルとダウンロード済みファイルの保存先を決め、空き容量を確認してから、信頼できるローカルネットワーク上の端末で WebUI を開きます。"
   },
   "ko": {
     "heading": "여러 환경에서 실행되는 eMule 데몬",
@@ -167,7 +227,10 @@
     "usage": "브라우저나 인증된 REST API로 파일을 검색하고 내려받고 공유할 수 있습니다.",
     "platform_title": "실행 환경",
     "platforms": "Android, Windows, Linux, macOS와 함께 NAS 및 IBM Z의 Linux에서도 실행할 수 있습니다.",
-    "setup": "GitHub Releases에서 패키지를 고르고 데몬을 시작한 다음 같은 네트워크의 브라우저에서 WebUI를 엽니다."
+    "setup": "GitHub Releases에서 패키지를 고르고 데몬을 시작한 다음 같은 네트워크의 브라우저에서 WebUI를 엽니다.",
+    "overview": "파일을 보관할 PC나 항상 켜 두는 홈 서버에서 eMuleBB Rust를 실행하세요. 대용량 파일 모음에서 공유할 폴더를 지정하고 다운로드를 시작하면, 브라우저를 닫아도 호스트에서 데몬이 실행되는 동안 전송이 계속됩니다.",
+    "operation": "eD2K는 서버가 관리하는 파일 색인을 검색하고, Kad는 분산 네트워크에서 파일과 제공자를 찾습니다. WebUI로 다운로드 상태와 공유 폴더를 관리하고, 반복 작업을 자동화하거나 스크립트와 연동할 때는 인증이 필요한 REST API를 사용하세요.",
+    "getting_started": "GitHub Releases에서 호스트의 운영 체제와 CPU 아키텍처에 맞는 패키지를 골라 설치하세요. 처음 실행할 때 임시 파일과 다운로드를 마친 파일의 저장 위치를 정하고 여유 공간을 확인한 뒤, 신뢰할 수 있는 로컬 네트워크에서 브라우저로 WebUI를 여세요."
   },
   "lt": {
     "heading": "Universalus „eMule“ demonas",
@@ -175,7 +238,10 @@
     "usage": "Ieškokite, atsisiųskite ir bendrinkite failus naršyklėje arba per autentifikuotą REST API.",
     "platform_title": "Kur veikia",
     "platforms": "„Android“, „Windows“, „Linux“ ir „macOS“, taip pat NAS ir „Linux“ sistemoje IBM Z.",
-    "setup": "Pasirinkite paketą „GitHub Releases“, paleiskite demoną ir atidarykite WebUI iš vietinio tinklo įrenginio."
+    "setup": "Pasirinkite paketą „GitHub Releases“, paleiskite demoną ir atidarykite WebUI iš vietinio tinklo įrenginio.",
+    "overview": "Atsisiųsti failai ir bendrinama biblioteka lieka įrenginyje, kuriame veikia paslauga. Atsisiuntimų eilę galite stebėti iš kito įrenginio, nekopijuodami į jį failų.",
+    "operation": "Kol paslauga veikia, eD2K ir Kad tinkluose failai siunčiami, o didelėmis kolekcijomis dalijamasi ir užvėrus naršyklę. Tiesioginiam valdymui naudokite žiniatinklio sąsają, o pasikartojančias užduotis galite automatizuoti per autentifikuotą REST API.",
+    "getting_started": "Paketą pasirinkite pagal įrenginio, kuriame veiks paslauga, operacinę sistemą ir procesoriaus architektūrą. Pirmą kartą paslaugą paleiskite patikimame vietiniame tinkle ir pasirinkite aplankus, kuriuose paslauga gali rašyti ir yra pakankamai laisvos vietos."
   },
   "lv": {
     "heading": "Universāls eMule dēmons",
@@ -183,7 +249,10 @@
     "usage": "Meklējiet, lejupielādējiet un kopīgojiet failus pārlūkā vai ar autentificētu REST API.",
     "platform_title": "Kur tas darbojas",
     "platforms": "Android, Windows, Linux un macOS, kā arī NAS un Linux uz IBM Z.",
-    "setup": "Izvēlieties pakotni GitHub Releases, palaidiet dēmonu un atveriet WebUI pārlūkā no vietējā tīkla."
+    "setup": "Izvēlieties pakotni GitHub Releases, palaidiet dēmonu un atveriet WebUI pārlūkā no vietējā tīkla.",
+    "overview": "Lejupielādētie faili un kopīgotā bibliotēka paliek ierīcē, kurā darbojas pakalpojums. Lejupielāžu rindu varat pārbaudīt citā ierīcē, nekopējot tajā failus.",
+    "operation": "Kamēr pakalpojums darbojas, lejupielādes un lielu kolekciju kopīgošana eD2K un Kad tīklos turpinās arī pēc pārlūka aizvēršanas. Manuālai vadībai izmantojiet tīmekļa saskarni, bet atkārtotu darbību automatizēšanai izmantojiet REST API ar autentifikāciju.",
+    "getting_started": "Izvēlieties pakotni atbilstoši tās ierīces operētājsistēmai un procesora arhitektūrai, kurā darbosies pakalpojums. Pirmajā palaišanas reizē izmantojiet uzticamu vietējo tīklu un izvēlieties mapes ar rakstīšanas tiesībām un pietiekami daudz brīvas vietas."
   },
   "mt": {
     "heading": "Id-daemon universali ta’ eMule",
@@ -191,7 +260,10 @@
     "usage": "Fittex, niżżel u aqsam fajls mill-brawżer jew permezz ta’ REST API awtentikata.",
     "platform_title": "Fejn jaħdem",
     "platforms": "Android, Windows, Linux u macOS, b’għażliet għal NAS u Linux fuq IBM Z.",
-    "setup": "Agħżel pakkett minn GitHub Releases, ibda d-daemon u iftaħ il-WebUI minn apparat fuq in-netwerk lokali."
+    "setup": "Agħżel pakkett minn GitHub Releases, ibda d-daemon u iftaħ il-WebUI minn apparat fuq in-netwerk lokali.",
+    "overview": "Il-fajls imniżżla u l-librerija kondiviża jibqgħu fuq l-apparat li jħaddem is-servizz. Tista’ ssegwi l-kju minn apparat ieħor mingħajr ma tikkopja l-fajls fuqu.",
+    "operation": "Sakemm is-servizz jibqa’ jaħdem, it-tniżżil u l-kondiviżjoni ta’ kollezzjonijiet kbar fuq eD2K u Kad ikomplu anki wara li tagħlaq il-brawżer. Uża l-interfaċċa web għall-kontroll manwali u l-API REST b’awtentikazzjoni biex tawtomatizza kompiti ripetuti.",
+    "getting_started": "Agħżel il-pakkett skont is-sistema operattiva u l-arkitettura tal-proċessur tal-apparat li se jħaddem is-servizz. Ibda s-servizz għall-ewwel darba fuq netwerk lokali fdat u agħżel folders fejn is-servizz jista’ jikteb u fejn hemm biżżejjed spazju ħieles."
   },
   "nb": {
     "heading": "Den universelle eMule-daemonen",
@@ -199,7 +271,10 @@
     "usage": "Søk etter, last ned og del filer via nettleseren eller det autentiserte REST-API-et.",
     "platform_title": "Hvor kjører den?",
     "platforms": "Android, Windows, Linux og macOS, med alternativer for NAS og Linux på IBM Z.",
-    "setup": "Velg pakke på GitHub Releases, start daemonen og åpne WebUI fra en enhet på lokalnettet."
+    "setup": "Velg pakke på GitHub Releases, start daemonen og åpne WebUI fra en enhet på lokalnettet.",
+    "overview": "Nedlastingene og de delte filene blir liggende på maskinen som kjører tjenesten. Du kan følge køen fra en annen enhet uten å kopiere biblioteket dit.",
+    "operation": "Så lenge tjenesten kjører, fortsetter nedlasting og deling av store samlinger via eD2K og Kad også når nettleseren er lukket. Bruk webgrensesnittet til manuell styring og det autentiserte REST-API-et til å automatisere gjentatte oppgaver.",
+    "getting_started": "Velg pakken som passer til operativsystemet og prosessorarkitekturen på maskinen der tjenesten skal kjøre. Start den første gang på et lokalnett du stoler på, og velg mapper der tjenesten har skrivetilgang og nok ledig plass."
   },
   "ru": {
     "heading": "Универсальный демон eMule",
@@ -207,7 +282,10 @@
     "usage": "Ищите, скачивайте и раздавайте файлы через браузер или по REST API с аутентификацией.",
     "platform_title": "Где работает",
     "platforms": "Есть пакеты для Android, Windows, Linux и macOS, а также варианты для NAS и Linux на IBM Z.",
-    "setup": "Выберите пакет в GitHub Releases, запустите демон и откройте веб-интерфейс с устройства в локальной сети."
+    "setup": "Выберите пакет в GitHub Releases, запустите демон и откройте веб-интерфейс с устройства в локальной сети.",
+    "overview": "Запустите eMuleBB Rust на компьютере или домашнем сервере, где хранятся ваши файлы. Укажите папки, которыми хотите делиться, и поставьте загрузки в очередь. Браузер можно закрыть, поскольку скачивание и раздача файлов из вашей библиотеки продолжаются, пока демон работает.",
+    "operation": "Поиск в eD2K использует файловые индексы серверов, а Kad помогает находить файлы и источники через распределённую сеть. В веб-интерфейсе удобно следить за очередью загрузок и управлять общими папками, а для сценариев автоматизации предусмотрен REST API с аутентификацией.",
+    "getting_started": "В GitHub Releases выберите пакет для операционной системы и архитектуры процессора устройства, на котором будет работать демон. При первом запуске укажите папки для временных и скачанных файлов, проверьте свободное место и откройте веб-интерфейс с устройства в доверенной локальной сети."
   },
   "de": {
     "heading": "Der universelle eMule-Daemon",
@@ -216,7 +294,10 @@
     "usage": "Dateien lassen sich im Browser suchen, herunterladen und freigeben. Für Skripte gibt es eine authentifizierte REST-API.",
     "platform_title": "Wo der Daemon läuft",
     "platforms": "Pakete gibt es für Android, Windows, Linux und macOS. Dazu kommen NAS-Container und Linux auf IBM Z.",
-    "setup": "Wählen Sie das passende Paket auf GitHub Releases, starten Sie den Daemon und öffnen Sie die Weboberfläche von einem Gerät im selben Netzwerk."
+    "setup": "Wählen Sie das passende Paket auf GitHub Releases, starten Sie den Daemon und öffnen Sie die Weboberfläche von einem Gerät im selben Netzwerk.",
+    "overview": "Der Daemon läuft auf dem Gerät, auf dem die Dateien liegen, etwa einem PC oder einem kompatiblen NAS. Den Browser kannst du auch auf einem anderen Gerät im selben Netzwerk öffnen.",
+    "operation": "Downloads und Freigaben laufen weiter, wenn du den Browser schließt und der Daemon aktiv bleibt. So kannst du auch eine große Dateisammlung freigeben, ohne die Oberfläche geöffnet zu lassen.",
+    "getting_started": "Prüfe Betriebssystem und Prozessorarchitektur des Geräts, auf dem der Daemon laufen soll. Öffne nach dem Start die WebUI, wähle den Ordner für Downloads und füge die Ordner hinzu, die du freigeben möchtest."
   },
   "fr": {
     "heading": "Le démon eMule universel",
@@ -225,7 +306,10 @@
     "usage": "Recherchez, téléchargez et partagez des fichiers depuis le navigateur ou via l’API REST avec authentification.",
     "platform_title": "Où l’exécuter",
     "platforms": "Des paquets sont disponibles pour Android, Windows, Linux et macOS, avec des options pour NAS et Linux sur IBM Z.",
-    "setup": "Choisissez un paquet sur GitHub Releases, lancez le démon et ouvrez l’interface web depuis le réseau local."
+    "setup": "Choisissez un paquet sur GitHub Releases, lancez le démon et ouvrez l’interface web depuis le réseau local.",
+    "overview": "Le démon tourne sur l’appareil qui stocke les fichiers, par exemple un ordinateur ou un NAS compatible. Vous pouvez le laisser allumé et gérer les transferts depuis le navigateur d’un autre appareil du même réseau.",
+    "operation": "Vous pouvez fermer le navigateur pendant les téléchargements. Tant que le démon reste en marche, les transferts se poursuivent et vos dossiers partagés restent accessibles, même pour une grande collection de fichiers.",
+    "getting_started": "Vérifiez le système d’exploitation et l’architecture de l’appareil qui exécutera le démon. Après le démarrage, ouvrez la WebUI, choisissez où enregistrer les téléchargements et ajoutez les dossiers que vous souhaitez partager."
   },
   "pl": {
     "heading": "Uniwersalny demon eMule",
@@ -233,7 +317,10 @@
     "usage": "Wyszukuj, pobieraj i udostępniaj pliki przez przeglądarkę lub uwierzytelniane API REST.",
     "platform_title": "Gdzie działa",
     "platforms": "Android, Windows, Linux i macOS, a także serwery NAS oraz Linux na IBM Z.",
-    "setup": "Wybierz pakiet w GitHub Releases, uruchom demona i otwórz interfejs WWW z urządzenia w sieci lokalnej."
+    "setup": "Wybierz pakiet w GitHub Releases, uruchom demona i otwórz interfejs WWW z urządzenia w sieci lokalnej.",
+    "overview": "Uruchom eMuleBB Rust na komputerze lub domowym serwerze, na którym przechowujesz pliki. Wybierz foldery do udostępnienia i dodaj pliki do kolejki pobierania. Możesz potem zamknąć przeglądarkę, bo pobieranie i udostępnianie plików z biblioteki trwa, dopóki demon działa na urządzeniu.",
+    "operation": "W sieci eD2K wyszukiwanie korzysta z indeksów serwerów, a Kad pozwala znajdować pliki i źródła w sieci rozproszonej. Interfejs WWW służy do sprawdzania kolejki i zarządzania udostępnianymi folderami, a API REST z uwierzytelnianiem przydaje się do automatyzacji i integracji z innymi narzędziami.",
+    "getting_started": "W GitHub Releases wybierz pakiet odpowiedni dla systemu operacyjnego i architektury procesora urządzenia, na którym będzie pracować demon. Przy pierwszym uruchomieniu wskaż miejsca na pliki tymczasowe i ukończone pobrania, sprawdź ilość wolnego miejsca i otwórz interfejs WWW z urządzenia w zaufanej sieci lokalnej."
   },
   "nl": {
     "heading": "De universele eMule-daemon",
@@ -241,7 +328,10 @@
     "usage": "Zoek, download en deel bestanden via je browser of de REST-API met authenticatie.",
     "platform_title": "Waar draait het?",
     "platforms": "Android, Windows, Linux en macOS, met opties voor NAS en Linux op IBM Z.",
-    "setup": "Kies het pakket op GitHub Releases, start de daemon en open de webinterface vanaf je lokale netwerk."
+    "setup": "Kies het pakket op GitHub Releases, start de daemon en open de webinterface vanaf je lokale netwerk.",
+    "overview": "De daemon draait op het apparaat waar de bestanden staan, bijvoorbeeld een pc of een geschikte NAS. Via een browser op een ander apparaat in hetzelfde netwerk kun je de overdrachten beheren.",
+    "operation": "Je kunt de browser sluiten zodra de downloads lopen. Zolang de daemon actief blijft, gaan downloads door en blijven gedeelde mappen beschikbaar, ook als je een grote verzameling bestanden deelt.",
+    "getting_started": "Controleer het besturingssysteem en de processorarchitectuur van het apparaat waarop de daemon gaat draaien. Open na het opstarten de WebUI, kies waar je downloads worden opgeslagen en voeg de mappen toe die je wilt delen."
   },
   "nn": {
     "heading": "Den universelle eMule-daemonen",
@@ -249,7 +339,10 @@
     "usage": "Søk etter, last ned og del filer frå nettlesaren eller via det autentiserte REST-API-et.",
     "platform_title": "Kvar køyrer han?",
     "platforms": "Android, Windows, Linux og macOS, med alternativ for NAS og Linux på IBM Z.",
-    "setup": "Vel pakke på GitHub Releases, start daemonen og opne WebUI frå eininga på lokalnettet."
+    "setup": "Vel pakke på GitHub Releases, start daemonen og opne WebUI frå eininga på lokalnettet.",
+    "overview": "Nedlastingane og dei delte filene blir liggjande på maskina som køyrer tenesta. Du kan følgje med på køen frå ei anna eining utan å kopiere biblioteket dit.",
+    "operation": "Så lenge tenesta køyrer, held nedlasting og deling av store samlingar via eD2K og Kad fram jamvel når nettlesaren er lukka. Bruk nettgrensesnittet til manuell styring og det autentiserte REST-API-et til å automatisere oppgåver som går att.",
+    "getting_started": "Vel pakken som høver til operativsystemet og prosessorarkitekturen på maskina der tenesta skal køyre. Start tenesta første gongen på eit lokalnett du stolar på, og vel mapper der tenesta har skrivetilgang og nok ledig plass."
   },
   "ro": {
     "heading": "Daemonul universal eMule",
@@ -257,7 +350,10 @@
     "usage": "Caută, descarcă și partajează fișiere din browser sau prin API-ul REST cu autentificare.",
     "platform_title": "Unde poate rula",
     "platforms": "Android, Windows, Linux și macOS, cu opțiuni pentru NAS și Linux pe IBM Z.",
-    "setup": "Alege pachetul din GitHub Releases, pornește daemonul și deschide WebUI de pe un dispozitiv din rețeaua locală."
+    "setup": "Alege pachetul din GitHub Releases, pornește daemonul și deschide WebUI de pe un dispozitiv din rețeaua locală.",
+    "overview": "Descărcările și biblioteca partajată rămân pe dispozitivul care găzduiește serviciul. Poți verifica lista de descărcări de pe alt dispozitiv fără să copiezi fișierele acolo.",
+    "operation": "Cât timp serviciul rulează, descărcările și partajarea colecțiilor mari pe eD2K și Kad continuă chiar și după închiderea browserului. Folosește interfața web pentru control manual și API-ul REST cu autentificare pentru sarcinile repetitive.",
+    "getting_started": "Alege un pachet compatibil cu sistemul de operare și arhitectura procesorului dispozitivului pe care va rula serviciul. Pornește serviciul prima dată într-o rețea locală de încredere și alege directoare în care serviciul poate scrie și care au suficient spațiu liber."
   },
   "sl": {
     "heading": "Univerzalni demon eMule",
@@ -265,7 +361,10 @@
     "usage": "Iščite, prenašajte in delite datoteke v brskalniku ali prek overjenega vmesnika REST API.",
     "platform_title": "Kje deluje",
     "platforms": "Android, Windows, Linux in macOS ter možnosti za NAS in Linux na IBM Z.",
-    "setup": "Izberite paket na GitHub Releases, zaženite demona in odprite spletni vmesnik iz lokalnega omrežja."
+    "setup": "Izberite paket na GitHub Releases, zaženite demona in odprite spletni vmesnik iz lokalnega omrežja.",
+    "overview": "Prenesene datoteke in zbirka v skupni rabi ostanejo v napravi, v kateri teče storitev. Čakalno vrsto lahko spremljate z druge naprave, ne da bi nanjo kopirali datoteke.",
+    "operation": "Dokler storitev teče, se prenos datotek in deljenje velikih zbirk prek eD2K in Kad nadaljujeta tudi po zaprtju brskalnika. Spletni vmesnik uporabite za ročni nadzor, REST API s preverjanjem pristnosti pa za avtomatizacijo ponavljajočih se opravil.",
+    "getting_started": "Paket izberite glede na operacijski sistem in arhitekturo procesorja naprave, v kateri bo tekla storitev. Ob prvem zagonu uporabite zaupanja vredno lokalno omrežje ter izberite mape, v katere ima storitev dovoljenje za pisanje in kjer je dovolj prostora."
   },
   "sq": {
     "heading": "Shërbimi universal eMule",
@@ -273,7 +372,10 @@
     "usage": "Kërkoni, shkarkoni dhe ndani skedarë nga shfletuesi ose përmes API-së REST me autentikim.",
     "platform_title": "Ku punon",
     "platforms": "Android, Windows, Linux dhe macOS, me mundësi edhe për NAS dhe Linux në IBM Z.",
-    "setup": "Zgjidhni paketën në GitHub Releases, nisni shërbimin dhe hapni ndërfaqen web nga rrjeti lokal."
+    "setup": "Zgjidhni paketën në GitHub Releases, nisni shërbimin dhe hapni ndërfaqen web nga rrjeti lokal.",
+    "overview": "Shkarkimet dhe biblioteka e përbashkët qëndrojnë në pajisjen ku punon shërbimi. Mund ta kontrolloni radhën e shkarkimeve nga një pajisje tjetër pa i kopjuar skedarët atje.",
+    "operation": "Për sa kohë që shërbimi punon, shkarkimet dhe ndarja e koleksioneve të mëdha në rrjetet eD2K dhe Kad vazhdojnë edhe kur mbyllni shfletuesin. Përdorni ndërfaqen web për kontroll manual dhe API-në REST me autentikim për automatizimin e detyrave të përsëritura.",
+    "getting_started": "Zgjidhni paketën sipas sistemit operativ dhe arkitekturës së procesorit të pajisjes ku do të punojë shërbimi. Niseni për herë të parë në një rrjet lokal të besuar dhe zgjidhni dosje ku shërbimi ka leje shkrimi dhe hapësirë të mjaftueshme të lirë."
   },
   "sv": {
     "heading": "Den universella eMule-daemonen",
@@ -281,7 +383,10 @@
     "usage": "Sök efter, hämta och dela filer via webbläsaren eller ett autentiserat REST-API.",
     "platform_title": "Var den kan köras",
     "platforms": "Android, Windows, Linux och macOS, med alternativ för NAS och Linux på IBM Z.",
-    "setup": "Välj paket på GitHub Releases, starta daemonen och öppna webbgränssnittet från en enhet i det lokala nätverket."
+    "setup": "Välj paket på GitHub Releases, starta daemonen och öppna webbgränssnittet från en enhet i det lokala nätverket.",
+    "overview": "Nedladdningarna och de delade filerna ligger kvar på den enhet som kör tjänsten. Du kan följa kön från en annan enhet utan att kopiera biblioteket dit.",
+    "operation": "Så länge tjänsten körs fortsätter hämtning och delning av stora samlingar via eD2K och Kad, även när webbläsaren är stängd. Använd webbgränssnittet för manuell styrning och det autentiserade REST-API:et för att automatisera återkommande uppgifter.",
+    "getting_started": "Välj paketet som matchar operativsystemet och processorarkitekturen på enheten där tjänsten ska köras. Starta tjänsten första gången i ett betrott lokalt nätverk och välj mappar där tjänsten har skrivrättigheter och tillräckligt ledigt utrymme."
   },
   "tr": {
     "heading": "Evrensel eMule arka plan hizmeti",
@@ -289,7 +394,10 @@
     "usage": "Tarayıcıdan ya da kimlik doğrulamalı REST API üzerinden dosya arayın, indirin ve paylaşın.",
     "platform_title": "Nerede çalışır?",
     "platforms": "Android, Windows, Linux ve macOS için paketler, ayrıca NAS ve IBM Z üzerinde Linux için seçenekler vardır.",
-    "setup": "GitHub Releases üzerinden paketi seçin, hizmeti başlatın ve yerel ağdaki bir cihazdan WebUI’yi açın."
+    "setup": "GitHub Releases üzerinden paketi seçin, hizmeti başlatın ve yerel ağdaki bir cihazdan WebUI’yi açın.",
+    "overview": "eMuleBB Rust’ı dosyalarınızı saklayacak bilgisayarda veya ev sunucusunda çalıştırın. Büyük bir arşivden paylaşmak istediğiniz klasörleri seçip indirmeleri sıraya aldıktan sonra tarayıcıyı kapatabilirsiniz. Hizmet ana cihazda açık kaldığı sürece indirme ve paylaşım siz başında olmasanız da devam eder.",
+    "operation": "eD2K araması sunucuların tuttuğu dizinlerden yararlanır, Kad ise dosyaları ve kaynakları dağıtık bir ağ üzerinden bulur. İndirme kuyruğunu ve paylaşılan klasörleri WebUI’den yönetin, betiklerle otomasyon veya araç entegrasyonu için kimlik doğrulamalı REST API’yi kullanın.",
+    "getting_started": "GitHub Releases’ta hizmeti çalıştıracak cihazın işletim sistemine ve işlemci mimarisine uygun paketi seçin. İlk çalıştırmada geçici ve tamamlanmış dosyaların nereye kaydedileceğini belirleyin, boş alanı kontrol edin ve WebUI’yi güvendiğiniz bir yerel ağdaki cihazdan açın."
   },
   "uk": {
     "heading": "Універсальний демон eMule",
@@ -297,7 +405,10 @@
     "usage": "Шукайте, завантажуйте й роздавайте файли через браузер або REST API з автентифікацією.",
     "platform_title": "Де працює",
     "platforms": "Є пакунки для Android, Windows, Linux і macOS, а також варіанти для NAS та Linux на IBM Z.",
-    "setup": "Виберіть пакунок на GitHub Releases, запустіть демон і відкрийте вебінтерфейс із пристрою в локальній мережі."
+    "setup": "Виберіть пакунок на GitHub Releases, запустіть демон і відкрийте вебінтерфейс із пристрою в локальній мережі.",
+    "overview": "Запускайте eMuleBB Rust на комп’ютері або домашньому сервері, де зберігаються файли. Виберіть, якими папками з великої бібліотеки ділитися, і додайте завантаження до черги. Браузер можна закрити, адже завантаження й роздача триватимуть, доки демон працює на цьому пристрої.",
+    "operation": "Пошук eD2K використовує індекси серверів, а Kad допомагає знаходити файли й джерела в розподіленій мережі. У вебінтерфейсі можна стежити за чергою завантажень і керувати спільними папками, а REST API з автентифікацією дає змогу автоматизувати ці дії за допомогою скриптів.",
+    "getting_started": "У GitHub Releases виберіть пакунок для операційної системи й архітектури процесора пристрою, де працюватиме демон. Під час першого запуску вкажіть папки для тимчасових і вже завантажених файлів, перевірте вільне місце та відкрийте вебінтерфейс із пристрою в довіреній локальній мережі."
   },
   "ug_cn": {
     "heading": "ئۇنىۋېرسال eMule ئارقا سۇپا مۇلازىمىتى",
@@ -305,7 +416,10 @@
     "usage": "توركۆرگۈ ياكى دەلىللەنگەن REST API ئارقىلىق ھۆججەت ئىزدەڭ، چۈشۈرۈڭ ۋە ھەمبەھىرلەڭ.",
     "platform_title": "ئىشلەيدىغان ئۈسكۈنىلەر",
     "platforms": "Android، Windows، Linux ۋە macOS قا بوغچا بار؛ NAS ۋە IBM Z دىكى Linux قا تاللاشلار بار.",
-    "setup": "GitHub Releases دىن بوغچىنى تاللاڭ، مۇلازىمەتنى قوزغىتىڭ، ئاندىن يەرلىك توردىن WebUI نى ئېچىڭ."
+    "setup": "GitHub Releases دىن بوغچىنى تاللاڭ، مۇلازىمەتنى قوزغىتىڭ، ئاندىن يەرلىك توردىن WebUI نى ئېچىڭ.",
+    "overview": "eMuleBB Rust نى ھۆججەتلىرىڭىز ساقلىنىدىغان كومپيۇتېر ياكى ئائىلە مۇلازىمېتىرىدا قوزغىتىڭ. چوڭ ھۆججەت توپلىمىدىن ھەمبەھىرلەيدىغان قىسقۇچلارنى تاللاپ، چۈشۈرۈشنى باشلىغاندىن كېيىن توركۆرگۈنى ياپسىڭىزمۇ بولىدۇ، چۈنكى مۇلازىمەت ئىشلەپ تۇرسىلا چۈشۈرۈش ۋە ھەمبەھىرلەش داۋاملىشىدۇ.",
+    "operation": "eD2K مۇلازىمېتىرلارنىڭ ھۆججەت تىزىملىكىدىن ئىزدەيدۇ، Kad بولسا تارقاق تور ئارقىلىق ھۆججەت ۋە مەنبە تاپىدۇ. چۈشۈرۈش ھالىتىنى كۆرۈش ۋە ھەمبەھىر قىسقۇچلارنى باشقۇرۇش ئۈچۈن WebUI نى ئېچىڭ، بۇ ئىشلارنى سىكرىپت ئارقىلىق ئاپتوماتلاشتۇرۇش ئۈچۈن سالاھىيەت دەلىللەش تەلەپ قىلىدىغان REST API نى ئىشلىتىڭ.",
+    "getting_started": "GitHub Releases دىن مۇلازىمەتنى ئىجرا قىلىدىغان ئۈسكۈنىنىڭ مەشغۇلات سىستېمىسى ۋە بىر تەرەپ قىلغۇچ قۇرۇلمىسىغا ماس كېلىدىغان بوغچىنى تاللاڭ. تۇنجى قېتىم قوزغاتقاندا ۋاقىتلىق ۋە چۈشۈرۈپ بولغان ھۆججەتلەرنىڭ ساقلاش ئورنىنى بەلگىلەپ، بوش ئورۇننى تەكشۈرۈڭ، ئاندىن ئىشەنچلىك يەرلىك توردىكى ئۈسكۈنىدىن WebUI نى ئېچىڭ."
   },
   "ca_valencia": {
     "heading": "El dimoni universal d’eMule",
@@ -313,7 +427,10 @@
     "usage": "Busca, baixa i compartix fitxers des del navegador o amb l’API REST autenticada.",
     "platform_title": "On funciona",
     "platforms": "Android, Windows, Linux i macOS, amb opcions per a NAS i Linux en IBM Z.",
-    "setup": "Tria el paquet a GitHub Releases, inicia el dimoni i obri la interfície web des de la xarxa local."
+    "setup": "Tria el paquet a GitHub Releases, inicia el dimoni i obri la interfície web des de la xarxa local.",
+    "overview": "El servici funciona en el dispositiu que guarda els fitxers, com ara un ordinador o un NAS compatible. Pots deixar-lo en marxa i gestionar les transferències des del navegador d’un altre dispositiu de la mateixa xarxa.",
+    "operation": "Si tanques el navegador, les baixades continuen i les carpetes compartides seguixen disponibles mentres el servici estiga en marxa. Així pots compartir una col·lecció gran sense deixar la interfície oberta.",
+    "getting_started": "Comprova el sistema operatiu i l’arquitectura del dispositiu que executarà el servici. Quan l’hages iniciat, obri la WebUI, tria on guardar les baixades i afig les carpetes que vols compartir."
   },
   "ca_valencia_racv": {
     "heading": "El dimoni universal d’eMule",
@@ -321,7 +438,10 @@
     "usage": "Busca, descarrega i compartix archius des del navegador o en l’API REST autenticada.",
     "platform_title": "A ón funciona",
     "platforms": "Android, Windows, Linux i macOS, en opcions per a NAS i Linux en IBM Z.",
-    "setup": "Tria el paquet en GitHub Releases, inicia el dimoni i obri l’interfície web des de la ret local."
+    "setup": "Tria el paquet en GitHub Releases, inicia el dimoni i obri l’interfície web des de la ret local.",
+    "overview": "El servici funciona en el dispositiu a on es guarden els archius, per eixemple un ordenador o un NAS compatible. Pots deixar-lo en marcha i gestionar les transferències des del navegador d’un atre dispositiu de la mateixa ret.",
+    "operation": "En tancar el navegador, les descàrregues continuen i les carpetes compartides seguixen disponibles mentres el servici estiga en marcha. Aixina pots compartir una colecció gran d’archius sense deixar l’interfaç oberta.",
+    "getting_started": "Comprova el sistema operatiu i l’arquitectura del dispositiu que eixecutarà el servici. En acabant, obri la WebUI, tria a on guardar les descàrregues i afig les carpetes que vullgues compartir."
   },
   "vi": {
     "heading": "Dịch vụ eMule chạy nền đa nền tảng",
@@ -329,7 +449,10 @@
     "usage": "Tìm, tải xuống và chia sẻ tệp qua trình duyệt hoặc REST API có xác thực.",
     "platform_title": "Chạy ở đâu",
     "platforms": "Có gói cho Android, Windows, Linux và macOS, cùng các lựa chọn cho NAS và Linux trên IBM Z.",
-    "setup": "Chọn gói ở GitHub Releases, khởi động dịch vụ rồi mở WebUI bằng trình duyệt trên mạng nội bộ."
+    "setup": "Chọn gói ở GitHub Releases, khởi động dịch vụ rồi mở WebUI bằng trình duyệt trên mạng nội bộ.",
+    "overview": "Hãy chạy eMuleBB Rust trên máy tính hoặc máy chủ gia đình dùng để lưu tệp. Sau khi chọn các thư mục muốn chia sẻ trong kho tệp và đưa nội dung vào hàng đợi tải xuống, bạn có thể đóng trình duyệt. Việc tải và chia sẻ vẫn tiếp tục chừng nào dịch vụ còn chạy trên máy chủ.",
+    "operation": "Tìm kiếm qua eD2K dựa vào chỉ mục tệp của các máy chủ, còn Kad tìm tệp và nguồn tải qua một mạng phân tán. Dùng WebUI để theo dõi hàng đợi và quản lý thư mục chia sẻ, hoặc dùng REST API có xác thực để tự động hóa các thao tác từ tập lệnh.",
+    "getting_started": "Trên GitHub Releases, chọn gói phù hợp với hệ điều hành và kiến trúc bộ xử lý của máy sẽ chạy dịch vụ. Khi khởi động lần đầu, chọn nơi chứa tệp tạm và tệp đã tải xong, kiểm tra dung lượng trống rồi mở WebUI từ một thiết bị trên mạng nội bộ đáng tin cậy."
   },
   "zh_cn": {
     "heading": "通用 eMule 后台服务",
@@ -337,7 +460,10 @@
     "usage": "通过浏览器搜索、下载和共享文件，也可使用需要认证的 REST API 进行自动化操作。",
     "platform_title": "可以在哪里运行",
     "platforms": "支持 Android、Windows、Linux 和 macOS，并提供适合 NAS 和 IBM Z 上 Linux 的版本。",
-    "setup": "从 GitHub Releases 选择适合设备的安装包，启动服务，再用同一局域网中的浏览器打开 WebUI。"
+    "setup": "从 GitHub Releases 选择适合设备的安装包，启动服务，再用同一局域网中的浏览器打开 WebUI。",
+    "overview": "把 eMuleBB Rust 装在实际保存文件的电脑或家用服务器上。即使文件库很大，也可以只选择想共享的文件夹。启动下载后可以关闭浏览器，只要主机上的后台服务仍在运行，下载和共享就会继续。",
+    "operation": "eD2K 通过服务器提供的文件索引进行搜索，Kad 则通过分布式网络查找文件和下载来源。在 WebUI 中可以查看下载队列和管理共享文件夹，需要通过脚本自动化或接入其他工具时，可以使用需要认证的 REST API。",
+    "getting_started": "在 GitHub Releases 中根据运行设备的操作系统和处理器架构选择软件包。首次启动时，为临时文件和已下载完成的文件指定存放位置，检查磁盘剩余空间，再从可信局域网中的设备打开 WebUI。"
   },
   "zh_tw": {
     "heading": "通用 eMule 背景服務",
@@ -345,6 +471,9 @@
     "usage": "可用瀏覽器搜尋、下載和分享檔案，也可透過需要驗證的 REST API 自動操作。",
     "platform_title": "可在哪裡執行",
     "platforms": "支援 Android、Windows、Linux 和 macOS，也有適合 NAS 和 IBM Z 上 Linux 的版本。",
-    "setup": "從 GitHub Releases 選擇適合裝置的套件，啟動服務，再用同一區域網路中的瀏覽器開啟 WebUI。"
+    "setup": "從 GitHub Releases 選擇適合裝置的套件，啟動服務，再用同一區域網路中的瀏覽器開啟 WebUI。",
+    "overview": "把 eMuleBB Rust 安裝在實際存放檔案的電腦或家用伺服器上。即使有大量檔案，也可以只挑選要分享的資料夾。開始下載後就能關閉瀏覽器，只要主機上的背景服務仍在執行，下載和分享就會繼續。",
+    "operation": "eD2K 利用伺服器的檔案索引搜尋，Kad 則透過分散式網路尋找檔案和下載來源。用 WebUI 查看下載佇列和管理分享的資料夾，也可以用需要驗證的 REST API，透過指令碼自動化或串接其他工具。",
+    "getting_started": "到 GitHub Releases，依執行裝置的作業系統和處理器架構選擇套件。初次啟動時，設定暫存檔案和下載完成檔案的存放位置，確認有足夠的空間，再從受信任的區域網路裝置開啟 WebUI。"
   }
 }

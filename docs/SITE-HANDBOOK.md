@@ -111,6 +111,9 @@ documentation rather than expanding the homepage.
   control, available platform families, and how to start. It may link to GitHub Releases and the Rust product docs, but must not contain
   versions, beta targets, ETAs, nightly status, or other release-cycle claims.
   Future Rust status changes are made only in canonical English surfaces.
+- Use visible paragraphs in the existing overview, features, and guide sections to explain what the daemon does,
+  how downloads and sharing continue when the browser closes and the daemon stays running, and how to choose a
+  package and complete the first launch.
 - Completed locale pages use `index,follow`.
 - `/languages/` is the indexable language selector and is included in
   `sitemap.xml`. It uses a self-canonical URL and has no locale alternates.
