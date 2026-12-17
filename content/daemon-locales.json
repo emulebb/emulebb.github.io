@@ -10,6 +10,7 @@
   "eu": {
     "heading": "eMule zerbitzu unibertsala",
     "summary": "eMuleBB Rust atzeko planoan dabil eD2K eta Kad sareetako bezero gisa.",
+    "description": "eMuleBB Rust atzeko planoan dabil eD2K eta Kad sareetan. Kudeatu deskargak eta partekatu fitxategi-bilduma handiak nabigatzailetik.",
     "usage": "Bilatu eta deskargatu fitxategiak eta partekatu karpetak nabigatzailetik edo autentifikatutako REST APIaren bidez.",
     "platform_title": "Non exekutatu",
     "platforms": "Android, Windows, Linux eta macOS, baita NAS eta IBM Z sistemak ere.",
@@ -50,6 +51,7 @@
   "el": {
     "heading": "Η καθολική υπηρεσία eMule",
     "summary": "Το eMuleBB Rust εκτελείται στο παρασκήνιο ως πελάτης των δικτύων eD2K και Kad.",
+    "description": "Το eMuleBB Rust εκτελείται στο παρασκήνιο για eD2K και Kad. Διαχειριστείτε λήψεις και μοιραστείτε μεγάλες συλλογές αρχείων από τον περιηγητή.",
     "usage": "Αναζητήστε, κατεβάστε και μοιραστείτε αρχεία από τον περιηγητή ή μέσω του REST API με έλεγχο ταυτότητας.",
     "platform_title": "Συσκευές και συστήματα",
     "platforms": "Android, Windows, Linux και macOS, καθώς και NAS και Linux σε IBM Z.",
@@ -210,6 +212,7 @@
   "de": {
     "heading": "Der universelle eMule-Daemon",
     "summary": "eMuleBB Rust läuft als Hintergrunddienst und ist ein Client für die Netze eD2K und Kad.",
+    "description": "eMuleBB Rust ist ein Daemon für eD2K und Kad. Teile große Dateisammlungen dauerhaft und verwalte unbeaufsichtigte Downloads im Browser.",
     "usage": "Dateien lassen sich im Browser suchen, herunterladen und freigeben. Für Skripte gibt es eine authentifizierte REST-API.",
     "platform_title": "Wo der Daemon läuft",
     "platforms": "Pakete gibt es für Android, Windows, Linux und macOS. Dazu kommen NAS-Container und Linux auf IBM Z.",
@@ -218,6 +221,7 @@
   "fr": {
     "heading": "Le démon eMule universel",
     "summary": "eMuleBB Rust tourne en arrière-plan comme client des réseaux eD2K et Kad.",
+    "description": "eMuleBB Rust est un démon pour eD2K et Kad. Partagez de grandes collections de fichiers et gérez les téléchargements sans surveillance depuis le navigateur.",
     "usage": "Recherchez, téléchargez et partagez des fichiers depuis le navigateur ou via l’API REST avec authentification.",
     "platform_title": "Où l’exécuter",
     "platforms": "Des paquets sont disponibles pour Android, Windows, Linux et macOS, avec des options pour NAS et Linux sur IBM Z.",

@@ -1,7 +1,7 @@
 # eMuleBB website
 
 Public home of [eMuleBB Rust](https://github.com/emulebb/emulebb-rust), the
-universal eMule daemon for eD2K and Kad. The site directs users to nightly
+universal eMule daemon for eD2K and Kad. The site directs users to Stable and Nightly
 downloads, first launch, the REST API, and the contributor guide.
 
 [Visit the website](https://emulebb.org/) · [Read the site handbook](docs/SITE-HANDBOOK.md)

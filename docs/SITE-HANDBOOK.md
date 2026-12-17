@@ -4,7 +4,7 @@ This handbook is the maintainer contract for the public eMule broadband edition
 site at `https://emulebb.org/`.
 
 The site introduces eMuleBB Rust, the universal eMule daemon, and directs
-readers to nightly builds, product guides, and the source. See the
+readers to Stable releases, Nightly testing, product guides, and the source. See the
 [shared public-presence contract](https://github.com/emulebb/emulebb-tooling/blob/main/docs/reference/PUBLIC-PRESENCE-CONTRACT.md)
 for the product message and repository roles.
 
@@ -62,9 +62,8 @@ Rules:
   automation, or release sections. Link to the product docs instead.
 - Homepage proof may highlight only landed, documented, passed,
   release-proven, or otherwise source-confirmed behavior.
-- MFC feature copy must be labeled as stable shipped capability, not active
-  broad development. Rust capability claims must be nightly beta-channel
-  specific and evidence-bound.
+- Present MFC as the Windows archive. Tie Rust capability claims to the relevant
+  Stable release, Nightly test, or documented operating scope.
 - Open, deferred, exploratory, or future backlog items must not be presented as
   shipped homepage features.
 - Future-facing items must stay out of homepage feature copy.
@@ -114,7 +113,7 @@ documentation rather than expanding the homepage.
   Future Rust status changes are made only in canonical English surfaces.
 - Completed locale pages use `index,follow`.
 - `/languages/` is the indexable language selector and is included in
-  `sitemap.xml`.
+  `sitemap.xml`. It uses a self-canonical URL and has no locale alternates.
 - `/faq/` is the canonical English FAQ. Completed FAQ translations are
   published under selected locale directories: `/it/faq/`, `/es/faq/`,
   `/pt-br/faq/`, `/pt-pt/faq/`, `/fr/faq/`, `/de/faq/`, `/pl/faq/`,
@@ -165,6 +164,7 @@ Search/publishing rules:
 
 - The root `robots.txt` lists the website and Tooling documentation sitemaps.
 - `sitemap.xml` must include only complete, indexable pages.
+- Omit sitemap modification dates when per-page dates are unavailable.
 - Locale stubs and non-indexable compatibility chooser pages stay out of
   `sitemap.xml`.
 - Image metadata may reference only the exact approved public social card,
@@ -237,8 +237,7 @@ Run these checks before committing and pushing:
 ```powershell
 python -m pip install -r requirements.txt
 python ..\emulebb-tooling\helpers\public-presence.py validate
-$lastmod = ([regex]::Match((Get-Content -Raw sitemap.xml), '<lastmod>([^<]+)</lastmod>')).Groups[1].Value
-python tools\render_pages.py --lastmod $lastmod --check
+python tools\render_pages.py --check
 git diff --check
 ```
 

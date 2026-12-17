@@ -91,6 +91,7 @@
             "url": "{{ site_base_url }}/",
             "codeRepository": "https://github.com/emulebb/emulebb-rust",
             "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases",
+            {% if content.software_version %}"softwareVersion": {{ content.software_version | tojson }},{% endif %}
             "softwareHelp": "{{ content.product_docs_url }}",
             "description": {{ content.structured_description | tojson }},
             "publisher": {"@id": "{{ site_base_url }}/#organization"}

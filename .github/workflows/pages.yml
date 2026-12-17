@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: emulebb/emulebb-tooling
-          ref: aaa44e225ffb672a1742ebdf4327cd39d5e5b480
+          ref: 53129863251bf66189aa7d7e82eb9d2190396ffa
           path: repos/emulebb-tooling
           persist-credentials: false
 
@@ -68,17 +68,14 @@ jobs:
 
       - name: Check committed generated pages
         run: |
-          committed_lastmod="$(grep -m1 -o '<lastmod>[^<]*' sitemap.xml | cut -d '>' -f2)"
           python -B tools/render_pages.py \
             --contract ../emulebb-tooling/manifests/public-presence.v1.json \
-            --lastmod "$committed_lastmod" \
             --check
 
       - name: Render clean site artifact
         run: |
           python -B tools/render_pages.py \
             --contract ../emulebb-tooling/manifests/public-presence.v1.json \
-            --lastmod "$(date -u +%F)" \
             --workspace-output-root "$EMULEBB_WORKSPACE_OUTPUT_ROOT" \
             --output-root "$EMULEBB_WORKSPACE_OUTPUT_ROOT/artifacts/public-presence/${{ github.run_id }}-${{ github.run_attempt }}/site"
 

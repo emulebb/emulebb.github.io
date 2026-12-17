@@ -53,10 +53,9 @@ edition. Everything below is this repo's local deltas only.
   `..\emulebb-tooling\helpers\pages-site-tools.py`.
 - Use `python -m pip install -r requirements.txt` when the local Python
   environment does not already have the renderer dependencies.
-- Use `python tools\render_pages.py --lastmod YYYY-MM-DD` to regenerate static
-  pages and `python tools\render_pages.py --lastmod YYYY-MM-DD --check` to
-  confirm committed HTML is up to date with the templates and public-presence
-  contract.
+- Use `python tools\render_pages.py` to regenerate static pages and add `--check`
+  to confirm the tracked output matches the templates and public-presence
+  contract. Pass `--contract` when working with a coordinated Tooling checkout.
 - The supported manager stages deployment artifacts below inherited
   `EMULEBB_WORKSPACE_OUTPUT_ROOT`; the renderer refuses source-local staging.
   `--capabilities` advertises the supported output protocol without writing.
