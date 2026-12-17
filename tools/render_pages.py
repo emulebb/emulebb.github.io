@@ -956,6 +956,11 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
     localized = json.loads((root / "content" / "daemon-locales.json").read_text(encoding="utf-8"))
     if set(localized) != {page.key for page in PAGES if page.key != "en"}:
         raise ValueError("Daemon copy must cover every existing non-English homepage")
+    for locale, copy in localized.items():
+        for field in ("overview", "operation", "getting_started"):
+            paragraph = copy.get(field)
+            if not isinstance(paragraph, str) or not paragraph.strip():
+                raise ValueError(f"Daemon copy for {locale!r} needs a non-empty {field!r} paragraph")
 
     for page in PAGES:
         content = CONTENT[page.key]
@@ -1124,6 +1129,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
             "eyebrow": "eMuleBB Rust",
             "h1": copy["heading"],
             "lead": summary,
+            "detail": copy["overview"],
             "install": "GitHub Releases",
             "primary_href": RUST_RELEASES_URL,
             "source": nav_labels[3],
@@ -1135,10 +1141,12 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
         }
         content["proof"] = {
             **s("", nav_labels[1], copy["usage"]),
+            "detail": copy["operation"],
             "cards": [],
         }
         content["docs"] = {
             **s("", nav_labels[3], copy["setup"]),
+            "detail": copy["getting_started"],
             "links": [
                 {"href": ANDROID_PAGE.url, "title": "Android"},
                 {"href": f"{SITE_BASE_URL}/windows-32-bit/", "title": "Windows 10 · x86"},
