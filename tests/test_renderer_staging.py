@@ -120,6 +120,20 @@ class RendererStagingTests(unittest.TestCase):
         self.assertEqual(len(renderer.PAGES), 44)
         self.assertEqual(len(renderer.FAQ_PAGES), 16)
         self.assertEqual(len(outputs), 78)
+        locale_copy = json.loads((root / "content" / "daemon-locales.json").read_text(encoding="utf-8"))
+        for page in renderer.PAGES:
+            if page.key == "en":
+                continue
+            rendered = outputs[page.output_path]
+            for field, section in (
+                ("overview", '<section class="hero">'),
+                ("operation", '<section class="section proof" id="proof">'),
+                ("getting_started", '<section class="section docs" id="docs">'),
+            ):
+                with self.subTest(locale=page.key, field=field):
+                    paragraph = locale_copy[page.key][field]
+                    content = rendered.partition(section)[2].partition("</section>")[0]
+                    self.assertIn(f"<p>{paragraph}</p>", html.unescape(content))
         platforms = renderer.platform_catalog(root)
         self.assertEqual(len(platforms), 14)
         for slug in platforms:
