@@ -1059,10 +1059,21 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         **s("Downloads and setup", "Download eMuleBB Rust for your platform",
                             "Choose the device that will run the daemon, then pick the package for its operating system "
                             "and CPU. GitHub Releases lists the available packages and SHA-256 checksums."),
-                        "download": {"href": RUST_RELEASES_URL, "label": "Browse eMuleBB Rust releases"},
-                        "platforms": [
-                            {"href": page.url, "title": item["heading"], "text": item["asset"]}
-                            for page, item in zip(platform_pages(platforms), platforms.values(), strict=True)
+                        "download": {"href": RUST_RELEASES_URL, "label": "GitHub Releases"},
+                        "platform_groups": [
+                            {
+                                "title": title,
+                                "platforms": [
+                                    {"href": f"{SITE_BASE_URL}/{slug}/",
+                                     "title": item["download_label"], "text": item["download_detail"]}
+                                    for slug, item in platforms.items() if item["download_group"] == group
+                                ],
+                            }
+                            for group, title in (
+                                ("mobile", "Phones and TV"),
+                                ("desktop", "Desktop and Linux"),
+                                ("servers", "Servers, NAS and routers"),
+                            )
                         ],
                         "links": [
                             {

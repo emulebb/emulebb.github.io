@@ -7,7 +7,7 @@
 <meta content="#0b1016" name="theme-color"/>
 <meta content="{{ content.description }}" name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="{{ content.heading }}" property="og:title"/>
+<meta content="{{ content.title }} | eMuleBB Rust" property="og:title"/>
 <meta content="{{ content.description }}" property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="{{ page.url }}" property="og:url"/>
@@ -26,7 +26,7 @@
 <link href="{{ page.url }}" hreflang="x-default" rel="alternate"/>
 <link href="{{ site_base_url }}/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="{{ page.favicon_href }}" rel="icon" type="image/x-icon"/>
-<title>{{ content.heading }} | eMuleBB Rust</title>
+<title>{{ content.title }} | eMuleBB Rust</title>
 <link href="{{ pico_cdn }}" rel="stylesheet"/>
 <link href="{{ page.stylesheet_href }}" rel="stylesheet"/>
 <script type="application/ld+json">
@@ -58,17 +58,21 @@
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>{{ content.heading }}</h1>
 <p class="lead">{{ content.lead }}</p>
-<div class="actions"><a class="button primary" href="{{ content.release_url }}">Download on GitHub</a></div>
+<div class="actions"><a class="button primary" href="{{ content.release_url }}">GitHub Releases</a></div>
 </section>
 <section class="section platform-content">
 <h2>Choose the package</h2>
-<p>Look for <strong>{{ content.asset }}</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
-<h2>Get started</h2>
+<p>Look for <strong>{{ content.asset }}</strong> in the release assets.</p>
+<p>{{ content.compatibility }}</p>
+<h2>{{ content.usage_heading }}</h2>
+<p>{{ content.usage }}</p>
+<h2>First launch</h2>
 <ol>
 {% for step in content.steps %}<li>{{ step }}</li>
 {% endfor %}</ol>
-<p>{{ content.note }}</p>
-<p><a href="{{ content.guide_url }}">Read the full platform setup guide</a></p>
+<h2>Keep eMuleBB running</h2>
+<p>{{ content.operation }}</p>
+<p><a href="{{ content.guide_url }}">Full setup guide</a></p>
 {% if content.external_setup_url %}
 <p><a href="{{ content.external_setup_url }}">Device setup walkthrough on eMule Today</a></p>
 {% endif -%}

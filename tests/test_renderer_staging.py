@@ -136,24 +136,43 @@ class RendererStagingTests(unittest.TestCase):
                     self.assertIn(f"<p>{paragraph}</p>", html.unescape(content))
         platforms = renderer.platform_catalog(root)
         self.assertEqual(len(platforms), 14)
-        for slug in platforms:
+        home = outputs[Path("index.html")]
+        downloads = home.partition('<table class="platform-downloads"')[2].partition("</table>")[0]
+        self.assertEqual(downloads.count('scope="rowgroup"'), 3)
+        platform_titles = []
+        platform_descriptions = []
+        for slug, item in platforms.items():
             with self.subTest(platform=slug):
                 page = outputs[Path(slug) / "index.html"]
                 self.assertIn(f'<link href="https://emulebb.org/{slug}/" rel="canonical"/>', page)
                 self.assertIn('id="primary-nav"', page)
                 self.assertIn('href="https://github.com/emulebb/emulebb-rust/releases"', page)
                 self.assertIn(f"<loc>https://emulebb.org/{slug}/</loc>", outputs[Path("sitemap.xml")])
+                self.assertEqual(downloads.count(f'href="https://emulebb.org/{slug}/"'), 1)
+                self.assertIn(f'GUIDE-DOWNLOADS-PLATFORMS/#{item["docs"]}">Full setup guide</a>', page)
+                self.assertNotIn("/releases/tag/", page)
+                self.assertNotIn("/releases/download/", page)
+                visible = html.unescape(page.partition("<main")[2].partition("</main>")[0])
+                for field in ("lead", "compatibility", "usage", "operation"):
+                    self.assertIn(f">{item[field]}</p>", visible)
+                title = f'{item["title"]} | eMuleBB Rust'
+                self.assertIn(f"<title>{html.escape(title)}</title>", page)
+                self.assertIn(item["description"], html.unescape(page))
+                platform_titles.append(title)
+                platform_descriptions.append(item["description"])
+        self.assertEqual(len(set(platform_titles)), len(platforms))
+        self.assertEqual(len(set(platform_descriptions)), len(platforms))
         android = outputs[Path("android/index.html")]
         self.assertIn('<link href="https://emulebb.org/android/" rel="canonical"/>', android)
-        self.assertIn("Download on GitHub", android)
+        self.assertIn(">GitHub Releases</a>", android)
         self.assertNotIn("/releases/download/", android)
         self.assertIn("Sitemap: https://emulebb.org/sitemap.xml", outputs[Path("robots.txt")])
         self.assertIn("Sitemap: https://emulebb.org/emulebb-tooling/sitemap.xml", outputs[Path("robots.txt")])
         self.assertEqual({key: value for key, value in renderer.FAQ_CONTENT.items() if key != "en"}, frozen)
         self.assertEqual({name: (root / name).read_bytes() for name in inputs}, inputs)
-        home = outputs[Path("index.html")]
         faq = outputs[Path("faq/index.html")]
         self.assertIn("Download on GitHub", home)
+        self.assertIn('href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a>', home)
         self.assertIn("Contribute to eMuleBB Rust", home)
         self.assertIn("The universal eMule daemon", home)
         self.assertIn("large libraries over eD2K and Kad", home)

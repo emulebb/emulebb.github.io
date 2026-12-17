@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Install eMuleBB Rust on Linux using DEB, RPM, Arch, Alpine, AppImage, or portable archives. Control eD2K and Kad from a browser." name="description"/>
+<meta content="Choose an eMuleBB Rust Linux package or portable build for your distro and CPU. Set up the daemon for headless eD2K and Kad transfers." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="eMule daemon for Linux" property="og:title"/>
-<meta content="Install eMuleBB Rust on Linux using DEB, RPM, Arch, Alpine, AppImage, or portable archives. Control eD2K and Kad from a browser." property="og:description"/>
+<meta content="eMule for Linux: Daemon Packages and Setup | eMuleBB Rust" property="og:title"/>
+<meta content="Choose an eMuleBB Rust Linux package or portable build for your distro and CPU. Set up the daemon for headless eD2K and Kad transfers." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/linux/" property="og:url"/>
 
@@ -26,11 +26,11 @@
 <link href="https://emulebb.org/linux/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule daemon for Linux | eMuleBB Rust</title>
+<title>eMule for Linux: Daemon Packages and Setup | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Install eMuleBB Rust on Linux using DEB, RPM, Arch, Alpine, AppImage, or portable archives. Control eD2K and Kad from a browser.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/linux/"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Choose an eMuleBB Rust Linux package or portable build for your distro and CPU. Set up the daemon for headless eD2K and Kad transfers.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/linux/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -62,19 +62,23 @@
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule daemon for Linux</h1>
-<p class="lead">Use the native package for your distro, or keep the standalone archive on a compatible system. x86_64 and ARM64 have the broadest package choice.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+<p class="lead">Run eMuleBB Rust on a Linux desktop or headless host. The daemon manages eD2K and Kad transfers and shares files from the host’s storage. The WebUI and REST API let you manage it from another device.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
 </section>
 <section class="section platform-content">
 <h2>Choose the package</h2>
-<p>Look for <strong>Linux DEB, RPM, Arch package, Alpine APK, AppImage or portable archive</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
-<h2>Get started</h2>
+<p>Look for <strong>Linux DEB, RPM, Arch package, Alpine APK, AppImage or portable archive</strong> in the release assets.</p>
+<p>Use a DEB, RPM, Arch package, Alpine APK, AppImage or archive listed for your CPU and distro. x86_64 and ARM64 have the broadest selection.</p>
+<h2>Native packages and portable builds</h2>
+<p>Pick a native package if your distro and CPU match the release’s package requirements. On a compatible system, an AppImage or archive can be useful for a portable layout. Check the distro and libc requirements before choosing, and keep the bundled WebUI with an extracted archive.</p>
+<h2>First launch</h2>
 <ol>
 <li>Match your CPU and distro to the release assets and verify the SHA-256 checksum.</li>
 <li>Launch the daemon with a writable profile. Open the WebUI on the host or from a browser on your network.</li>
 </ol>
-<p>A portable archive includes an adjacent WebUI directory. Keep the layout intact when moving or updating it.</p>
-<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Read the full platform setup guide</a></p>
+<h2>Keep eMuleBB running</h2>
+<p>For a native service, give its account write access to the profile and download directories. Verify that the intended storage is mounted before the daemon starts, then confirm the WebUI and a transfer after reboot.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Full setup guide</a></p>
 
 
 <h2>Related platforms</h2>

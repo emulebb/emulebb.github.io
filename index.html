@@ -205,70 +205,79 @@
 <h2>Download eMuleBB Rust for your platform</h2>
 <p>Choose the device that will run the daemon, then pick the package for its operating system and CPU. GitHub Releases lists the available packages and SHA-256 checksums.</p>
 </div>
-<p><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Browse eMuleBB Rust releases</a></p>
-<table class="platform-downloads">
+<p><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></p>
+<div class="platform-download-table">
+<table class="platform-downloads" aria-label="eMuleBB Rust packages by platform">
 <thead>
-<tr><th scope="col">Platform</th><th scope="col">Packages and device compatibility</th></tr>
+<tr><th scope="col">Platform</th><th scope="col">Package or compatibility</th></tr>
 </thead>
 <tbody>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Phones and TV</th></tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/android/">eMule for Android</a></th>
-<td>-android-universal.apk</td>
+<th scope="row"><a href="https://emulebb.org/android/">Android</a></th>
+<td>Signed APK for phones and tablets</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/android-tv/">eMule for Android TV</a></th>
-<td>-android-universal.apk</td>
+<th scope="row"><a href="https://emulebb.org/android-tv/">Android TV</a></th>
+<td>APK for compatible TV boxes</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/nvidia-shield/">eMule for NVIDIA SHIELD TV</a></th>
-<td>-android-universal.apk</td>
+<th scope="row"><a href="https://emulebb.org/nvidia-shield/">NVIDIA SHIELD TV</a></th>
+<td>SHIELD TV and Pro compatibility</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/fire-tv/">eMule for Amazon Fire TV Stick</a></th>
-<td>-android-universal.apk</td>
+<th scope="row"><a href="https://emulebb.org/fire-tv/">Amazon Fire TV Stick</a></th>
+<td>Check your model and Fire OS</td>
+</tr>
+</tbody>
+<tbody>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Desktop and Linux</th></tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/windows/">Windows</a></th>
+<td>Portable ZIP for x64 and ARM64</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/windows/">eMule for Windows</a></th>
-<td>-windows-x64.zip or -windows-arm64.zip</td>
+<th scope="row"><a href="https://emulebb.org/windows-32-bit/">Windows 10 (32-bit)</a></th>
+<td>Native x86 ZIP</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/windows-32-bit/">eMule for Windows 10 32-bit</a></th>
-<td>-windows-x86.zip</td>
+<th scope="row"><a href="https://emulebb.org/macos/">macOS</a></th>
+<td>Intel and Apple Silicon DMGs</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/macos/">eMule for macOS</a></th>
-<td>-macos-x64.dmg, -macos-arm64.dmg or -macos-universal2.dmg</td>
+<th scope="row"><a href="https://emulebb.org/linux/">Linux</a></th>
+<td>Native packages and portable builds</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/linux/">eMule daemon for Linux</a></th>
-<td>Linux DEB, RPM, Arch package, Alpine APK, AppImage or portable archive</td>
+<th scope="row"><a href="https://emulebb.org/raspberry-pi/">Raspberry Pi</a></th>
+<td>ARM64 on 64-bit Linux</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/raspberry-pi/">eMule on Raspberry Pi</a></th>
-<td>-linux-arm64-musl.tar.zst or -linux-arm64.deb</td>
+<th scope="row"><a href="https://emulebb.org/linux-on-ibm-z/">Linux on IBM Z</a></th>
+<td>Portable s390x GNU archive</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/linux-on-ibm-z/">eMule daemon for Linux on IBM Z (s390x)</a></th>
-<td>-linux-s390x-gnu.tar.zst</td>
+<th scope="row"><a href="https://emulebb.org/loongarch/">LoongArch Linux</a></th>
+<td>Portable loong64 GNU archive</td>
+</tr>
+</tbody>
+<tbody>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Servers, NAS and routers</th></tr>
+<tr>
+<th scope="row"><a href="https://emulebb.org/openwrt/">OpenWrt</a></th>
+<td>Router APK for matching firmware</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/loongarch/">eMule daemon for LoongArch Linux</a></th>
-<td>-linux-loong64-gnu.tar.zst</td>
+<th scope="row"><a href="https://emulebb.org/docker/">Docker and Compose</a></th>
+<td>Debian and Alpine container images</td>
 </tr>
 <tr>
-<th scope="row"><a href="https://emulebb.org/openwrt/">eMule daemon for OpenWrt routers</a></th>
-<td>-linux-x86_64-openwrt.apk or -linux-aarch64-openwrt.apk</td>
-</tr>
-<tr>
-<th scope="row"><a href="https://emulebb.org/docker/">eMule daemon in Docker and Docker Compose</a></th>
-<td>Debian or Alpine OCI image, or -compose.zip</td>
-</tr>
-<tr>
-<th scope="row"><a href="https://emulebb.org/nas/">eMule daemon for NAS with Docker Compose</a></th>
-<td>-nas-compose.zip</td>
+<th scope="row"><a href="https://emulebb.org/nas/">NAS</a></th>
+<td>Generic NAS Docker Compose bundle</td>
 </tr>
 </tbody>
 </table>
+</div>
 <div class="doc-list">
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">
 <strong>Platform and installation guide</strong>

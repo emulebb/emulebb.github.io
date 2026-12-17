@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Download the eMuleBB Rust s390x archive for GNU/Linux on IBM Z. Run eD2K and Kad on a mainframe Linux guest." name="description"/>
+<meta content="Find the eMuleBB Rust s390x GNU/Linux archive for IBM Z. Check runtime requirements and open the WebUI from another device." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="eMule daemon for Linux on IBM Z (s390x)" property="og:title"/>
-<meta content="Download the eMuleBB Rust s390x archive for GNU/Linux on IBM Z. Run eD2K and Kad on a mainframe Linux guest." property="og:description"/>
+<meta content="eMule for IBM Z Linux: s390x Daemon Download | eMuleBB Rust" property="og:title"/>
+<meta content="Find the eMuleBB Rust s390x GNU/Linux archive for IBM Z. Check runtime requirements and open the WebUI from another device." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/linux-on-ibm-z/" property="og:url"/>
 
@@ -26,11 +26,11 @@
 <link href="https://emulebb.org/linux-on-ibm-z/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>eMule daemon for Linux on IBM Z (s390x) | eMuleBB Rust</title>
+<title>eMule for IBM Z Linux: s390x Daemon Download | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Download the eMuleBB Rust s390x archive for GNU/Linux on IBM Z. Run eD2K and Kad on a mainframe Linux guest.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/linux-on-ibm-z/"}
+{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Find the eMuleBB Rust s390x GNU/Linux archive for IBM Z. Check runtime requirements and open the WebUI from another device.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/linux-on-ibm-z/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -62,19 +62,23 @@
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule daemon for Linux on IBM Z (s390x)</h1>
-<p class="lead">Run the browser-controlled daemon on Linux on IBM Z. Select the portable s390x GNU/Linux archive.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">Download on GitHub</a></div>
+<p class="lead">Use the s390x build to run the eMuleBB Rust daemon in an IBM Z Linux environment. The daemon handles transfers on the Linux guest, and you can manage downloads and shares from a browser elsewhere on the network.</p>
+<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
 </section>
 <section class="section platform-content">
 <h2>Choose the package</h2>
-<p>Look for <strong>-linux-s390x-gnu.tar.zst</strong> in the release assets. Match the version, CPU, and checksum before installing.</p>
-<h2>Get started</h2>
+<p>Look for <strong>-linux-s390x-gnu.tar.zst</strong> in the release assets.</p>
+<p>Look for the s390x GNU archive when the release lists it. Check that uname -m reports s390x.</p>
+<h2>Installing the s390x archive</h2>
+<p>Extract the complete GNU/Linux archive and keep the WebUI assets alongside the daemon. Check the archive’s runtime requirements and qualification notes before using it on a guest with a different distribution.</p>
+<h2>First launch</h2>
 <ol>
 <li>Check that uname -m reports s390x and that the target meets the release’s GNU/Linux requirements.</li>
 <li>Extract the full archive with tar and zstd, and run the daemon from a writable profile. Open the WebUI using the host’s local network address.</li>
 </ol>
-<p>This build targets GNU/Linux on IBM Z. Keep the bundled WebUI with the daemon.</p>
-<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#portable-gnu-archives-for-ibm-z-and-loongarch64">Read the full platform setup guide</a></p>
+<h2>Keep eMuleBB running</h2>
+<p>Use a writable profile and confirm the service account can access the intended storage. If you configure the daemon as a service, check that it starts under the same account and profile after the guest reboots.</p>
+<p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#portable-gnu-archives-for-ibm-z-and-loongarch64">Full setup guide</a></p>
 
 
 <h2>Related platforms</h2>
