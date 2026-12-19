@@ -32,13 +32,11 @@
 <script type="application/ld+json">
 {{ {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "eMuleBB Rust",
+  "@type": "WebPage",
+  "name": content.title,
   "url": page.url,
   "description": content.description,
-  "applicationCategory": "UtilitiesApplication",
-  "downloadUrl": content.release_url,
-  "isAccessibleForFree": true
+  "about": {"@id": site_base_url ~ "/#emulebb-rust"}
 } | tojson }}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_measurement_id }}"></script>
@@ -59,7 +57,7 @@
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>{{ content.heading }}</h1>
 <p class="lead">{{ content.lead }}</p>
-<div class="actions"><a class="button primary" href="{{ content.downloads_url }}">See downloads</a></div>
+<div class="actions"><a class="button primary" href="{{ content.downloads_url }}">Find my package</a></div>
 </section>
 <section class="section platform-content">
 <div class="platform-guide-grid">

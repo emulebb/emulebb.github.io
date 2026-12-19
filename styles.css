@@ -716,6 +716,24 @@ h3 {
   overflow-wrap: anywhere;
 }
 
+.downloads-page tr[id^="package-"] {
+  scroll-margin-top: 5.5rem;
+}
+
+.package-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.package-links li {
+  margin: 0;
+  list-style: none;
+}
+
 .platform-downloads thead th {
   background-color: var(--panel-high);
   font-weight: 750;
@@ -739,6 +757,7 @@ h3 {
 }
 
 .platform-downloads th[scope="row"] a,
+.platform-downloads .package-links a,
 .platform-content a {
   color: var(--blue);
   font-weight: 700;
@@ -746,9 +765,16 @@ h3 {
 }
 
 .platform-downloads th[scope="row"] a:focus-visible,
+.platform-downloads .package-links a:focus-visible,
 .platform-content a:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 3px;
+}
+
+.platform-downloads th[scope="row"] .package-setup {
+  display: block;
+  font-size: 0.875em;
+  font-weight: 400;
 }
 
 .platform-content {

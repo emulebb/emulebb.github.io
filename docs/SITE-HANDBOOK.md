@@ -74,9 +74,17 @@ Rules:
   `https://emulebb.org/emulebb-tooling/`; link to GitHub blob Markdown only
   when a rendered page does not exist.
 - Publish the English download hub at `/downloads/`. Link Stable directly to
-  the release tag derived from the public-presence contract and link Nightly
-  to the release list. Keep both links and platform guides visible without
-  dropdowns. The platform guide owns detailed compatibility and installation.
+  the release tag derived from the public-presence contract and link to the
+  dated Nightly release history. Keep the package links and platform guides
+  visible without dropdowns. The platform guide owns detailed compatibility
+  and installation.
+- After publishing a numbered Stable release, run
+  `python tools/refresh_stable_assets.py VERSION` to capture the names attached
+  to that public GitHub release. Commit the new `content/stable-assets.json`
+  with the updated Tooling pin and regenerated pages. The renderer only uses
+  package names from a snapshot matching the contract's published version.
+  When a matching snapshot is unavailable, the hub links to the exact release
+  asset list.
 - Keep explanatory history, implementation method, automation detail, and lore
   in the rendered documentation site rather than duplicating them on the
   homepage.

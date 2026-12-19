@@ -26,6 +26,54 @@ PICO_CDN = "https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.
 GA_MEASUREMENT_ID = "G-8G02C2WFEB"
 RUST_RELEASES_URL = "https://github.com/emulebb/emulebb-rust/releases"
 RUST_REPOSITORY_URL = "https://github.com/emulebb/emulebb-rust"
+# The names below describe supported file layouts. A link is rendered only
+# when the complete versioned basename appears in the published asset listing.
+PACKAGE_GROUPS = (
+    ("Desktop and mobile", (
+        ("windows", "Windows", (("x64 ZIP", "windows-x64.zip"), ("ARM64 ZIP", "windows-arm64.zip"))),
+        ("windows-32-bit", "Windows 10 (32-bit)", (("x86 ZIP", "windows-x86.zip"),)),
+        ("macos", "macOS", (("Apple Silicon DMG", "macos-arm64.dmg"),
+                            ("Intel DMG", "macos-x64.dmg"), ("Universal DMG", "macos-universal2.dmg"))),
+        ("android", "Android and Android TV", (("Universal APK", "android-universal.apk"),
+                                               ("ARM64 shell", "android-arm64-v8a.tar.zst"),
+                                               ("x64 shell", "android-x86_64.tar.zst"))),
+    )),
+    ("Linux and routers", (
+        ("linux", "Debian and Ubuntu", (("x64 DEB", "linux-amd64.deb"), ("ARM64 DEB", "linux-arm64.deb"))),
+        ("linux-rpm", "Fedora and RPM distributions", (("x64 RPM", "linux-x86_64.rpm"), ("ARM64 RPM", "linux-aarch64.rpm"))),
+        ("linux-appimage", "Portable Linux", (("x64 AppImage", "linux-x86_64.AppImage"),
+                                              ("ARM64 AppImage", "linux-aarch64.AppImage"),
+                                              ("x64 musl archive", "linux-amd64-musl.tar.zst"),
+                                              ("ARM64 musl archive", "linux-arm64-musl.tar.zst"))),
+        ("linux-arch", "Arch Linux", (("x64 package", "linux-x86_64-arch.pkg.tar.zst"),
+                                      ("ARM64 package", "linux-aarch64-arch.pkg.tar.zst"))),
+        ("linux-alpine", "Alpine Linux", (("x64 APK", "linux-x86_64-alpine.apk"),
+                                         ("ARM64 APK", "linux-aarch64-alpine.apk"))),
+        ("linux-on-ibm-z", "IBM Z", (("s390x archive", "linux-s390x-gnu.tar.zst"),)),
+        ("loongarch", "LoongArch", (("loong64 archive", "linux-loong64-gnu.tar.zst"),)),
+        ("openwrt", "OpenWrt", (("x64 APK", "linux-x86_64-openwrt.apk"),
+                                ("ARM64 APK", "linux-aarch64-openwrt.apk"))),
+    )),
+    ("BSD", (
+        ("freebsd", "FreeBSD", (("x64 package", "freebsd-x64.pkg"), ("ARM64 package", "freebsd-arm64.pkg"))),
+        ("netbsd", "NetBSD", (("x64 archive", "netbsd-x64.tgz"), ("ARM64 archive", "netbsd-arm64.tgz"))),
+        ("openbsd", "OpenBSD", (("x64 archive", "openbsd-x64.tgz"), ("ARM64 archive", "openbsd-arm64.tgz"))),
+        ("dragonfly", "DragonFly BSD", (("x64 package", "dragonfly-x64.pkg"),)),
+    )),
+    ("Containers and NAS", (
+        ("docker", "Docker Compose", (("Compose bundle", "compose.zip"),)),
+        ("nas", "Generic NAS", (("NAS Compose bundle", "nas-compose.zip"),)),
+        ("synology", "Synology DSM", (("x64 SPK", "synology-dsm-amd64.spk"), ("ARM64 SPK", "synology-dsm-arm64.spk"))),
+        ("qnap", "QNAP QTS", (("x64 QPKG", "qnap-qts-amd64.qpkg"), ("ARM64 QPKG", "qnap-qts-arm64.qpkg"))),
+    )),
+)
+PACKAGE_SETUP_PAGES = {
+    "linux-rpm": "linux", "linux-appimage": "linux", "linux-arch": "linux", "linux-alpine": "linux",
+    "synology": "nas", "qnap": "nas",
+}
+PLATFORM_PACKAGE_SECTIONS = {
+    "android-tv": "android", "nvidia-shield": "android", "fire-tv": "android", "raspberry-pi": "linux-appimage",
+}
 MFC_RELEASES_URL = "https://github.com/emulebb/emulebb/releases"
 COMMUNITY_RELEASES_URL = "https://github.com/irwir/eMule/releases/"
 DEFAULT_PUBLIC_PRESENCE_CONTRACT = (
@@ -902,14 +950,12 @@ def prepare_english_faq(routes: dict[str, Any], summary: str, *, stable: bool) -
             ),
             faq_item(
                 "Which package should I download?",
-                ("Choose the stable release for everyday use or a dated Nightly for testing. "
+                ("Choose the Stable release for everyday use. "
                  if stable else "Choose a release for Windows, Linux, macOS, Android or Linux containers. ")
                 + "Match the package name to your operating system and CPU. "
                 "For Android 9 and later, choose the signed -android-universal.apk for ARM64, ARMv7 or x86_64. "
-                "Start its foreground service manually. "
-                "Separate native Android shell archives have compile and ELF checks. "
-                "See the platform guide for the APK's emulator coverage and the evidence for each build.",
-                "Browse eMuleBB Rust releases", RUST_RELEASES_URL,
+                "Start its foreground service manually.",
+                "Download eMuleBB Rust", DOWNLOADS_PAGE.url,
             ),
             faq_item(
                 "How do I open the browser console?",
@@ -922,7 +968,7 @@ def prepare_english_faq(routes: dict[str, Any], summary: str, *, stable: bool) -
             faq_item("How do I share files?", "Add deliberately chosen folder roots, review ignore patterns, and let recursive scanning and hashing finish. Sharing is managed as monitored folder trees. Add roots gradually rather than exposing an entire home directory.", "Sharing workflow", user["url"]),
             faq_item("Can I automate the client?", "Yes. Authenticated /api/v1 requests use the X-API-Key header and the documented REST contract. Use the API consumer guide for requests and error handling. The persistent eD2K/Kad indexer and Arr adapters are later roadmap phases.", "REST API guide", develop["api_url"]),
             faq_item("What should I preserve before an update?", "Stop cleanly and preserve the old binary, profile and payloads. An incompatible database schema requires a fresh profile; do not edit schema markers or delete the database to force reuse. Unfinished-transfer continuity across incompatible profiles is not promised.", "Update and profile precautions", user["url"]),
-            faq_item("What does build validation establish?", "Package smoke, checksums and provenance identify the tested source and scope. Native package checks are separate from historical public-network evidence, long-soak and large-library qualification. Review the platform guide for the published proof and its limits.", "Platform evidence", user["downloads_url"]),
+            faq_item("How do I check a download?", "Compare the package's SHA-256 checksum with the checksum published for that release. GitHub Actions builds and tests the release packages.", "Build and test runs", f"{RUST_REPOSITORY_URL}/actions"),
             faq_item("How can I contribute or get help?", "Use the repository that owns the affected code when reporting a reproducible problem. Contributors can start with the supported workspace, focused tests, API tools or documentation. Review private diagnostic bundles before sharing any evidence.", "Contributor and support guide", develop["url"]),
         ],
     })
@@ -1304,6 +1350,31 @@ def render_sitemap(platforms: tuple[PageSpec, ...]) -> str:
     return "\n".join(lines) + "\n"
 
 
+def published_package_groups(root: Path, version: str | None, guide_url: str) -> list[dict[str, Any]]:
+    """Use only assets listed for the exact Stable release selected by the contract."""
+    path = root / "content" / "stable-assets.json"
+    if version is None or not path.is_file():
+        return []
+    snapshot = json.loads(path.read_text(encoding="utf-8"))
+    tag = f"rust-v{version}"
+    if snapshot["tag"] != tag:
+        return []
+    assets = set(snapshot["assets"])
+    prefix = f"emulebb-rust-v{version}-"
+    download_base = f"{RUST_RELEASES_URL}/download/{tag}"
+    return [
+        {"title": group, "packages": [
+            {"id": key, "title": title,
+             "setup": f"{guide_url}#bsd-native-packages" if group == "BSD"
+             else f"{SITE_BASE_URL}/{PACKAGE_SETUP_PAGES.get(key, key)}/",
+             "assets": [{"title": label, "href": f"{download_base}/{prefix}{suffix}"}
+                        for label, suffix in candidates if f"{prefix}{suffix}" in assets]}
+            for key, title, candidates in rows
+        ]}
+        for group, rows in PACKAGE_GROUPS
+    ]
+
+
 def render_outputs(root: Path, contract: dict[str, Any]) -> dict[Path, str]:
     """Render every generated file into an in-memory path map."""
 
@@ -1375,8 +1446,8 @@ def render_outputs(root: Path, contract: dict[str, Any]) -> dict[Path, str]:
     if version is not None and not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
         raise ValueError("Published Stable version must be a numbered release")
     downloads = {
-        "title": "Downloads for Windows, Linux, macOS and Android",
-        "description": "Find the Stable version and Nightly builds of the eMuleBB Rust daemon for Windows, Linux, macOS, Android, and NAS.",
+        "title": "Downloads for Windows, Linux, macOS, Android and BSD",
+        "description": "Download the Stable eMuleBB Rust daemon for Windows, Linux, macOS, Android, BSD, and NAS. Find setup guides and earlier Nightly builds.",
         "menu": MENU_COPY["en"],
         "nav_label": CONTENT["en"]["nav_label"],
         "nav": platform_nav,
@@ -1386,12 +1457,12 @@ def render_outputs(root: Path, contract: dict[str, Any]) -> dict[Path, str]:
         ),
         "version": version,
         "nightly_url": channels["rust-nightly"]["download_url"],
-        "platform_groups": CONTENT["en"]["docs"]["platform_groups"],
         "getting_started_url": CONTENT["en"]["hero"]["secondary_href"],
         "guide_url": contract.get("reader_routes", {}).get("use", {}).get(
             "downloads_url", f"{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/"
         ),
     }
+    downloads["package_groups"] = published_package_groups(root, version, downloads["guide_url"])
     outputs[DOWNLOADS_PAGE.output_path] = env.get_template("downloads.html.j2").render(
         site_base_url=SITE_BASE_URL, pico_cdn=PICO_CDN, ga_measurement_id=GA_MEASUREMENT_ID,
         page=DOWNLOADS_PAGE, content=to_namespace(downloads), brand=branding,
@@ -1406,7 +1477,8 @@ def render_outputs(root: Path, contract: dict[str, Any]) -> dict[Path, str]:
             "nav_label": CONTENT["en"]["nav_label"],
             "nav": platform_nav,
             "release_url": RUST_RELEASES_URL,
-            "downloads_url": DOWNLOADS_PAGE.url,
+            "downloads_url": f"{DOWNLOADS_PAGE.url}#package-{PLATFORM_PACKAGE_SECTIONS.get(page.key, page.key)}"
+            if downloads["package_groups"] else DOWNLOADS_PAGE.url,
             "guide_url": f'{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#{item["docs"]}',
             "external_setup_url": item.get("external_setup_url"),
             "related": [{"href": f"{SITE_BASE_URL}/{slug}/", "label": catalog[slug]["heading"]}

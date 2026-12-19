@@ -15,28 +15,37 @@
 </div>
 {% endif %}
 <div>
-<h2 id="nightly">Nightly builds</h2>
-<p>Choose a dated prerelease to test upcoming changes.</p>
-<a class="button secondary" href="{{ content.nightly_url }}">Browse Nightly releases on GitHub</a>
+<h2 id="nightly">Nightly build history</h2>
+<p>Find dated prereleases in the GitHub release history.</p>
+<a class="button secondary" href="{{ content.nightly_url }}">Browse release history on GitHub</a>
 </div>
 </section>
 <section class="section" id="platforms">
 <h2>Find the package for your device</h2>
+{% if content.package_groups %}
 <div class="platform-download-table">
 <table class="platform-downloads" aria-label="eMuleBB Rust packages by platform">
 <thead>
-<tr><th scope="col">Platform</th><th scope="col">Package or compatibility</th></tr>
+<tr><th scope="col">Platform</th><th scope="col">Stable packages</th></tr>
 </thead>
-{% for group in content.platform_groups %}
+{% for group in content.package_groups %}
 <tbody>
 <tr class="platform-download-group"><th scope="rowgroup" colspan="2">{{ group.title }}</th></tr>
-{% for platform in group.platforms %}
-<tr><th scope="row"><a href="{{ platform.href }}">{{ platform.title }}</a></th><td>{{ platform.text }}</td></tr>
+{% for package in group.packages %}
+<tr id="package-{{ package.id }}">
+<th scope="row">{{ package.title }} <a class="package-setup" href="{{ package.setup }}" aria-label="{{ package.title }} setup">Setup</a></th>
+<td>{% if package.assets %}<ul class="package-links">
+{% for asset in package.assets %}<li><a href="{{ asset.href }}" aria-label="{{ package.title }} {{ asset.title }}">{{ asset.title }}</a></li>{% endfor %}
+</ul>{% else %}<a href="{{ content.release_url }}">See release assets</a>{% endif %}</td>
+</tr>
 {% endfor %}
 </tbody>
 {% endfor %}
 </table>
 </div>
+{% else %}
+<p>See the <a href="{{ content.release_url }}">published release assets</a> for the available packages.</p>
+{% endif %}
 <div class="actions">
 <a class="button primary" href="{{ content.getting_started_url }}">Get started</a>
 <a class="button secondary" href="{{ content.guide_url }}">Installation and compatibility</a>

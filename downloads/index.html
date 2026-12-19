@@ -5,10 +5,10 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
 <meta content="#0b1016" name="theme-color"/>
-<meta content="Find the Stable version and Nightly builds of the eMuleBB Rust daemon for Windows, Linux, macOS, Android, and NAS." name="description"/>
+<meta content="Download the Stable eMuleBB Rust daemon for Windows, Linux, macOS, Android, BSD, and NAS. Find setup guides and earlier Nightly builds." name="description"/>
 <meta content="index,follow" name="robots"/>
-<meta content="Downloads for Windows, Linux, macOS and Android | eMuleBB Rust" property="og:title"/>
-<meta content="Find the Stable version and Nightly builds of the eMuleBB Rust daemon for Windows, Linux, macOS, Android, and NAS." property="og:description"/>
+<meta content="Downloads for Windows, Linux, macOS, Android and BSD | eMuleBB Rust" property="og:title"/>
+<meta content="Download the Stable eMuleBB Rust daemon for Windows, Linux, macOS, Android, BSD, and NAS. Find setup guides and earlier Nightly builds." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="https://emulebb.org/downloads/" property="og:url"/>
 
@@ -26,11 +26,11 @@
 <link href="https://emulebb.org/downloads/" hreflang="x-default" rel="alternate"/>
 <link href="https://emulebb.org/sitemap.xml" rel="sitemap" type="application/xml"/>
 <link href="../assets/brand/emulebb-favicon.ico" rel="icon" type="image/x-icon"/>
-<title>Downloads for Windows, Linux, macOS and Android | eMuleBB Rust</title>
+<title>Downloads for Windows, Linux, macOS, Android and BSD | eMuleBB Rust</title>
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Find the Stable version and Nightly builds of the eMuleBB Rust daemon for Windows, Linux, macOS, Android, and NAS.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases/tag/rust-v0.1.0", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/downloads/"}
+{"@context": "https://schema.org", "@type": "WebPage", "about": {"@id": "https://emulebb.org/#emulebb-rust"}, "description": "Download the Stable eMuleBB Rust daemon for Windows, Linux, macOS, Android, BSD, and NAS. Find setup guides and earlier Nightly builds.", "name": "Downloads for Windows, Linux, macOS, Android and BSD", "url": "https://emulebb.org/downloads/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -73,64 +73,183 @@
 </div>
 
 <div>
-<h2 id="nightly">Nightly builds</h2>
-<p>Choose a dated prerelease to test upcoming changes.</p>
-<a class="button secondary" href="https://github.com/emulebb/emulebb-rust/releases">Browse Nightly releases on GitHub</a>
+<h2 id="nightly">Nightly build history</h2>
+<p>Find dated prereleases in the GitHub release history.</p>
+<a class="button secondary" href="https://github.com/emulebb/emulebb-rust/releases">Browse release history on GitHub</a>
 </div>
 </section>
 <section class="section" id="platforms">
 <h2>Find the package for your device</h2>
+
 <div class="platform-download-table">
 <table class="platform-downloads" aria-label="eMuleBB Rust packages by platform">
 <thead>
-<tr><th scope="col">Platform</th><th scope="col">Package or compatibility</th></tr>
+<tr><th scope="col">Platform</th><th scope="col">Stable packages</th></tr>
 </thead>
 
 <tbody>
-<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Phones and TV</th></tr>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Desktop and mobile</th></tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/android/">Android</a></th><td>Signed APK for phones and tablets</td></tr>
+<tr id="package-windows">
+<th scope="row">Windows <a class="package-setup" href="https://emulebb.org/windows/" aria-label="Windows setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-windows-x64.zip" aria-label="Windows x64 ZIP">x64 ZIP</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-windows-arm64.zip" aria-label="Windows ARM64 ZIP">ARM64 ZIP</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/android-tv/">Android TV</a></th><td>APK for compatible TV boxes</td></tr>
+<tr id="package-windows-32-bit">
+<th scope="row">Windows 10 (32-bit) <a class="package-setup" href="https://emulebb.org/windows-32-bit/" aria-label="Windows 10 (32-bit) setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-windows-x86.zip" aria-label="Windows 10 (32-bit) x86 ZIP">x86 ZIP</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/nvidia-shield/">NVIDIA SHIELD TV</a></th><td>SHIELD TV and Pro compatibility</td></tr>
+<tr id="package-macos">
+<th scope="row">macOS <a class="package-setup" href="https://emulebb.org/macos/" aria-label="macOS setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-macos-arm64.dmg" aria-label="macOS Apple Silicon DMG">Apple Silicon DMG</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-macos-x64.dmg" aria-label="macOS Intel DMG">Intel DMG</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-macos-universal2.dmg" aria-label="macOS Universal DMG">Universal DMG</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/fire-tv/">Amazon Fire TV Stick</a></th><td>Check your model and Fire OS</td></tr>
+<tr id="package-android">
+<th scope="row">Android and Android TV <a class="package-setup" href="https://emulebb.org/android/" aria-label="Android and Android TV setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-android-universal.apk" aria-label="Android and Android TV Universal APK">Universal APK</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-android-arm64-v8a.tar.zst" aria-label="Android and Android TV ARM64 shell">ARM64 shell</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-android-x86_64.tar.zst" aria-label="Android and Android TV x64 shell">x64 shell</a></li>
+</ul></td>
+</tr>
 
 </tbody>
 
 <tbody>
-<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Desktop and Linux</th></tr>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Linux and routers</th></tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/windows/">Windows</a></th><td>Portable ZIP for x64 and ARM64</td></tr>
+<tr id="package-linux">
+<th scope="row">Debian and Ubuntu <a class="package-setup" href="https://emulebb.org/linux/" aria-label="Debian and Ubuntu setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-amd64.deb" aria-label="Debian and Ubuntu x64 DEB">x64 DEB</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-arm64.deb" aria-label="Debian and Ubuntu ARM64 DEB">ARM64 DEB</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/windows-32-bit/">Windows 10 (32-bit)</a></th><td>Native x86 ZIP</td></tr>
+<tr id="package-linux-rpm">
+<th scope="row">Fedora and RPM distributions <a class="package-setup" href="https://emulebb.org/linux/" aria-label="Fedora and RPM distributions setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-x86_64.rpm" aria-label="Fedora and RPM distributions x64 RPM">x64 RPM</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-aarch64.rpm" aria-label="Fedora and RPM distributions ARM64 RPM">ARM64 RPM</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/macos/">macOS</a></th><td>Intel and Apple Silicon DMGs</td></tr>
+<tr id="package-linux-appimage">
+<th scope="row">Portable Linux <a class="package-setup" href="https://emulebb.org/linux/" aria-label="Portable Linux setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-x86_64.AppImage" aria-label="Portable Linux x64 AppImage">x64 AppImage</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-aarch64.AppImage" aria-label="Portable Linux ARM64 AppImage">ARM64 AppImage</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-amd64-musl.tar.zst" aria-label="Portable Linux x64 musl archive">x64 musl archive</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-arm64-musl.tar.zst" aria-label="Portable Linux ARM64 musl archive">ARM64 musl archive</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/linux/">Linux</a></th><td>Native packages and portable builds</td></tr>
+<tr id="package-linux-arch">
+<th scope="row">Arch Linux <a class="package-setup" href="https://emulebb.org/linux/" aria-label="Arch Linux setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-x86_64-arch.pkg.tar.zst" aria-label="Arch Linux x64 package">x64 package</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-aarch64-arch.pkg.tar.zst" aria-label="Arch Linux ARM64 package">ARM64 package</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/raspberry-pi/">Raspberry Pi</a></th><td>ARM64 on 64-bit Linux</td></tr>
+<tr id="package-linux-alpine">
+<th scope="row">Alpine Linux <a class="package-setup" href="https://emulebb.org/linux/" aria-label="Alpine Linux setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-x86_64-alpine.apk" aria-label="Alpine Linux x64 APK">x64 APK</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-aarch64-alpine.apk" aria-label="Alpine Linux ARM64 APK">ARM64 APK</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/linux-on-ibm-z/">Linux on IBM Z</a></th><td>Portable s390x GNU archive</td></tr>
+<tr id="package-linux-on-ibm-z">
+<th scope="row">IBM Z <a class="package-setup" href="https://emulebb.org/linux-on-ibm-z/" aria-label="IBM Z setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-s390x-gnu.tar.zst" aria-label="IBM Z s390x archive">s390x archive</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/loongarch/">LoongArch Linux</a></th><td>Portable loong64 GNU archive</td></tr>
+<tr id="package-loongarch">
+<th scope="row">LoongArch <a class="package-setup" href="https://emulebb.org/loongarch/" aria-label="LoongArch setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-loong64-gnu.tar.zst" aria-label="LoongArch loong64 archive">loong64 archive</a></li>
+</ul></td>
+</tr>
+
+<tr id="package-openwrt">
+<th scope="row">OpenWrt <a class="package-setup" href="https://emulebb.org/openwrt/" aria-label="OpenWrt setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-x86_64-openwrt.apk" aria-label="OpenWrt x64 APK">x64 APK</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-linux-aarch64-openwrt.apk" aria-label="OpenWrt ARM64 APK">ARM64 APK</a></li>
+</ul></td>
+</tr>
 
 </tbody>
 
 <tbody>
-<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Servers, NAS and routers</th></tr>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">BSD</th></tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/openwrt/">OpenWrt</a></th><td>Router APK for matching firmware</td></tr>
+<tr id="package-freebsd">
+<th scope="row">FreeBSD <a class="package-setup" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#bsd-native-packages" aria-label="FreeBSD setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-freebsd-x64.pkg" aria-label="FreeBSD x64 package">x64 package</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-freebsd-arm64.pkg" aria-label="FreeBSD ARM64 package">ARM64 package</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/docker/">Docker and Compose</a></th><td>Debian and Alpine container images</td></tr>
+<tr id="package-netbsd">
+<th scope="row">NetBSD <a class="package-setup" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#bsd-native-packages" aria-label="NetBSD setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-netbsd-x64.tgz" aria-label="NetBSD x64 archive">x64 archive</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-netbsd-arm64.tgz" aria-label="NetBSD ARM64 archive">ARM64 archive</a></li>
+</ul></td>
+</tr>
 
-<tr><th scope="row"><a href="https://emulebb.org/nas/">NAS</a></th><td>Generic NAS Docker Compose bundle</td></tr>
+<tr id="package-openbsd">
+<th scope="row">OpenBSD <a class="package-setup" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#bsd-native-packages" aria-label="OpenBSD setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-openbsd-x64.tgz" aria-label="OpenBSD x64 archive">x64 archive</a></li>
+</ul></td>
+</tr>
+
+<tr id="package-dragonfly">
+<th scope="row">DragonFly BSD <a class="package-setup" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#bsd-native-packages" aria-label="DragonFly BSD setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-dragonfly-x64.pkg" aria-label="DragonFly BSD x64 package">x64 package</a></li>
+</ul></td>
+</tr>
+
+</tbody>
+
+<tbody>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">Containers and NAS</th></tr>
+
+<tr id="package-docker">
+<th scope="row">Docker Compose <a class="package-setup" href="https://emulebb.org/docker/" aria-label="Docker Compose setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-compose.zip" aria-label="Docker Compose Compose bundle">Compose bundle</a></li>
+</ul></td>
+</tr>
+
+<tr id="package-nas">
+<th scope="row">Generic NAS <a class="package-setup" href="https://emulebb.org/nas/" aria-label="Generic NAS setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-nas-compose.zip" aria-label="Generic NAS NAS Compose bundle">NAS Compose bundle</a></li>
+</ul></td>
+</tr>
+
+<tr id="package-synology">
+<th scope="row">Synology DSM <a class="package-setup" href="https://emulebb.org/nas/" aria-label="Synology DSM setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-synology-dsm-amd64.spk" aria-label="Synology DSM x64 SPK">x64 SPK</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-synology-dsm-arm64.spk" aria-label="Synology DSM ARM64 SPK">ARM64 SPK</a></li>
+</ul></td>
+</tr>
+
+<tr id="package-qnap">
+<th scope="row">QNAP QTS <a class="package-setup" href="https://emulebb.org/nas/" aria-label="QNAP QTS setup">Setup</a></th>
+<td><ul class="package-links">
+<li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-qnap-qts-amd64.qpkg" aria-label="QNAP QTS x64 QPKG">x64 QPKG</a></li><li><a href="https://github.com/emulebb/emulebb-rust/releases/download/rust-v0.1.0/emulebb-rust-v0.1.0-qnap-qts-arm64.qpkg" aria-label="QNAP QTS ARM64 QPKG">ARM64 QPKG</a></li>
+</ul></td>
+</tr>
 
 </tbody>
 
 </table>
 </div>
+
 <div class="actions">
 <a class="button primary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
 <a class="button secondary" href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">Installation and compatibility</a>

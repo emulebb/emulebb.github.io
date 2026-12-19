@@ -55,7 +55,7 @@
                         "name": "Which package should I download?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Choose the stable release for everyday use or a dated Nightly for testing. Match the package name to your operating system and CPU. For Android 9 and later, choose the signed -android-universal.apk for ARM64, ARMv7 or x86_64. Start its foreground service manually. Separate native Android shell archives have compile and ELF checks. See the platform guide for the APK\u0027s emulator coverage and the evidence for each build."
+                                "text": "Choose the Stable release for everyday use. Match the package name to your operating system and CPU. For Android 9 and later, choose the signed -android-universal.apk for ARM64, ARMv7 or x86_64. Start its foreground service manually."
                         }
                 },
                 {
@@ -100,10 +100,10 @@
                 },
                 {
                         "@type": "Question",
-                        "name": "What does build validation establish?",
+                        "name": "How do I check a download?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Package smoke, checksums and provenance identify the tested source and scope. Native package checks are separate from historical public-network evidence, long-soak and large-library qualification. Review the platform guide for the published proof and its limits."
+                                "text": "Compare the package\u0027s SHA-256 checksum with the checksum published for that release. GitHub Actions builds and tests the release packages."
                         }
                 },
                 {
@@ -149,8 +149,8 @@
 </article>
 <article>
 <h2>Which package should I download?</h2>
-<p>Choose the stable release for everyday use or a dated Nightly for testing. Match the package name to your operating system and CPU. For Android 9 and later, choose the signed -android-universal.apk for ARM64, ARMv7 or x86_64. Start its foreground service manually. Separate native Android shell archives have compile and ELF checks. See the platform guide for the APK&#39;s emulator coverage and the evidence for each build.</p>
-<a href="https://github.com/emulebb/emulebb-rust/releases">Read more: Browse eMuleBB Rust releases</a>
+<p>Choose the Stable release for everyday use. Match the package name to your operating system and CPU. For Android 9 and later, choose the signed -android-universal.apk for ARM64, ARMv7 or x86_64. Start its foreground service manually.</p>
+<a href="https://emulebb.org/downloads/">Read more: Download eMuleBB Rust</a>
 </article>
 <article>
 <h2>How do I open the browser console?</h2>
@@ -178,9 +178,9 @@
 <a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Read more: Update and profile precautions</a>
 </article>
 <article>
-<h2>What does build validation establish?</h2>
-<p>Package smoke, checksums and provenance identify the tested source and scope. Native package checks are separate from historical public-network evidence, long-soak and large-library qualification. Review the platform guide for the published proof and its limits.</p>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/">Read more: Platform evidence</a>
+<h2>How do I check a download?</h2>
+<p>Compare the package&#39;s SHA-256 checksum with the checksum published for that release. GitHub Actions builds and tests the release packages.</p>
+<a href="https://github.com/emulebb/emulebb-rust/actions">Read more: Build and test runs</a>
 </article>
 <article>
 <h2>How can I contribute or get help?</h2>
