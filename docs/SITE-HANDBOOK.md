@@ -45,8 +45,7 @@ for the product message and repository roles.
 
 The English homepage is canonical. Keep this focused order:
 
-1. Hero that defines eMuleBB Rust, with GitHub Releases as the primary action and MFC available through a
-   secondary release archive link
+1. Hero that defines eMuleBB Rust and leads to Downloads and Getting Started. Keep MFC under the history archive.
 2. Concise eMuleBB Rust capability summary
 3. Essential downloads and documentation
 4. Focused repositories
@@ -74,6 +73,10 @@ Rules:
 - Public navigation and Docs-section links should target rendered pages under
   `https://emulebb.org/emulebb-tooling/`; link to GitHub blob Markdown only
   when a rendered page does not exist.
+- Publish the English download hub at `/downloads/`. Link Stable directly to
+  the release tag derived from the public-presence contract and link Nightly
+  to the release list. Keep both links and platform guides visible without
+  dropdowns. The platform guide owns detailed compatibility and installation.
 - Keep explanatory history, implementation method, automation detail, and lore
   in the rendered documentation site rather than duplicating them on the
   homepage.

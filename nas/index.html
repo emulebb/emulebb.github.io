@@ -49,28 +49,32 @@
 <span class="menu-toggle-label">Menu</span>
 </button>
 <nav aria-label="Primary navigation" id="primary-nav">
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/downloads/">Downloads</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
+<a href="https://emulebb.org/emulebb-tooling/reference/ED2K-PROJECT-INVENTORY/">Compare clients</a>
 <a href="https://emulebb.org/#proof">Capabilities</a>
-<a href="https://emulebb.org/#docs">Downloads</a>
-<a href="https://emulebb.org/android/">Android</a>
 <a href="https://emulebb.org/#repos">Repositories</a>
 <a href="https://emulebb.org/faq/">FAQ</a>
 </nav>
 </header>
+
 <main id="top" class="platform-page">
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule daemon for NAS with Docker Compose</h1>
 <p class="lead">Use a compatible NAS to host the eMuleBB Rust daemon close to your shared library. Keep downloads, the profile and shared files on the storage you choose, and manage eD2K and Kad from a browser on your network.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
+<div class="actions"><a class="button primary" href="https://emulebb.org/downloads/">See downloads</a></div>
 </section>
 <section class="section platform-content">
+<div class="platform-guide-grid">
+<div>
 <h2>Choose the package</h2>
 <p>Look for <strong>-nas-compose.zip</strong> in the release assets.</p>
 <p>Choose the generic NAS Compose ZIP for a supported Linux AMD64 or ARM64 container runtime.</p>
 <h2>NAS shares and permissions</h2>
 <p>Map writable folders for the profile and incoming files, and set a non-root user and group with the required permissions. You can mount an existing library read-only if the daemon only needs to upload from it. NAS controls and permission settings vary by appliance and firmware.</p>
+</div>
+<div>
 <h2>First launch</h2>
 <ol>
 <li>Choose a non-root user and group that can write the settings and incoming folders.</li>
@@ -79,6 +83,8 @@
 <h2>Keep eMuleBB running</h2>
 <p>After a NAS reboot or storage remount, check that Compose starts against the intended volumes and that the WebUI still lists your expected incoming and shared folders.</p>
 <p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">Full setup guide</a></p>
+</div>
+</div>
 
 
 <h2>Related platforms</h2>
@@ -86,6 +92,7 @@
 
 </section>
 </main>
+
 <footer>
 <span>eMule broadband edition</span>
 <div class="footer-links" aria-label="Footer links">

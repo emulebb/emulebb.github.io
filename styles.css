@@ -691,7 +691,7 @@ h3 {
 }
 
 .platform-download-table {
-  width: min(100%, 54rem);
+  width: 100%;
   margin-bottom: 24px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -752,8 +752,22 @@ h3 {
 }
 
 .platform-content {
-  max-width: 72ch;
   overflow-wrap: anywhere;
+}
+
+.platform-guide-grid,
+.download-channels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.download-channels + .section {
+  border-top: 1px solid var(--line);
+}
+
+.downloads-page > :is(.language-hero, .download-channels) {
+  padding-block: clamp(2rem, 5vw, 3.25rem);
 }
 
 .platform-content h2 {
@@ -966,6 +980,11 @@ footer {
 }
 
 @media (min-width: 860px) {
+  .platform-guide-grid,
+  .download-channels {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .site-header {
     grid-template-columns: minmax(150px, auto) minmax(0, 1fr);
     align-items: center;
@@ -1049,7 +1068,6 @@ footer {
   .motivation-grid,
   .proof-grid,
   .guide-grid,
-  .faq-list,
   .release-grid,
   .method-grid,
   .team-grid {
@@ -1087,10 +1105,6 @@ html {
 
 .page-shell > main {
   flex: 1;
-}
-
-.platform-content :is(p, ol, ul) {
-  max-width: 72ch;
 }
 
 .platform-content li + li {

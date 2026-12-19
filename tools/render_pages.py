@@ -136,6 +136,7 @@ PAGES = (
     PageSpec("zh_tw", "zh-TW", "zh-TW", "zh-tw", "0.8", "繁體中文"),
 )
 LANGUAGE_PAGE = PageSpec("languages", "en", "en", "languages", "0.7", "Languages")
+DOWNLOADS_PAGE = PageSpec("downloads", "en", "en", "downloads", "0.9", "Downloads")
 ANDROID_PAGE = PageSpec("android", "en", "en", "android", "0.9", "Android")
 RUST_REDIRECT_PATH = Path("rust") / "index.html"
 FAQ_LOCALE_KEYS = ("en", "it", "es", "pt_br", "pt_pt", "fr", "de", "pl", "nl", "ru", "tr", "uk", "ko", "ar_ae", "zh_cn", "ja")
@@ -238,12 +239,14 @@ MENU_COPY = {'en': {'label': 'Menu', 'open_label': 'Open primary navigation', 'c
 LANGUAGE_LINK_COPY = {'en': 'Languages'}
 
 
+RUST_GUIDES_URL = f"{DOCS_SITE_URL}/products/emulebb-rust"
+FIRST_LAUNCH_URL = f"{RUST_GUIDES_URL}/reference/GUIDE-GETTING-STARTED/"
 FAQ_LINKS = {
-    "network": f"{DOCS_SITE_URL}/reference/GUIDE-NETWORK/",
-    "sharing": f"{DOCS_SITE_URL}/reference/GUIDE-SHARING/",
-    "downloads": f"{DOCS_SITE_URL}/reference/GUIDE-DOWNLOADS-SEARCH/",
-    "controllers": f"{DOCS_SITE_URL}/reference/GUIDE-CONTROLLERS-REST/",
-    "product": f"{DOCS_SITE_URL}/reference/GUIDE-EMULEBB/",
+    "network": f"{FIRST_LAUNCH_URL}#connect-and-check-reachability",
+    "sharing": f"{FIRST_LAUNCH_URL}#share-a-folder-and-inspect-its-files",
+    "downloads": f"{FIRST_LAUNCH_URL}#search-download-and-share",
+    "controllers": f"{RUST_GUIDES_URL}/api/GUIDE-API-CONSUMERS/",
+    "product": f"{RUST_GUIDES_URL}/",
 }
 
 FAQ_TESTING_ANSWERS = {
@@ -951,6 +954,11 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
         "develop": {"label": "Develop with eMuleBB Rust", "url": rust_channel["contributing_url"],
                     "api_url": product["docs_url"] + "api/"},
     }
+    download_hub = routes["use"].get("download_hub_url", DOWNLOADS_PAGE.url)
+    discover = routes.get("discover") or {
+        "label": "Compare clients",
+        "url": f"{DOCS_SITE_URL}/reference/ED2K-PROJECT-INVENTORY/",
+    }
     prepare_english_faq(routes, contract["organization"]["summary"], stable=stable_channel is not None)
     platforms = platform_catalog(root)
     localized = json.loads((root / "content" / "daemon-locales.json").read_text(encoding="utf-8"))
@@ -982,11 +990,10 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                     "structured_description": contract["organization"]["summary"],
                     "software_version": product["published_version"] if stable_channel else None,
                     "nav": [
-                        {"href": routes["use"]["url"], "label": "Use"},
-                        {"href": routes["develop"]["url"], "label": "Develop"},
+                        {"href": download_hub, "label": "Downloads"},
+                        {"href": routes["use"]["url"], "label": "Get started"},
+                        {"href": discover["url"], "label": discover["label"]},
                         {"id": "proof", "label": "Capabilities"},
-                        {"id": "docs", "label": "Downloads"},
-                        {"href": ANDROID_PAGE.url, "label": "Android"},
                         {"id": "repos", "label": "Repositories"},
                         {"href": faq_href, "label": "FAQ"},
                     ],
@@ -998,8 +1005,8 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                             "Keep a large file library on a supported Android device, Raspberry Pi, NAS, or Linux on IBM Z. "
                             "Use your browser to find files and manage transfers while the daemon runs in the background."
                         ),
-                        "install": "Download on GitHub",
-                        "primary_href": RUST_RELEASES_URL,
+                        "install": "Download",
+                        "primary_href": download_hub,
                         "source": "Get started",
                         "secondary_href": routes["use"]["url"],
                         "panel_kicker": "Downloads",
@@ -1059,7 +1066,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                         **s("Downloads and setup", "Download eMuleBB Rust for your platform",
                             "Choose the device that will run the daemon, then pick the package for its operating system "
                             "and CPU. GitHub Releases lists the available packages and SHA-256 checksums."),
-                        "download": {"href": RUST_RELEASES_URL, "label": "GitHub Releases"},
+                        "download": {"href": download_hub, "label": "See all downloads"},
                         "platform_groups": [
                             {
                                 "title": title,
@@ -1079,7 +1086,12 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                             {
                                 "href": routes["use"]["downloads_url"],
                                 "title": "Platform and installation guide",
-                                "text": "Match package filenames to your device and see the setup, update and runtime evidence for each platform.",
+                                "text": "Match package filenames to your device and find installation and update instructions.",
+                            },
+                            {
+                                "href": discover["url"],
+                                "title": discover["label"],
+                                "text": "Browse eD2K and Kad clients, servers, controllers, and project history.",
                             },
                             {
                                 "href": routes["use"]["url"],
@@ -1117,7 +1129,7 @@ def prepare_focused_content(root: Path, contract: dict[str, Any]) -> None:
                 }
             )
             content["maintenance"] = {
-                "href": channels.get("mfc-stable", {}).get("download_url", MFC_RELEASES_URL),
+                "href": f"{DOCS_SITE_URL}/history/MFC-ARCHIVE/",
                 "label": "eMuleBB MFC Windows archive",
             }
             continue
@@ -1278,7 +1290,7 @@ def render_sitemap(platforms: tuple[PageSpec, ...]) -> str:
 
     lines = ['<?xml version="1.0" encoding="UTF-8"?>']
     lines.append('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')
-    for page in (*PAGES, LANGUAGE_PAGE, *FAQ_PAGES, *platforms):
+    for page in (*PAGES, LANGUAGE_PAGE, DOWNLOADS_PAGE, *FAQ_PAGES, *platforms):
         lines.extend(
             [
                 "  <url>",
@@ -1357,6 +1369,34 @@ def render_outputs(root: Path, contract: dict[str, Any]) -> dict[Path, str]:
         {**item, "href": item.get("href") or f'{SITE_BASE_URL}/#{item["id"]}'}
         for item in CONTENT["en"]["nav"]
     ]
+    channels = {channel["key"]: channel for channel in contract["release_channels"]}
+    stable = channels.get("rust-stable")
+    version = rust_product(contract)["published_version"] if stable else None
+    if version is not None and not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+        raise ValueError("Published Stable version must be a numbered release")
+    downloads = {
+        "title": "Downloads for Windows, Linux, macOS and Android",
+        "description": "Find the Stable version and Nightly builds of the eMuleBB Rust daemon for Windows, Linux, macOS, Android, and NAS.",
+        "menu": MENU_COPY["en"],
+        "nav_label": CONTENT["en"]["nav_label"],
+        "nav": platform_nav,
+        "release_url": (
+            f'{stable["download_url"].rstrip("/")}/tag/rust-v{version}'
+            if stable else channels["rust-nightly"]["download_url"]
+        ),
+        "version": version,
+        "nightly_url": channels["rust-nightly"]["download_url"],
+        "platform_groups": CONTENT["en"]["docs"]["platform_groups"],
+        "getting_started_url": CONTENT["en"]["hero"]["secondary_href"],
+        "guide_url": contract.get("reader_routes", {}).get("use", {}).get(
+            "downloads_url", f"{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/"
+        ),
+    }
+    outputs[DOWNLOADS_PAGE.output_path] = env.get_template("downloads.html.j2").render(
+        site_base_url=SITE_BASE_URL, pico_cdn=PICO_CDN, ga_measurement_id=GA_MEASUREMENT_ID,
+        page=DOWNLOADS_PAGE, content=to_namespace(downloads), brand=branding,
+        asset_prefix=relative_prefix(DOWNLOADS_PAGE),
+    )
     guide = env.get_template("platform.html.j2")
     for page in platform_routes:
         item = catalog[page.key]
@@ -1366,6 +1406,7 @@ def render_outputs(root: Path, contract: dict[str, Any]) -> dict[Path, str]:
             "nav_label": CONTENT["en"]["nav_label"],
             "nav": platform_nav,
             "release_url": RUST_RELEASES_URL,
+            "downloads_url": DOWNLOADS_PAGE.url,
             "guide_url": f'{DOCS_SITE_URL}/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#{item["docs"]}',
             "external_setup_url": item.get("external_setup_url"),
             "related": [{"href": f"{SITE_BASE_URL}/{slug}/", "label": catalog[slug]["heading"]}

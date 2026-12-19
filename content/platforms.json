@@ -89,7 +89,7 @@
     ],
     "usage_heading": "Fire TV Stick 4K Max and Fire OS",
     "usage": "The Fire TV Stick 4K Max (2nd generation, Fire OS 8) passed a basic retail debug test with app storage. The Fire TV Stick HD (2024, Fire OS 7) has a separate compatibility entry with retail runtime still pending. Use the model table in the full guide before assuming another Fire TV behaves the same way.",
-    "operation": "Power the stick from its supplied adapter so the TV turning off does not cut power. Check whether the WebUI stays reachable after the TV turns off, and start eMuleBB again after a reboot. Fire TV standby and endurance qualification is still pending.",
+    "operation": "Power the stick from its supplied adapter so the TV turning off does not cut power. Check whether the WebUI stays reachable after the TV turns off, and start eMuleBB again after a reboot.",
     "docs": "android-9-and-tv",
     "related": [
       "android-tv",
@@ -224,7 +224,7 @@
       "Extract the full archive with tar and zstd, and run the daemon from a writable profile. Open the WebUI using the host’s local network address."
     ],
     "usage_heading": "Installing the s390x archive",
-    "usage": "Extract the complete GNU/Linux archive and keep the WebUI assets alongside the daemon. Check the archive’s runtime requirements and qualification notes before using it on a guest with a different distribution.",
+    "usage": "Extract the complete GNU/Linux archive and keep the WebUI assets alongside the daemon. Check the archive’s runtime requirements before using it on a guest with a different distribution.",
     "operation": "Use a writable profile and confirm the service account can access the intended storage. If you configure the daemon as a service, check that it starts under the same account and profile after the guest reboots.",
     "docs": "portable-gnu-archives-for-ibm-z-and-loongarch64",
     "related": [

@@ -84,7 +84,7 @@ class RendererStagingTests(unittest.TestCase):
         self.assertEqual(page.read_text(encoding="utf-8"), "original")
         self.assertFalse(self.site.exists())
 
-    def test_stable_copy_uses_generic_release_links_and_evergreen_locale_metadata(self):
+    def test_stable_download_hub_pins_published_release_and_keeps_locales_evergreen(self):
         root = Path(__file__).resolve().parents[1]
         contract = renderer.load_public_presence_contract(renderer.DEFAULT_PUBLIC_PRESENCE_CONTRACT)
         product = renderer.rust_product(contract)
@@ -100,8 +100,17 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn("eMuleBB MFC Windows archive", english)
         self.assertNotRegex(output[Path("languages/index.html")], r'<link\b[^>]*hreflang=')
         self.assertNotIn("<lastmod>", output[Path("sitemap.xml")])
+        downloads_path = Path("downloads/index.html")
+        downloads = output[downloads_path]
+        self.assertIn('href="https://emulebb.org/downloads/">Download</a>', english)
+        self.assertIn('rel="canonical"', downloads)
+        self.assertIn('href="https://emulebb.org/downloads/" rel="canonical"', downloads)
+        self.assertIn(f'{renderer.RUST_RELEASES_URL}/tag/rust-v0.1.0', downloads)
+        self.assertIn(f'href="{renderer.RUST_RELEASES_URL}">Browse Nightly releases on GitHub</a>', downloads)
+        self.assertNotRegex(downloads, r"<(?:select|details)\b")
         for path, html in output.items():
-            self.assertNotIn(f"{renderer.RUST_RELEASES_URL}/tag/", html, path)
+            if path != downloads_path:
+                self.assertNotIn(f"{renderer.RUST_RELEASES_URL}/tag/", html, path)
             self.assertNotIn(f"{renderer.RUST_RELEASES_URL}/latest", html, path)
         for page in renderer.FAQ_PAGES:
             if page.key != "en":
@@ -119,7 +128,7 @@ class RendererStagingTests(unittest.TestCase):
         outputs = renderer.render_outputs(root, contract)
         self.assertEqual(len(renderer.PAGES), 44)
         self.assertEqual(len(renderer.FAQ_PAGES), 16)
-        self.assertEqual(len(outputs), 78)
+        self.assertEqual(len(outputs), 79)
         locale_copy = json.loads((root / "content" / "daemon-locales.json").read_text(encoding="utf-8"))
         for page in renderer.PAGES:
             if page.key == "en":
@@ -164,15 +173,15 @@ class RendererStagingTests(unittest.TestCase):
         self.assertEqual(len(set(platform_descriptions)), len(platforms))
         android = outputs[Path("android/index.html")]
         self.assertIn('<link href="https://emulebb.org/android/" rel="canonical"/>', android)
-        self.assertIn(">GitHub Releases</a>", android)
+        self.assertIn('href="https://emulebb.org/downloads/">See downloads</a>', android)
         self.assertNotIn("/releases/download/", android)
         self.assertIn("Sitemap: https://emulebb.org/sitemap.xml", outputs[Path("robots.txt")])
         self.assertIn("Sitemap: https://emulebb.org/emulebb-tooling/sitemap.xml", outputs[Path("robots.txt")])
         self.assertEqual({key: value for key, value in renderer.FAQ_CONTENT.items() if key != "en"}, frozen)
         self.assertEqual({name: (root / name).read_bytes() for name in inputs}, inputs)
         faq = outputs[Path("faq/index.html")]
-        self.assertIn("Download on GitHub", home)
-        self.assertIn('href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a>', home)
+        self.assertIn('href="https://emulebb.org/downloads/">Download</a>', home)
+        self.assertIn('href="https://emulebb.org/downloads/">See all downloads</a>', home)
         self.assertIn("Contribute to eMuleBB Rust", home)
         self.assertIn("The universal eMule daemon", home)
         self.assertIn("large libraries over eD2K and Kad", home)

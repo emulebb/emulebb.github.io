@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: emulebb/emulebb-tooling
-          ref: 53129863251bf66189aa7d7e82eb9d2190396ffa
+          ref: 85948b3b3b2131eb9c612c40d2c9f0406a2099b8
           path: repos/emulebb-tooling
           persist-credentials: false
 

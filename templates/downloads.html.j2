@@ -1,0 +1,46 @@
+{% extends "platform.html.j2" %}
+{% block main %}
+<main id="top" class="downloads-page">
+<section class="section language-hero">
+<p class="eyebrow">The universal eMule daemon</p>
+<h1>Download eMuleBB Rust</h1>
+<p class="lead">Choose the package for the device that will run the daemon. You can control it from a browser on that device or another device on your network.</p>
+</section>
+<section class="section download-channels" aria-label="Release channels">
+{% if content.version %}
+<div>
+<h2 id="stable">Stable {{ content.version }}</h2>
+<p>Use the latest numbered release for everyday downloads and sharing.</p>
+<a class="button primary" href="{{ content.release_url }}">Stable {{ content.version }} downloads</a>
+</div>
+{% endif %}
+<div>
+<h2 id="nightly">Nightly builds</h2>
+<p>Choose a dated prerelease to test upcoming changes.</p>
+<a class="button secondary" href="{{ content.nightly_url }}">Browse Nightly releases on GitHub</a>
+</div>
+</section>
+<section class="section" id="platforms">
+<h2>Find the package for your device</h2>
+<div class="platform-download-table">
+<table class="platform-downloads" aria-label="eMuleBB Rust packages by platform">
+<thead>
+<tr><th scope="col">Platform</th><th scope="col">Package or compatibility</th></tr>
+</thead>
+{% for group in content.platform_groups %}
+<tbody>
+<tr class="platform-download-group"><th scope="rowgroup" colspan="2">{{ group.title }}</th></tr>
+{% for platform in group.platforms %}
+<tr><th scope="row"><a href="{{ platform.href }}">{{ platform.title }}</a></th><td>{{ platform.text }}</td></tr>
+{% endfor %}
+</tbody>
+{% endfor %}
+</table>
+</div>
+<div class="actions">
+<a class="button primary" href="{{ content.getting_started_url }}">Get started</a>
+<a class="button secondary" href="{{ content.guide_url }}">Installation and compatibility</a>
+</div>
+</section>
+</main>
+{% endblock %}

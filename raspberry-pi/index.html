@@ -49,28 +49,32 @@
 <span class="menu-toggle-label">Menu</span>
 </button>
 <nav aria-label="Primary navigation" id="primary-nav">
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/downloads/">Downloads</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
+<a href="https://emulebb.org/emulebb-tooling/reference/ED2K-PROJECT-INVENTORY/">Compare clients</a>
 <a href="https://emulebb.org/#proof">Capabilities</a>
-<a href="https://emulebb.org/#docs">Downloads</a>
-<a href="https://emulebb.org/android/">Android</a>
 <a href="https://emulebb.org/#repos">Repositories</a>
 <a href="https://emulebb.org/faq/">FAQ</a>
 </nav>
 </header>
+
 <main id="top" class="platform-page">
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule on Raspberry Pi</h1>
 <p class="lead">A Raspberry Pi running supported 64-bit Linux can host the eMuleBB Rust daemon without a desktop session. Browse, queue downloads and manage shared folders from a phone or computer while the Pi does the transfer work.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
+<div class="actions"><a class="button primary" href="https://emulebb.org/downloads/">See downloads</a></div>
 </section>
 <section class="section platform-content">
+<div class="platform-guide-grid">
+<div>
 <h2>Choose the package</h2>
 <p>Look for <strong>-linux-arm64-musl.tar.zst or -linux-arm64.deb</strong> in the release assets.</p>
 <p>Pick the ARM64 musl archive or a compatible ARM64 DEB. Check for aarch64 and a 64-bit userspace, then verify the checksum for the exact package you chose.</p>
 <h2>Check CPU and Raspberry Pi OS bitness</h2>
 <p>Check both the Pi model and the installed userspace before downloading. The ARM64 build needs a 64-bit OS. If you choose a Debian package, consult the Linux guide for its distro and libc requirements.</p>
+</div>
+<div>
 <h2>First launch</h2>
 <ol>
 <li>Run uname -m and check for aarch64. Download the matching ARM64 package.</li>
@@ -79,6 +83,8 @@
 <h2>Keep eMuleBB running</h2>
 <p>Use a writable profile and enough space for temporary and finished files. If downloads go to a separate disk, check after reboot that the volume is mounted and the WebUI can still see the intended folders.</p>
 <p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Full setup guide</a></p>
+</div>
+</div>
 
 
 <h2>Related platforms</h2>
@@ -86,6 +92,7 @@
 
 </section>
 </main>
+
 <footer>
 <span>eMule broadband edition</span>
 <div class="footer-links" aria-label="Footer links">
