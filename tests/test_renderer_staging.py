@@ -87,16 +87,13 @@ class RendererStagingTests(unittest.TestCase):
     def test_stable_download_hub_pins_published_release_and_keeps_locales_evergreen(self):
         root = Path(__file__).resolve().parents[1]
         contract = renderer.load_public_presence_contract(renderer.DEFAULT_PUBLIC_PRESENCE_CONTRACT)
-        product = renderer.rust_product(contract)
-        contract["products"] = [{**product, "published_version": "0.1.0"}]
-        if not any(channel["key"] == "rust-stable" for channel in contract["release_channels"]):
-            contract["release_channels"].append({
-                "key": "rust-stable", "description": "Choose a numbered release for regular use.",
-                "download_url": renderer.RUST_RELEASES_URL,
-            })
+        version = renderer.rust_product(contract)["published_version"]
+        tag = f"rust-v{version}"
+        snapshot = json.loads((root / "content/stable-assets.json").read_text(encoding="utf-8"))
+        self.assertEqual(snapshot["tag"], tag)
         output = renderer.render_outputs(root, contract)
         english = output[Path("index.html")]
-        self.assertIn('"softwareVersion": "0.1.0"', english)
+        self.assertIn(f'"softwareVersion": "{version}"', english)
         self.assertIn("eMuleBB MFC Windows archive", english)
         self.assertNotRegex(output[Path("languages/index.html")], r'<link\b[^>]*hreflang=')
         self.assertNotIn("<lastmod>", output[Path("sitemap.xml")])
@@ -105,14 +102,16 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn('href="https://emulebb.org/downloads/">Download</a>', english)
         self.assertIn('rel="canonical"', downloads)
         self.assertIn('href="https://emulebb.org/downloads/" rel="canonical"', downloads)
-        self.assertIn(f'{renderer.RUST_RELEASES_URL}/tag/rust-v0.1.0', downloads)
+        self.assertIn(f"{renderer.RUST_RELEASES_URL}/tag/{tag}", downloads)
         self.assertIn(f'href="{renderer.RUST_RELEASES_URL}">Browse release history on GitHub</a>', downloads)
         self.assertNotRegex(downloads, r"<(?:select|details)\b")
-        downloads_base = f"{renderer.RUST_RELEASES_URL}/download/rust-v0.1.0/"
-        self.assertIn(f"{downloads_base}emulebb-rust-v0.1.0-freebsd-arm64.pkg", downloads)
-        self.assertIn(f"{downloads_base}emulebb-rust-v0.1.0-synology-dsm-amd64.spk", downloads)
-        self.assertIn(f"{downloads_base}emulebb-rust-v0.1.0-qnap-qts-arm64.qpkg", downloads)
-        self.assertNotIn("emulebb-rust-v0.1.0-openbsd-arm64.tgz", downloads)
+        downloads_base = f"{renderer.RUST_RELEASES_URL}/download/"
+        links = set(re.findall(rf'href="{re.escape(downloads_base)}([^"]+)"', downloads))
+        self.assertLessEqual(links, {f"{tag}/{asset}" for asset in snapshot["assets"]})
+        for suffix in ("freebsd-arm64.pkg", "synology-dsm-amd64.spk", "qnap-qts-arm64.qpkg"):
+            self.assertIn(f"{tag}/emulebb-{tag}-{suffix}", links)
+        arm64 = f"emulebb-{tag}-openbsd-arm64.tgz"
+        self.assertEqual(f"{tag}/{arm64}" in links, arm64 in snapshot["assets"])
         self.assertIn('href="https://emulebb.org/downloads/#package-windows">Find my package</a>',
                       output[Path("windows/index.html")])
         self.assertIn('href="https://emulebb.org/downloads/#package-android">Find my package</a>',
@@ -128,9 +127,15 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn("https://emule-today.pages.dev/emule-on-fire-tv/", output[Path("fire-tv/index.html")])
         self.assertIn("https://emule-today.pages.dev/emule-on-nvidia-shield/", output[Path("nvidia-shield/index.html")])
 
-    def test_changed_stable_version_without_matching_snapshot_has_no_binary_links(self):
-        root = Path(__file__).resolve().parents[1]
-        self.assertEqual(renderer.published_package_groups(root, "0.1.1", "https://example.org/"), [])
+    def test_package_links_require_both_the_selected_release_and_a_published_asset(self):
+        snapshot = self.source / "content/stable-assets.json"
+        snapshot.parent.mkdir()
+        asset = "emulebb-rust-v1.2.3-openbsd-arm64.tgz"
+        snapshot.write_text(json.dumps({"tag": "rust-v1.2.3", "assets": [asset]}), encoding="utf-8")
+        groups = renderer.published_package_groups(self.source, "1.2.3", "https://example.org/")
+        links = [item["href"] for group in groups for package in group["packages"] for item in package["assets"]]
+        self.assertEqual(links, [f"{renderer.RUST_RELEASES_URL}/download/rust-v1.2.3/{asset}"])
+        self.assertEqual(renderer.published_package_groups(self.source, "1.2.4", "https://example.org/"), [])
 
     def test_shared_render_preserves_all_locales_and_non_english_faq_values(self):
         root = Path(__file__).resolve().parents[1]
