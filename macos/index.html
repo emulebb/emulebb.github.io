@@ -30,7 +30,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Choose an eMuleBB Rust DMG for an Intel Mac or Apple Silicon. Follow the macOS installation guide and manage eD2K and Kad in the WebUI.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/macos/"}
+{"@context": "https://schema.org", "@type": "WebPage", "about": {"@id": "https://emulebb.org/#emulebb-rust"}, "description": "Choose an eMuleBB Rust DMG for an Intel Mac or Apple Silicon. Follow the macOS installation guide and manage eD2K and Kad in the WebUI.", "name": "eMule for Mac: Intel and Apple Silicon Downloads", "url": "https://emulebb.org/macos/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -49,28 +49,32 @@
 <span class="menu-toggle-label">Menu</span>
 </button>
 <nav aria-label="Primary navigation" id="primary-nav">
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/downloads/">Downloads</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
+<a href="https://emulebb.org/emulebb-tooling/reference/ED2K-PROJECT-INVENTORY/">Compare clients</a>
 <a href="https://emulebb.org/#proof">Capabilities</a>
-<a href="https://emulebb.org/#docs">Downloads</a>
-<a href="https://emulebb.org/android/">Android</a>
 <a href="https://emulebb.org/#repos">Repositories</a>
 <a href="https://emulebb.org/faq/">FAQ</a>
 </nav>
 </header>
+
 <main id="top" class="platform-page">
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule for macOS</h1>
 <p class="lead">Run the eMuleBB Rust daemon on your Mac to manage eD2K and Kad downloads and sharing. Open the WebUI on the Mac or another device on your local network. Closing the browser leaves the daemon running while the Mac stays awake.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
+<div class="actions"><a class="button primary" href="https://emulebb.org/downloads/#package-macos">Find my package</a></div>
 </section>
 <section class="section platform-content">
+<div class="platform-guide-grid">
+<div>
 <h2>Choose the package</h2>
 <p>Look for <strong>-macos-x64.dmg, -macos-arm64.dmg or -macos-universal2.dmg</strong> in the release assets.</p>
 <p>Choose the x64 DMG for Intel or the ARM64 DMG for Apple Silicon. Universal2 supports both when the release lists it.</p>
 <h2>Installing the Mac app</h2>
 <p>Check About This Mac for the processor and read the release-specific macOS instructions before opening the DMG. The current DMGs are unsigned and unnotarized. Use the full guide for any macOS prompts and the correct installation procedure.</p>
+</div>
+<div>
 <h2>First launch</h2>
 <ol>
 <li>Open the DMG and install the app as described in the platform guide.</li>
@@ -79,10 +83,13 @@
 <h2>Keep eMuleBB running</h2>
 <p>Check the Mac’s sleep settings and test a transfer after the display turns off. If the profile or downloads are on an external disk, check that the disk remains mounted during the test.</p>
 <p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#macos-intel-and-apple-silicon">Full setup guide</a></p>
+</div>
+</div>
 
 
 </section>
 </main>
+
 <footer>
 <span>eMule broadband edition</span>
 <div class="footer-links" aria-label="Footer links">

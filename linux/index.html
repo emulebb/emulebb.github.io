@@ -30,7 +30,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Choose an eMuleBB Rust Linux package or portable build for your distro and CPU. Set up the daemon for headless eD2K and Kad transfers.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/linux/"}
+{"@context": "https://schema.org", "@type": "WebPage", "about": {"@id": "https://emulebb.org/#emulebb-rust"}, "description": "Choose an eMuleBB Rust Linux package or portable build for your distro and CPU. Set up the daemon for headless eD2K and Kad transfers.", "name": "eMule for Linux: Daemon Packages and Setup", "url": "https://emulebb.org/linux/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -49,28 +49,32 @@
 <span class="menu-toggle-label">Menu</span>
 </button>
 <nav aria-label="Primary navigation" id="primary-nav">
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/downloads/">Downloads</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
+<a href="https://emulebb.org/emulebb-tooling/reference/ED2K-PROJECT-INVENTORY/">Compare clients</a>
 <a href="https://emulebb.org/#proof">Capabilities</a>
-<a href="https://emulebb.org/#docs">Downloads</a>
-<a href="https://emulebb.org/android/">Android</a>
 <a href="https://emulebb.org/#repos">Repositories</a>
 <a href="https://emulebb.org/faq/">FAQ</a>
 </nav>
 </header>
+
 <main id="top" class="platform-page">
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule daemon for Linux</h1>
 <p class="lead">Run eMuleBB Rust on a Linux desktop or headless host. The daemon manages eD2K and Kad transfers and shares files from the host’s storage. The WebUI and REST API let you manage it from another device.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
+<div class="actions"><a class="button primary" href="https://emulebb.org/downloads/#package-linux">Find my package</a></div>
 </section>
 <section class="section platform-content">
+<div class="platform-guide-grid">
+<div>
 <h2>Choose the package</h2>
 <p>Look for <strong>Linux DEB, RPM, Arch package, Alpine APK, AppImage or portable archive</strong> in the release assets.</p>
 <p>Use a DEB, RPM, Arch package, Alpine APK, AppImage or archive listed for your CPU and distro. x86_64 and ARM64 have the broadest selection.</p>
 <h2>Native packages and portable builds</h2>
 <p>Pick a native package if your distro and CPU match the release’s package requirements. On a compatible system, an AppImage or archive can be useful for a portable layout. Check the distro and libc requirements before choosing, and keep the bundled WebUI with an extracted archive.</p>
+</div>
+<div>
 <h2>First launch</h2>
 <ol>
 <li>Match your CPU and distro to the release assets and verify the SHA-256 checksum.</li>
@@ -79,6 +83,8 @@
 <h2>Keep eMuleBB running</h2>
 <p>For a native service, give its account write access to the profile and download directories. Verify that the intended storage is mounted before the daemon starts, then confirm the WebUI and a transfer after reboot.</p>
 <p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#linux">Full setup guide</a></p>
+</div>
+</div>
 
 
 <h2>Related platforms</h2>
@@ -86,6 +92,7 @@
 
 </section>
 </main>
+
 <footer>
 <span>eMule broadband edition</span>
 <div class="footer-links" aria-label="Footer links">
