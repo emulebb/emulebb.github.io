@@ -30,7 +30,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Download eMuleBB for a compatible Android TV box. Check the APK requirements, start the daemon with the remote and control transfers from another device.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/android-tv/"}
+{"@context": "https://schema.org", "@type": "WebPage", "about": {"@id": "https://emulebb.org/#emulebb-rust"}, "description": "Download eMuleBB for a compatible Android TV box. Check the APK requirements, start the daemon with the remote and control transfers from another device.", "name": "eMule for Android TV: APK and Browser Setup", "url": "https://emulebb.org/android-tv/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -49,28 +49,32 @@
 <span class="menu-toggle-label">Menu</span>
 </button>
 <nav aria-label="Primary navigation" id="primary-nav">
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/downloads/">Downloads</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
+<a href="https://emulebb.org/emulebb-tooling/reference/ED2K-PROJECT-INVENTORY/">Compare clients</a>
 <a href="https://emulebb.org/#proof">Capabilities</a>
-<a href="https://emulebb.org/#docs">Downloads</a>
-<a href="https://emulebb.org/android/">Android</a>
 <a href="https://emulebb.org/#repos">Repositories</a>
 <a href="https://emulebb.org/faq/">FAQ</a>
 </nav>
 </header>
+
 <main id="top" class="platform-page">
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule for Android TV</h1>
 <p class="lead">Use a compatible Android TV box to run eMuleBB Rust and keep the TV remote for starting and stopping it. Once the daemon is running, use the WebUI on a phone or computer to search eD2K and Kad, queue downloads and manage sharing.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
+<div class="actions"><a class="button primary" href="https://emulebb.org/downloads/#package-android">Find my package</a></div>
 </section>
 <section class="section platform-content">
+<div class="platform-guide-grid">
+<div>
 <h2>Choose the package</h2>
 <p>Look for <strong>-android-universal.apk</strong> in the release assets.</p>
 <p>Use the universal Android APK on compatible Android TV devices running Android 9 or later. The same file includes ARM64, 32-bit ARM and x86_64.</p>
 <h2>Remote controls and device compatibility</h2>
 <p>The Android TV emulator passed checks for the TV launcher, remote Start and Stop, authenticated WebUI and app-managed storage. For a physical box, check the Android version, CPU and storage access. Manufacturer standby settings can vary even on boxes using the same Android version.</p>
+</div>
+<div>
 <h2>First launch</h2>
 <ol>
 <li>Check the box’s Android version and CPU. Transfer the APK to the box and open it with a TV file manager.</li>
@@ -81,6 +85,8 @@
 <p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#android-9-and-tv">Full setup guide</a></p>
 
 <p><a href="https://emule-today.pages.dev/emule-on-android/">Device setup walkthrough on eMule Today</a></p>
+</div>
+</div>
 
 
 <h2>Related platforms</h2>
@@ -88,6 +94,7 @@
 
 </section>
 </main>
+
 <footer>
 <span>eMule broadband edition</span>
 <div class="footer-links" aria-label="Footer links">

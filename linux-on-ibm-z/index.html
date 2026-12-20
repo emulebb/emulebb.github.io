@@ -30,7 +30,7 @@
 <link href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" rel="stylesheet"/>
 <link href="../styles.css" rel="stylesheet"/>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "SoftwareApplication", "applicationCategory": "UtilitiesApplication", "description": "Find the eMuleBB Rust s390x GNU/Linux archive for IBM Z. Check runtime requirements and open the WebUI from another device.", "downloadUrl": "https://github.com/emulebb/emulebb-rust/releases", "isAccessibleForFree": true, "name": "eMuleBB Rust", "url": "https://emulebb.org/linux-on-ibm-z/"}
+{"@context": "https://schema.org", "@type": "WebPage", "about": {"@id": "https://emulebb.org/#emulebb-rust"}, "description": "Find the eMuleBB Rust s390x GNU/Linux archive for IBM Z. Check runtime requirements and open the WebUI from another device.", "name": "eMule for IBM Z Linux: s390x Daemon Download", "url": "https://emulebb.org/linux-on-ibm-z/"}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8G02C2WFEB"></script>
 <script>
@@ -49,28 +49,32 @@
 <span class="menu-toggle-label">Menu</span>
 </button>
 <nav aria-label="Primary navigation" id="primary-nav">
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Use</a>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-CONTRIBUTING/">Develop</a>
+<a href="https://emulebb.org/downloads/">Downloads</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Get started</a>
+<a href="https://emulebb.org/emulebb-tooling/reference/ED2K-PROJECT-INVENTORY/">Compare clients</a>
 <a href="https://emulebb.org/#proof">Capabilities</a>
-<a href="https://emulebb.org/#docs">Downloads</a>
-<a href="https://emulebb.org/android/">Android</a>
 <a href="https://emulebb.org/#repos">Repositories</a>
 <a href="https://emulebb.org/faq/">FAQ</a>
 </nav>
 </header>
+
 <main id="top" class="platform-page">
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>eMule daemon for Linux on IBM Z (s390x)</h1>
 <p class="lead">Use the s390x build to run the eMuleBB Rust daemon in an IBM Z Linux environment. The daemon handles transfers on the Linux guest, and you can manage downloads and shares from a browser elsewhere on the network.</p>
-<div class="actions"><a class="button primary" href="https://github.com/emulebb/emulebb-rust/releases">GitHub Releases</a></div>
+<div class="actions"><a class="button primary" href="https://emulebb.org/downloads/#package-linux-on-ibm-z">Find my package</a></div>
 </section>
 <section class="section platform-content">
+<div class="platform-guide-grid">
+<div>
 <h2>Choose the package</h2>
 <p>Look for <strong>-linux-s390x-gnu.tar.zst</strong> in the release assets.</p>
 <p>Look for the s390x GNU archive when the release lists it. Check that uname -m reports s390x.</p>
 <h2>Installing the s390x archive</h2>
-<p>Extract the complete GNU/Linux archive and keep the WebUI assets alongside the daemon. Check the archive’s runtime requirements and qualification notes before using it on a guest with a different distribution.</p>
+<p>Extract the complete GNU/Linux archive and keep the WebUI assets alongside the daemon. Check the archive’s runtime requirements before using it on a guest with a different distribution.</p>
+</div>
+<div>
 <h2>First launch</h2>
 <ol>
 <li>Check that uname -m reports s390x and that the target meets the release’s GNU/Linux requirements.</li>
@@ -79,6 +83,8 @@
 <h2>Keep eMuleBB running</h2>
 <p>Use a writable profile and confirm the service account can access the intended storage. If you configure the daemon as a service, check that it starts under the same account and profile after the guest reboots.</p>
 <p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#portable-gnu-archives-for-ibm-z-and-loongarch64">Full setup guide</a></p>
+</div>
+</div>
 
 
 <h2>Related platforms</h2>
@@ -86,6 +92,7 @@
 
 </section>
 </main>
+
 <footer>
 <span>eMule broadband edition</span>
 <div class="footer-links" aria-label="Footer links">

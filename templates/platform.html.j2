@@ -32,13 +32,11 @@
 <script type="application/ld+json">
 {{ {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "eMuleBB Rust",
+  "@type": "WebPage",
+  "name": content.title,
   "url": page.url,
   "description": content.description,
-  "applicationCategory": "UtilitiesApplication",
-  "downloadUrl": content.release_url,
-  "isAccessibleForFree": true
+  "about": {"@id": site_base_url ~ "/#emulebb-rust"}
 } | tojson }}
 </script>
 <script async src="https://www.googletagmanager.com/gtag/js?id={{ ga_measurement_id }}"></script>
@@ -53,19 +51,24 @@
 <a class="skip-link" href="#top">Skip to content</a>
 {% set home_href = site_base_url ~ "/" %}
 {% include "site-header.html.j2" %}
+{% block main %}
 <main id="top" class="platform-page">
 <section class="section language-hero">
 <p class="eyebrow">The universal eMule daemon</p>
 <h1>{{ content.heading }}</h1>
 <p class="lead">{{ content.lead }}</p>
-<div class="actions"><a class="button primary" href="{{ content.release_url }}">GitHub Releases</a></div>
+<div class="actions"><a class="button primary" href="{{ content.downloads_url }}">Find my package</a></div>
 </section>
 <section class="section platform-content">
+<div class="platform-guide-grid">
+<div>
 <h2>Choose the package</h2>
 <p>Look for <strong>{{ content.asset }}</strong> in the release assets.</p>
 <p>{{ content.compatibility }}</p>
 <h2>{{ content.usage_heading }}</h2>
 <p>{{ content.usage }}</p>
+</div>
+<div>
 <h2>First launch</h2>
 <ol>
 {% for step in content.steps %}<li>{{ step }}</li>
@@ -76,6 +79,8 @@
 {% if content.external_setup_url %}
 <p><a href="{{ content.external_setup_url }}">Device setup walkthrough on eMule Today</a></p>
 {% endif -%}
+</div>
+</div>
 {% if page.key == "android" %}
 <h2 id="windows-10-32-bit">Windows 10 on a 32-bit PC</h2>
 <p>Use the <a href="{{ site_base_url }}/windows-32-bit/">Windows x86 ZIP guide</a> to pick the native package.</p>
@@ -86,6 +91,7 @@
 {% endif %}
 </section>
 </main>
+{% endblock %}
 <footer>
 <span>eMule broadband edition</span>
 <div class="footer-links" aria-label="Footer links">

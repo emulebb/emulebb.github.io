@@ -136,22 +136,22 @@
 <article>
 <h2>eMule을 인터페이스나 VPN에 어떻게 bind하나요?</h2>
 <p>eMuleBB는 P2P 트래픽을 지정된 인터페이스나 로컬 주소에 bind할 수 있고, 대상이 없으면 시작을 막을 수 있습니다. VPN 킬 스위치, 방화벽, WebServer/REST bind 정책은 따로 유지하세요.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-NETWORK/">더 읽기: 네트워크 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/#connect-and-check-reachability">더 읽기: 네트워크 가이드</a>
 </article>
 <article>
 <h2>eMule에서 라이브러리를 어떻게 공유하나요?</h2>
 <p>eMuleBB는 익숙한 Shared Files 모델을 유지합니다. 정리된 루트를 추가하고, Temp는 공유에서 빼고, 안정적인 경로를 사용하며, 규모를 키우기 전에 hashing이 끝나게 두세요.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-SHARING/">더 읽기: 공유 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/#share-a-folder-and-inspect-its-files">더 읽기: 공유 가이드</a>
 </article>
 <article>
 <h2>eMule에서 업로드 슬롯을 어떻게 제한하나요?</h2>
 <p>eMuleBB는 한정된 광대역 업로드 슬롯 목표, 약한 슬롯 재활용, 실용적인 진단을 추가하여 빠른 회선이 큐를 넘치게 하지 않으면서 유용하게 유지되도록 합니다.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-DOWNLOADS-SEARCH/">더 읽기: 다운로드 및 검색 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/#search-download-and-share">더 읽기: 다운로드 및 검색 가이드</a>
 </article>
 <article>
 <h2>eMuleBB는 eMule의 프로토콜 포크인가요?</h2>
 <p>아니요. eMuleBB는 스톡 호환 eD2K 및 Kad 동작을 기본으로 유지하고, 그 주위에서 로컬 한계, 자동화, 진단, 릴리스 규율을 개선합니다.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-EMULEBB/">더 읽기: 제품 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/">더 읽기: 제품 가이드</a>
 </article>
 <article>
 <h2>eMuleBB Rust는 어디에서 다운로드할 수 있나요?</h2>
@@ -161,22 +161,22 @@
 <article>
 <h2>eMule WebServer나 REST를 어떻게 안전하게 유지하나요?</h2>
 <p>eMuleBB는 WebServer와 REST를 신뢰된 컨트롤러 표면으로 다룹니다. 필요할 때만 활성화하고, 의도적으로 bind하고, API key를 사용하며, 광범위한 노출을 피하세요.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-CONTROLLERS-REST/">더 읽기: 컨트롤러 및 REST 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/api/GUIDE-API-CONSUMERS/">더 읽기: 컨트롤러 및 REST 가이드</a>
 </article>
 <article>
 <h2>eMule을 Kad 및 서버와 함께 어떻게 사용하나요?</h2>
 <p>eMuleBB는 클래식한 서버, 글로벌, Kad 검색 워크플로를 유지합니다. 신뢰할 수 있는 서버 목록으로 시작하고, Kad를 의도적으로 bootstrap하며, 많은 설정을 바꾸기 전에 Low ID나 방화벽 뒤의 Kad를 진단하세요.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-NETWORK/">더 읽기: 네트워크 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/#connect-and-check-reachability">더 읽기: 네트워크 가이드</a>
 </article>
 <article>
 <h2>eMule에서 큰 공유 라이브러리를 어떻게 다루나요?</h2>
 <p>eMuleBB는 큰 라이브러리를 위해 만들어졌습니다. 루트를 점진적으로 추가하고, 긴 경로를 지원하는 Windows 설정을 사용하고, share-ignore 규칙을 검토하며, 시작 캐시 작업이 안정되게 두세요.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-SHARING/">더 읽기: 공유 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/#share-a-folder-and-inspect-its-files">더 읽기: 공유 가이드</a>
 </article>
 <article>
 <h2>외부 도구로 eMule을 자동화할 수 있나요?</h2>
 <p>네. eMuleBB는 신뢰된 로컬 컨트롤러를 위한 인증된 JSON REST API를 제공하면서 전송과 공유의 네이티브 시맨틱을 데스크톱 앱에 유지합니다.</p>
-<a href="https://emulebb.org/emulebb-tooling/reference/GUIDE-CONTROLLERS-REST/">더 읽기: 컨트롤러 및 REST 가이드</a>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/api/GUIDE-API-CONSUMERS/">더 읽기: 컨트롤러 및 REST 가이드</a>
 </article>
 </div>
 </section>
