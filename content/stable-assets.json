@@ -2,6 +2,11 @@
   "tag": "rust-v0.1.0",
   "published_at": "2026-12-17T05:29:12Z",
   "assets": [
+    "RELEASE-0.1.0-CHANGELOG.md",
+    "RELEASE-0.1.0-NOTES.md",
+    "SHA256SUMS",
+    "emulebb-rust-alpine-aarch64.rsa.pub",
+    "emulebb-rust-alpine-x86_64.rsa.pub",
     "emulebb-rust-v0.1.0-alpine-image-amd64-scanner.txt",
     "emulebb-rust-v0.1.0-alpine-image-amd64-security-SHA256SUMS",
     "emulebb-rust-v0.1.0-alpine-image-amd64-security.json",
@@ -171,6 +176,8 @@
     "emulebb-rust-v0.1.0-windows-x64.zip.manifest.json",
     "emulebb-rust-v0.1.0-windows-x86.sbom.spdx.json",
     "emulebb-rust-v0.1.0-windows-x86.zip",
-    "emulebb-rust-v0.1.0-windows-x86.zip.manifest.json"
+    "emulebb-rust-v0.1.0-windows-x86.zip.manifest.json",
+    "linux-amd64-partial-upgrade.json",
+    "windows-x64-partial-upgrade.json"
   ]
 }
