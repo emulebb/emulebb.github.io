@@ -78,10 +78,14 @@ Rules:
   dated Nightly release history. Keep the package links and platform guides
   visible without dropdowns. The platform guide owns detailed compatibility
   and installation.
-- After publishing a numbered Stable release, run
-  `python tools/refresh_stable_assets.py VERSION` to capture the names attached
-  to that public GitHub release. Commit the new `content/stable-assets.json`
-  with the updated Tooling pin and regenerated pages. The renderer only uses
+- After publishing a numbered Stable release, use the candidate manifest
+  SHA-256 from the publication run. Run
+  `python tools/refresh_stable_assets.py VERSION --manifest-sha256 HASH`.
+  The command verifies the immutable release, tag, source and manifest, then
+  compares every published file's size and digest before replacing the snapshot.
+  Add `--check` to compare the existing snapshot without writing.
+  Commit `content/stable-assets.json` with the updated Tooling pin and
+  regenerated pages. The renderer only uses
   package names from a snapshot matching the contract's published version.
   When a matching snapshot is unavailable, the hub links to the exact release
   asset list.
