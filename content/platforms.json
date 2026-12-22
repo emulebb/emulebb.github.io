@@ -318,7 +318,7 @@
     "usage_heading": "Compose shares and permissions",
     "usage": "Map writable folders for the profile and incoming files, and set a non-root user and group with the required permissions. You can mount an existing library read-only if the daemon only needs to upload from it. NAS controls and permission settings vary by appliance and firmware.",
     "operation": "After a NAS reboot or storage remount, check that Compose starts against the intended volumes and that the WebUI still lists your expected incoming and shared folders.",
-    "docs": "containers",
+    "docs": "native-nas-packages",
     "related": [
       "docker",
       "openwrt"

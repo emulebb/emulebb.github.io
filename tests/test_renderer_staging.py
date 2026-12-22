@@ -116,6 +116,7 @@ class RendererStagingTests(unittest.TestCase):
         self.assertIn('href="https://github.com/emulebb/emulebb-rust/pkgs/container/emulebb-rust"', docker)
         self.assertIn("ghcr.io/emulebb/emulebb-rust", docker)
         nas = output[Path("nas/index.html")]
+        self.assertIn("/GUIDE-DOWNLOADS-PLATFORMS/#native-nas-packages", nas)
         for text in ("Synology DSM .spk", "QNAP QTS .qpkg", "First launch with Compose", "still need testing"):
             self.assertIn(text, nas)
         arm64 = f"emulebb-{tag}-openbsd-arm64.tgz"
