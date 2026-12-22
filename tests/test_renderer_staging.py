@@ -108,8 +108,10 @@ class RendererStagingTests(unittest.TestCase):
         downloads_base = f"{renderer.RUST_RELEASES_URL}/download/"
         links = set(re.findall(rf'href="{re.escape(downloads_base)}([^"]+)"', downloads))
         self.assertLessEqual(links, {f"{tag}/{asset}" for asset in snapshot["assets"]})
-        for suffix in ("freebsd-arm64.pkg", "synology-dsm-amd64.spk", "qnap-qts-arm64.qpkg"):
+        for suffix in ("freebsd-arm64.pkg", "synology-dsm-amd64.spk", "qnap-qts-arm64.qpkg", "scoop.json"):
             self.assertIn(f"{tag}/emulebb-{tag}-{suffix}", links)
+        for cpu in ("x86_64", "aarch64"):
+            self.assertIn(f"{tag}/emulebb-rust-alpine-{cpu}.rsa.pub", links)
         arm64 = f"emulebb-{tag}-openbsd-arm64.tgz"
         self.assertEqual(f"{tag}/{arm64}" in links, arm64 in snapshot["assets"])
         self.assertIn('href="https://emulebb.org/downloads/#package-windows">Find my package</a>',
