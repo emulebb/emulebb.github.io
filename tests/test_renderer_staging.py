@@ -112,6 +112,12 @@ class RendererStagingTests(unittest.TestCase):
             self.assertIn(f"{tag}/emulebb-{tag}-{suffix}", links)
         for cpu in ("x86_64", "aarch64"):
             self.assertIn(f"{tag}/emulebb-rust-alpine-{cpu}.rsa.pub", links)
+        docker = output[Path("docker/index.html")]
+        self.assertIn('href="https://github.com/emulebb/emulebb-rust/pkgs/container/emulebb-rust"', docker)
+        self.assertIn("ghcr.io/emulebb/emulebb-rust", docker)
+        nas = output[Path("nas/index.html")]
+        for text in ("Synology DSM .spk", "QNAP QTS .qpkg", "First launch with Compose", "still need testing"):
+            self.assertIn(text, nas)
         arm64 = f"emulebb-{tag}-openbsd-arm64.tgz"
         self.assertEqual(f"{tag}/{arm64}" in links, arm64 in snapshot["assets"])
         self.assertIn('href="https://emulebb.org/downloads/#package-windows">Find my package</a>',
