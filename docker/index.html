@@ -69,26 +69,27 @@
 <div class="platform-guide-grid">
 <div>
 <h2>Choose the package</h2>
-<p>Look for <strong>Debian or Alpine OCI image, or -compose.zip</strong> in the release assets.</p>
-<p>Use the release-listed Debian or Alpine OCI image for Linux AMD64 or ARM64. The plain Compose ZIP is for a direct Debian-based deployment.</p>
+<p>Look for <strong>-compose.zip</strong> in the release assets.</p>
+<p>Pull Debian or Alpine images from <a href="https://github.com/emulebb/emulebb-rust/pkgs/container/emulebb-rust">GitHub Container Registry</a> using <code>ghcr.io/emulebb/emulebb-rust</code>.</p>
+<p>The Compose bundle uses the Debian image. Both Debian and Alpine images run on Linux AMD64 and ARM64.</p>
 <h2>Persistent data and container updates</h2>
 <p>Mount the profile and data so container replacement preserves settings and downloads. Choose a runtime account that can write to those mounts. Pin an image digest when you need to reproduce an installation.</p>
 </div>
 <div>
 <h2>First launch</h2>
 <ol>
-<li>Get the exact image reference or Compose bundle from GitHub Releases.</li>
+<li>Extract the Compose bundle from GitHub Releases or choose a versioned image from GitHub Container Registry.</li>
 <li>Set persistent profile and data mounts, start the service, then open the WebUI from your local network.</li>
 </ol>
 <h2>Keep eMuleBB running</h2>
-<p>Check the restart settings and volume mounts before relying on unattended transfers. After restarting the service, confirm the same profile and directories are present. Keep the old image and a compatible stopped profile for rollback.</p>
+<p>Check the restart settings and volume mounts before relying on unattended transfers. After restarting the service, confirm the same profile and directories are present.</p>
 <p><a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-DOWNLOADS-PLATFORMS/#containers">Full setup guide</a></p>
 </div>
 </div>
 
 
 <h2>Related platforms</h2>
-<ul><li><a href="https://emulebb.org/nas/">eMule daemon for NAS with Docker Compose</a></li><li><a href="https://emulebb.org/raspberry-pi/">eMule on Raspberry Pi</a></li></ul>
+<ul><li><a href="https://emulebb.org/nas/">eMule daemon for NAS</a></li><li><a href="https://emulebb.org/raspberry-pi/">eMule on Raspberry Pi</a></li></ul>
 
 </section>
 </main>

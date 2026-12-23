@@ -64,12 +64,13 @@
 <div>
 <h2>Choose the package</h2>
 <p>Look for <strong>{{ content.asset }}</strong> in the release assets.</p>
-<p>{{ content.compatibility }}</p>
+{% if page.key == "docker" %}<p>Pull Debian or Alpine images from <a href="https://github.com/emulebb/emulebb-rust/pkgs/container/emulebb-rust">GitHub Container Registry</a> using <code>ghcr.io/emulebb/emulebb-rust</code>.</p>
+{% endif %}<p>{{ content.compatibility }}</p>
 <h2>{{ content.usage_heading }}</h2>
 <p>{{ content.usage }}</p>
 </div>
 <div>
-<h2>First launch</h2>
+<h2>{% if page.key == "nas" %}First launch with Compose{% else %}First launch{% endif %}</h2>
 <ol>
 {% for step in content.steps %}<li>{{ step }}</li>
 {% endfor %}</ol>

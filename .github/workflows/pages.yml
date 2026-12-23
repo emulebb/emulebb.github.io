@@ -39,7 +39,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: emulebb/emulebb-tooling
-          ref: 61c87f6b3d1e9e1818173a84b5f928e7f92ed467
+          ref: 4549acfcfbb794626a9ef98433734d24c69b8ae3
           path: repos/emulebb-tooling
           persist-credentials: false
 
@@ -97,7 +97,7 @@ jobs:
 
       - name: Upload GitHub Pages artifact
         if: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' }}
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: ${{ runner.temp }}/emulebb-output/artifacts/public-presence/${{ github.run_id }}-${{ github.run_attempt }}/site
 

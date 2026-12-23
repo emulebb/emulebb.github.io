@@ -105,8 +105,8 @@
     "download_group": "desktop",
     "download_label": "Windows",
     "download_detail": "Portable ZIP for x64 and ARM64",
-    "asset": "-windows-x64.zip or -windows-arm64.zip",
-    "compatibility": "Check System type in Windows Settings and choose the portable ZIP for x64 or ARM64. The separate Windows 10 32-bit page covers x86.",
+    "asset": "-windows-x64.zip, -windows-arm64.zip or -scoop.json",
+    "compatibility": "Check System type in Windows Settings and choose the ZIP for x64 or ARM64. Scoop users can install from the published manifest. For 32-bit Windows 10, use the x86 package.",
     "steps": [
       "Extract the whole ZIP to a writable folder. Keep the WebUI files next to the daemon.",
       "Start the launcher and open the WebUI. Configure your incoming and shared folders before starting transfers."
@@ -149,8 +149,8 @@
     "download_group": "desktop",
     "download_label": "macOS",
     "download_detail": "Intel and Apple Silicon DMGs",
-    "asset": "-macos-x64.dmg, -macos-arm64.dmg or -macos-universal2.dmg",
-    "compatibility": "Choose the x64 DMG for Intel or the ARM64 DMG for Apple Silicon. Universal2 supports both when the release lists it.",
+    "asset": "-macos-x64.dmg or -macos-arm64.dmg",
+    "compatibility": "Choose the x64 DMG for an Intel Mac or the ARM64 DMG for Apple Silicon. Check your processor in the Apple menu under About This Mac.",
     "steps": [
       "Open the DMG and install the app as described in the platform guide.",
       "Launch the app and open the WebUI to choose your incoming and shared folders."
@@ -286,15 +286,15 @@
     "download_group": "servers",
     "download_label": "Docker and Compose",
     "download_detail": "Debian and Alpine container images",
-    "asset": "Debian or Alpine OCI image, or -compose.zip",
-    "compatibility": "Use the release-listed Debian or Alpine OCI image for Linux AMD64 or ARM64. The plain Compose ZIP is for a direct Debian-based deployment.",
+    "asset": "-compose.zip",
+    "compatibility": "The Compose bundle uses the Debian image. Both Debian and Alpine images run on Linux AMD64 and ARM64.",
     "steps": [
-      "Get the exact image reference or Compose bundle from GitHub Releases.",
+      "Extract the Compose bundle from GitHub Releases or choose a versioned image from GitHub Container Registry.",
       "Set persistent profile and data mounts, start the service, then open the WebUI from your local network."
     ],
     "usage_heading": "Persistent data and container updates",
     "usage": "Mount the profile and data so container replacement preserves settings and downloads. Choose a runtime account that can write to those mounts. Pin an image digest when you need to reproduce an installation.",
-    "operation": "Check the restart settings and volume mounts before relying on unattended transfers. After restarting the service, confirm the same profile and directories are present. Keep the old image and a compatible stopped profile for rollback.",
+    "operation": "Check the restart settings and volume mounts before relying on unattended transfers. After restarting the service, confirm the same profile and directories are present.",
     "docs": "containers",
     "related": [
       "nas",
@@ -302,23 +302,23 @@
     ]
   },
   "nas": {
-    "heading": "eMule daemon for NAS with Docker Compose",
-    "title": "eMule for NAS: Docker Compose and Shared Storage",
-    "description": "Run eMuleBB Rust on a compatible AMD64 or ARM64 NAS. Choose the NAS Compose bundle and configure shared folders, permissions and persistent downloads.",
+    "heading": "eMule daemon for NAS",
+    "title": "eMule for NAS with Docker Compose, Synology DSM and QNAP QTS",
+    "description": "Choose a NAS Compose bundle or a native package for Synology DSM or QNAP QTS. Set up shared folders, permissions and persistent downloads for eMuleBB Rust.",
     "lead": "Use a compatible NAS to host the eMuleBB Rust daemon close to your shared library. Keep downloads, the profile and shared files on the storage you choose, and manage eD2K and Kad from a browser on your network.",
     "download_group": "servers",
     "download_label": "NAS",
-    "download_detail": "Generic NAS Docker Compose bundle",
-    "asset": "-nas-compose.zip",
-    "compatibility": "Choose the generic NAS Compose ZIP for a supported Linux AMD64 or ARM64 container runtime.",
+    "download_detail": "NAS Compose, Synology DSM and QNAP QTS",
+    "asset": "-nas-compose.zip, a Synology DSM .spk or a QNAP QTS .qpkg",
+    "compatibility": "For a Linux AMD64 or ARM64 NAS with a container runtime, use NAS Compose. Native packages are available for testing on Synology DSM and QNAP QTS. We checked their contents. Installation and startup on those appliance operating systems still need testing.",
     "steps": [
       "Choose a non-root user and group that can write the settings and incoming folders.",
       "Set persistent mounts in Compose. Mount an existing share read-only if you only want the daemon to upload from it, then open the WebUI on the LAN."
     ],
-    "usage_heading": "NAS shares and permissions",
+    "usage_heading": "Compose shares and permissions",
     "usage": "Map writable folders for the profile and incoming files, and set a non-root user and group with the required permissions. You can mount an existing library read-only if the daemon only needs to upload from it. NAS controls and permission settings vary by appliance and firmware.",
     "operation": "After a NAS reboot or storage remount, check that Compose starts against the intended volumes and that the WebUI still lists your expected incoming and shared folders.",
-    "docs": "containers",
+    "docs": "native-nas-packages",
     "related": [
       "docker",
       "openwrt"
