@@ -149,8 +149,8 @@
     "download_group": "desktop",
     "download_label": "macOS",
     "download_detail": "Intel and Apple Silicon DMGs",
-    "asset": "-macos-x64.dmg, -macos-arm64.dmg or -macos-universal2.dmg",
-    "compatibility": "Choose the x64 DMG for Intel or the ARM64 DMG for Apple Silicon. Universal2 supports both when the release lists it.",
+    "asset": "-macos-x64.dmg or -macos-arm64.dmg",
+    "compatibility": "Choose the x64 DMG for an Intel Mac or the ARM64 DMG for Apple Silicon. Check your processor in the Apple menu under About This Mac.",
     "steps": [
       "Open the DMG and install the app as described in the platform guide.",
       "Launch the app and open the WebUI to choose your incoming and shared folders."

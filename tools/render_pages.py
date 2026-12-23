@@ -970,7 +970,14 @@ def prepare_english_faq(routes: dict[str, Any], summary: str, *, stable: bool) -
             faq_item("How do networking and interface settings work?", "Review server/Kad status, the chosen P2P interface and TCP/UDP reachability. REST control and P2P routing are separate; a loopback console does not imply offline networking or guarantee VPN safety.", "Network setup", user["url"]),
             faq_item("How do I share files?", "Add deliberately chosen folder roots, review ignore patterns, and let recursive scanning and hashing finish. Sharing is managed as monitored folder trees. Add roots gradually rather than exposing an entire home directory.", "Sharing workflow", user["url"]),
             faq_item("Can I automate the client?", "Yes. Authenticated /api/v1 requests use the X-API-Key header and the documented REST contract. Use the API consumer guide for requests and error handling. The persistent eD2K/Kad indexer and Arr adapters are later roadmap phases.", "REST API guide", develop["api_url"]),
-            faq_item("What should I preserve before an update?", "Stop cleanly and preserve the old binary, profile and payloads. An incompatible database schema requires a fresh profile; do not edit schema markers or delete the database to force reuse. Unfinished-transfer continuity across incompatible profiles is not promised.", "Update and profile precautions", user["url"]),
+            faq_item(
+                "What should I preserve before an update?",
+                "Stop the daemon and back up your profile, downloads and current executable. "
+                "A supported update keeps saved settings and backs up the database and any existing "
+                "bootstrap TOML before a required migration. To go back, restore the matching backup "
+                "and executable manually. Android restricts access to the app’s private files.",
+                "Update and recovery instructions", f"{FIRST_LAUNCH_URL}#shutdown-updates-and-rollback",
+            ),
             faq_item("How do I check a download?", "Compare the package's SHA-256 checksum with the checksum published for that release. GitHub Actions builds and tests the release packages.", "Build and test runs", f"{RUST_REPOSITORY_URL}/actions"),
             faq_item("How can I contribute or get help?", "Use the repository that owns the affected code when reporting a reproducible problem. Contributors can start with the supported workspace, focused tests, API tools or documentation. Review private diagnostic bundles before sharing any evidence.", "Contributor and support guide", develop["url"]),
         ],

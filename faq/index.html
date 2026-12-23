@@ -95,7 +95,7 @@
                         "name": "What should I preserve before an update?",
                         "acceptedAnswer": {
                                 "@type": "Answer",
-                                "text": "Stop cleanly and preserve the old binary, profile and payloads. An incompatible database schema requires a fresh profile; do not edit schema markers or delete the database to force reuse. Unfinished-transfer continuity across incompatible profiles is not promised."
+                                "text": "Stop the daemon and back up your profile, downloads and current executable. A supported update keeps saved settings and backs up the database and any existing bootstrap TOML before a required migration. To go back, restore the matching backup and executable manually. Android restricts access to the app\u2019s private files."
                         }
                 },
                 {
@@ -174,8 +174,8 @@
 </article>
 <article>
 <h2>What should I preserve before an update?</h2>
-<p>Stop cleanly and preserve the old binary, profile and payloads. An incompatible database schema requires a fresh profile; do not edit schema markers or delete the database to force reuse. Unfinished-transfer continuity across incompatible profiles is not promised.</p>
-<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/">Read more: Update and profile precautions</a>
+<p>Stop the daemon and back up your profile, downloads and current executable. A supported update keeps saved settings and backs up the database and any existing bootstrap TOML before a required migration. To go back, restore the matching backup and executable manually. Android restricts access to the app’s private files.</p>
+<a href="https://emulebb.org/emulebb-tooling/products/emulebb-rust/reference/GUIDE-GETTING-STARTED/#shutdown-updates-and-rollback">Read more: Update and recovery instructions</a>
 </article>
 <article>
 <h2>How do I check a download?</h2>

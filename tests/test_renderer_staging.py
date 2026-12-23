@@ -121,6 +121,11 @@ class RendererStagingTests(unittest.TestCase):
             self.assertIn(text, nas)
         arm64 = f"emulebb-{tag}-openbsd-arm64.tgz"
         self.assertEqual(f"{tag}/{arm64}" in links, arm64 in snapshot["assets"])
+        for cpu in ("x64", "arm64"):
+            self.assertIn(f"{tag}/emulebb-{tag}-macos-{cpu}.dmg", links)
+        universal = f"emulebb-{tag}-macos-universal2.dmg"
+        self.assertEqual(f"{tag}/{universal}" in links, universal in snapshot["assets"])
+        self.assertIn("GUIDE-GETTING-STARTED/#shutdown-updates-and-rollback", output[Path("faq/index.html")])
         self.assertIn('href="https://emulebb.org/downloads/#package-windows">Find my package</a>',
                       output[Path("windows/index.html")])
         self.assertIn('href="https://emulebb.org/downloads/#package-android">Find my package</a>',
@@ -145,6 +150,17 @@ class RendererStagingTests(unittest.TestCase):
         links = [item["href"] for group in groups for package in group["packages"] for item in package["assets"]]
         self.assertEqual(links, [f"{renderer.RUST_RELEASES_URL}/download/rust-v1.2.3/{asset}"])
         self.assertEqual(renderer.published_package_groups(self.source, "1.2.4", "https://example.org/"), [])
+
+    def test_combined_mac_download_requires_its_own_published_dmg(self):
+        snapshot = self.source / "content/stable-assets.json"
+        snapshot.parent.mkdir()
+        intel, apple, combined = [f"emulebb-rust-v1.2.3-macos-{cpu}.dmg" for cpu in ("x64", "arm64", "universal2")]
+        for assets in ([intel, apple], [intel, apple, combined]):
+            with self.subTest(assets=assets):
+                snapshot.write_text(json.dumps({"tag": "rust-v1.2.3", "assets": assets}), encoding="utf-8")
+                groups = renderer.published_package_groups(self.source, "1.2.3", "https://example.org/")
+                links = [item["href"] for group in groups for package in group["packages"] for item in package["assets"]]
+                self.assertCountEqual(links, [f"{renderer.RUST_RELEASES_URL}/download/rust-v1.2.3/{a}" for a in assets])
 
     def test_shared_render_preserves_all_locales_and_non_english_faq_values(self):
         root = Path(__file__).resolve().parents[1]
