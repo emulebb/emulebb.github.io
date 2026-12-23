@@ -27,10 +27,11 @@ GA_MEASUREMENT_ID = "G-8G02C2WFEB"
 RUST_RELEASES_URL = "https://github.com/emulebb/emulebb-rust/releases"
 RUST_REPOSITORY_URL = "https://github.com/emulebb/emulebb-rust"
 # The names below describe supported file layouts. A link is rendered only
-# when the complete versioned basename appears in the published asset listing.
+# when the complete filename appears in the published asset listing.
 PACKAGE_GROUPS = (
     ("Desktop and mobile", (
-        ("windows", "Windows", (("x64 ZIP", "windows-x64.zip"), ("ARM64 ZIP", "windows-arm64.zip"))),
+        ("windows", "Windows", (("x64 ZIP", "windows-x64.zip"), ("ARM64 ZIP", "windows-arm64.zip"),
+                                ("Scoop manifest", "scoop.json"))),
         ("windows-32-bit", "Windows 10 (32-bit)", (("x86 ZIP", "windows-x86.zip"),)),
         ("macos", "macOS", (("Apple Silicon DMG", "macos-arm64.dmg"),
                             ("Intel DMG", "macos-x64.dmg"), ("Universal DMG", "macos-universal2.dmg"))),
@@ -48,7 +49,9 @@ PACKAGE_GROUPS = (
         ("linux-arch", "Arch Linux", (("x64 package", "linux-x86_64-arch.pkg.tar.zst"),
                                       ("ARM64 package", "linux-aarch64-arch.pkg.tar.zst"))),
         ("linux-alpine", "Alpine Linux", (("x64 APK", "linux-x86_64-alpine.apk"),
-                                         ("ARM64 APK", "linux-aarch64-alpine.apk"))),
+                                         ("x64 signing key", "emulebb-rust-alpine-x86_64.rsa.pub"),
+                                         ("ARM64 APK", "linux-aarch64-alpine.apk"),
+                                         ("ARM64 signing key", "emulebb-rust-alpine-aarch64.rsa.pub"))),
         ("linux-on-ibm-z", "IBM Z", (("s390x archive", "linux-s390x-gnu.tar.zst"),)),
         ("loongarch", "LoongArch", (("loong64 archive", "linux-loong64-gnu.tar.zst"),)),
         ("openwrt", "OpenWrt", (("x64 APK", "linux-x86_64-openwrt.apk"),
@@ -967,7 +970,14 @@ def prepare_english_faq(routes: dict[str, Any], summary: str, *, stable: bool) -
             faq_item("How do networking and interface settings work?", "Review server/Kad status, the chosen P2P interface and TCP/UDP reachability. REST control and P2P routing are separate; a loopback console does not imply offline networking or guarantee VPN safety.", "Network setup", user["url"]),
             faq_item("How do I share files?", "Add deliberately chosen folder roots, review ignore patterns, and let recursive scanning and hashing finish. Sharing is managed as monitored folder trees. Add roots gradually rather than exposing an entire home directory.", "Sharing workflow", user["url"]),
             faq_item("Can I automate the client?", "Yes. Authenticated /api/v1 requests use the X-API-Key header and the documented REST contract. Use the API consumer guide for requests and error handling. The persistent eD2K/Kad indexer and Arr adapters are later roadmap phases.", "REST API guide", develop["api_url"]),
-            faq_item("What should I preserve before an update?", "Stop cleanly and preserve the old binary, profile and payloads. An incompatible database schema requires a fresh profile; do not edit schema markers or delete the database to force reuse. Unfinished-transfer continuity across incompatible profiles is not promised.", "Update and profile precautions", user["url"]),
+            faq_item(
+                "What should I preserve before an update?",
+                "Stop the daemon and back up your profile, downloads and current executable. "
+                "A supported update keeps saved settings and backs up the database and any existing "
+                "bootstrap TOML before a required migration. To go back, restore the matching backup "
+                "and executable manually. Android restricts access to the app’s private files.",
+                "Update and recovery instructions", f"{FIRST_LAUNCH_URL}#shutdown-updates-and-rollback",
+            ),
             faq_item("How do I check a download?", "Compare the package's SHA-256 checksum with the checksum published for that release. GitHub Actions builds and tests the release packages.", "Build and test runs", f"{RUST_REPOSITORY_URL}/actions"),
             faq_item("How can I contribute or get help?", "Use the repository that owns the affected code when reporting a reproducible problem. Contributors can start with the supported workspace, focused tests, API tools or documentation. Review private diagnostic bundles before sharing any evidence.", "Contributor and support guide", develop["url"]),
         ],
@@ -1362,13 +1372,22 @@ def published_package_groups(root: Path, version: str | None, guide_url: str) ->
     assets = set(snapshot["assets"])
     prefix = f"emulebb-rust-v{version}-"
     download_base = f"{RUST_RELEASES_URL}/download/{tag}"
+
+    def links(candidates: tuple[tuple[str, str], ...]) -> list[dict[str, str]]:
+        result = []
+        for label, suffix in candidates:
+            # Alpine keys have stable filenames inside each versioned release.
+            filename = suffix if suffix.startswith("emulebb-rust-") else prefix + suffix
+            if filename in assets:
+                result.append({"title": label, "href": f"{download_base}/{filename}"})
+        return result
+
     return [
         {"title": group, "packages": [
             {"id": key, "title": title,
              "setup": f"{guide_url}#bsd-native-packages" if group == "BSD"
              else f"{SITE_BASE_URL}/{PACKAGE_SETUP_PAGES.get(key, key)}/",
-             "assets": [{"title": label, "href": f"{download_base}/{prefix}{suffix}"}
-                        for label, suffix in candidates if f"{prefix}{suffix}" in assets]}
+             "assets": links(candidates)}
             for key, title, candidates in rows
         ]}
         for group, rows in PACKAGE_GROUPS
